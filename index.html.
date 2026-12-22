@@ -1,1 +1,171 @@
 
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cocodroid | Tecnología y Reparaciones</title>
+<meta name="description" content="Venta de celulares, accesorios y reparación de celulares en Cutral Co.">
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#05090c;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:22px 16px;
+ text-align:center;
+ background:#080e13;
+ border-bottom:2px solid #00eaff;
+}
+.logo{
+ font-size:38px;
+ font-weight:900;
+ color:#fff;
+ text-shadow:0 0 12px #00eaff,0 0 25px #00aaff;
+}
+header p{color:#00eaff;margin:8px 0 0}
+nav{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:18px;
+ padding:16px 8px;
+ background:#0b141b;
+}
+nav a{
+ color:white;
+ text-decoration:none;
+ font-weight:bold;
+}
+nav a:hover{color:#00eaff}
+.hero{
+ text-align:center;
+ padding:75px 20px;
+ background:radial-gradient(circle,#07313b,#05090c 70%);
+}
+.hero h1{
+ font-size:42px;
+ margin:0 0 15px;
+ text-shadow:0 0 15px #00dfff;
+}
+.hero p{font-size:18px;color:#c5e9ed}
+.btn{
+ display:inline-block;
+ padding:14px 24px;
+ margin:12px 5px;
+ border-radius:8px;
+ background:#00dbea;
+ color:#001014;
+ text-decoration:none;
+ font-weight:bold;
+}
+section{padding:45px 18px;text-align:center}
+section h2{
+ color:#00eaff;
+ font-size:29px;
+}
+.cards{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:18px;
+ max-width:950px;
+ margin:25px auto;
+}
+.card{
+ background:#101c24;
+ border:1px solid #007f91;
+ border-radius:13px;
+ padding:25px 18px;
+ box-shadow:0 0 12px #003b48;
+}
+.card h3{color:#00eaff}
+.card p{color:#d1dce0;line-height:1.5}
+.contact{
+ background:#0b141b;
+}
+footer{
+ text-align:center;
+ padding:25px;
+ color:#8da6ad;
+ border-top:1px solid #007f91;
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">COCODROID</div>
+ <p>TECNOLOGÍA • VENTA • REPARACIONES</p>
+</header>
+
+<nav>
+ <a href="#inicio">Inicio</a>
+ <a href="#celulares">Celulares</a>
+ <a href="#accesorios">Accesorios</a>
+ <a href="#reparaciones">Reparaciones</a>
+ <a href="#contacto">Contacto</a>
+</nav>
+
+<div class="hero" id="inicio">
+ <h1>Bienvenido a Cocodroid</h1>
+ <p>Tu lugar de confianza en tecnología y reparación de celulares.</p>
+ <a class="btn" href="#celulares">Ver productos</a>
+ <a class="btn" href="#contacto">Consultar</a>
+</div>
+
+<section id="celulares">
+ <h2>Celulares</h2>
+ <div class="cards">
+  <div class="card">
+   <h3>Celulares nuevos</h3>
+   <p>Consultá por modelos disponibles y precios.</p>
+  </div>
+  <div class="card">
+   <h3>Celulares usados</h3>
+   <p>Equipos seleccionados y disponibles para vos.</p>
+  </div>
+ </div>
+</section>
+
+<section id="accesorios">
+ <h2>Accesorios</h2>
+ <div class="cards">
+  <div class="card">
+   <h3>Accesorios para celulares</h3>
+   <p>Cargadores, cables, fundas, auriculares y mucho más.</p>
+  </div>
+ </div>
+</section>
+
+<section id="reparaciones">
+ <h2>Servicio técnico</h2>
+ <div class="cards">
+  <div class="card">
+   <h3>Reparaciones</h3>
+   <p>Cambio de pantallas, desbloqueos y soluciones para celulares.</p>
+  </div>
+  <div class="card">
+   <h3>Consultas técnicas</h3>
+   <p>Contanos qué problema tiene tu equipo y te orientamos.</p>
+  </div>
+ </div>
+</section>
+
+<section class="contact" id="contacto">
+ <h2>Contactanos</h2>
+ <p>¿Buscás un celular o necesitás una reparación?</p>
+ <p>Estamos en Cutral Co.</p>
+ <a class="btn" href="https://wa.me/5493462622324">Consultar por WhatsApp</a>
+</section>
+
+<footer>
+ <p>COCODROID</p>
+ <p>Tecnología que te acompaña.</p>
+</footer>
+
+</body>
+</html>
