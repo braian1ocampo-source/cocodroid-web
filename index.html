@@ -174,7 +174,8 @@ const supabase = window.supabase.createClient(
 );
 
 async function cargarProductos() {
-  const lista = document.getElementById("productos-lista");
+ alert("JavaScript está funcionando");
+ const lista = document.getElementById("productos-lista");
 
   const { data, error } = await supabase
     .from("Productos")
