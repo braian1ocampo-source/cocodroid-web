@@ -4,38 +4,40 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Administrador | Cocodroid</title>
+<title>Administrador Cocodroid</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;padding:20px;background:#05090c;color:white;
- font-family:Arial,sans-serif;
+ margin:0;padding:20px;background:#05090c;
+ color:white;font-family:Arial,sans-serif
 }
 main{max-width:850px;margin:auto}
 h1{text-align:center;color:#00eaff;text-shadow:0 0 15px #00eaff}
 .card{
  background:#0b1820;border:1px solid #00eaff88;
- border-radius:15px;padding:18px;margin:18px 0;
- box-shadow:0 0 15px #00eaff22;
+ border-radius:15px;padding:18px;margin:18px 0
 }
 input,button{
  width:100%;padding:13px;margin:7px 0;
- border-radius:8px;border:1px solid #00eaff66;
- font-size:16px;
+ border-radius:8px;font-size:16px
 }
-input{background:#071016;color:white}
+input{
+ background:#071016;color:white;
+ border:1px solid #00eaff66
+}
 button{
  background:#00d9ed;color:#001015;
- font-weight:bold;border:0;cursor:pointer;
+ font-weight:bold;border:0;cursor:pointer
 }
-button.sec{background:#17313c;color:white}
-button.danger{background:#a83232;color:white}
+.sec{background:#17313c;color:white}
+.danger{background:#a83232;color:white}
 .producto{
- border-bottom:1px solid #00eaff44;padding:12px 0;
+ border-bottom:1px solid #00eaff44;
+ padding:14px 0
 }
 .producto strong{color:#00eaff}
-#mensaje{color:#00eaff;white-space:pre-wrap}
 .oculto{display:none}
+#mensaje{color:#00eaff;white-space:pre-wrap}
 </style>
 </head>
 <body>
@@ -45,7 +47,7 @@ button.danger{background:#a83232;color:white}
 
 <section class="card" id="login">
 <h2>Iniciar sesión</h2>
-<input id="email" type="email" placeholder="Correo administrador">
+<input id="email" type="email" placeholder="Correo">
 <input id="password" type="password" placeholder="Contraseña">
 <button onclick="entrar()">Ingresar</button>
 <p id="errorLogin"></p>
@@ -59,14 +61,22 @@ button.danger{background:#a83232;color:white}
 </div>
 
 <div class="card">
-<h2>Agregar producto</h2>
-<div id="campos"></div>
-<button onclick="agregar()">Guardar producto</button>
+<h2 id="tituloForm">Agregar producto</h2>
+<input id="nombre" placeholder="Nombre del producto">
+<input id="categoria" placeholder="Categoría">
+<input id="marca" placeholder="Marca">
+<input id="modelo" placeholder="Modelo">
+<input id="precio" type="number" placeholder="Precio">
+<input id="stock" type="number" placeholder="Stock">
+<textarea id="descripcion" placeholder="Descripción"
+style="width:100%;padding:13px;background:#071016;color:white;border:1px solid #00eaff66;border-radius:8px"></textarea>
+<button onclick="guardar()" id="guardarBtn">Guardar producto</button>
+<button class="sec oculto" id="cancelarBtn" onclick="cancelar()">Cancelar edición</button>
 </div>
 
 <div class="card">
 <h2>Productos publicados</h2>
-<div id="lista">Cargando...</div>
+<div id="lista">Cargando productos...</div>
 </div>
 </section>
 
@@ -80,8 +90,11 @@ const CLAVE_PUBLICA="sb_publishable_0ibwE-QWaPsjmO7EqJu3Iw_dcgSUpnb";
 const db=supabase.createClient(URL_SUPABASE,CLAVE_PUBLICA);
 
 let productos=[];
-let columnas=[];
 let editando=null;
+
+function aviso(t){
+ document.getElementById("mensaje").textContent=t;
+}
 
 async function iniciar(){
  const {data:{session}}=await db.auth.getSession();
@@ -89,9 +102,9 @@ async function iniciar(){
  if(session) cargar();
 }
 
-function mostrarPanel(autorizado){
- document.getElementById("login").classList.toggle("oculto",autorizado);
- document.getElementById("panel").classList.toggle("oculto",!autorizado);
+function mostrarPanel(si){
+ document.getElementById("login").classList.toggle("oculto",si);
+ document.getElementById("panel").classList.toggle("oculto",!si);
 }
 
 async function entrar(){
@@ -113,116 +126,139 @@ async function salir(){
 }
 
 async function cargar(){
- const {data,error}=await db.from("Productos").select("*");
+ aviso("Cargando productos...");
+ const {data,error}=await db.from("Productos")
+  .select("*").order("id",{ascending:false});
+
  if(error){
+  aviso("Error al cargar: "+error.message);
   document.getElementById("lista").textContent=error.message;
   return;
  }
+
  productos=data||[];
- if(productos.length){
-  columnas=Object.keys(productos[0]).filter(k=>
-   !["id","ID","created_at","created_At"].includes(k)
-  );
-  crearCampos();
- }
  mostrarProductos();
+ aviso("Productos cargados: "+productos.length);
 }
 
-function crearCampos(valores={}){
- const area=document.getElementById("campos");
- area.innerHTML="";
- columnas.forEach(k=>{
-  const input=document.createElement("input");
-  input.placeholder=k;
-  input.dataset.columna=k;
-  input.value=valores[k]??"";
-  area.appendChild(input);
- });
+function leerFormulario(){
+ return {
+  "Nombre":document.getElementById("nombre").value.trim(),
+  "Categoría":document.getElementById("categoria").value.trim(),
+  "Marca":document.getElementById("marca").value.trim(),
+  "Modelo":document.getElementById("modelo").value.trim(),
+  "Precio":Number(document.getElementById("precio").value),
+  "Stock":Number(document.getElementById("stock").value),
+  "Descripción":document.getElementById("descripcion").value.trim()
+ };
 }
 
-function leerCampos(){
- const objeto={};
- document.querySelectorAll("#campos input").forEach(input=>{
-  objeto[input.dataset.columna]=input.value;
- });
- return objeto;
+function limpiar(){
+ ["nombre","categoria","marca","modelo","precio","stock","descripcion"]
+ .forEach(id=>document.getElementById(id).value="");
+ editando=null;
+ document.getElementById("tituloForm").textContent="Agregar producto";
+ document.getElementById("guardarBtn").textContent="Guardar producto";
+ document.getElementById("cancelarBtn").classList.add("oculto");
 }
 
-async function agregar(){
- if(!columnas.length){
-  alert("Primero necesitás tener al menos un producto para detectar las columnas.");
+function cancelar(){limpiar()}
+
+async function guardar(){
+ const datos=leerFormulario();
+
+ if(!datos.Nombre){
+  aviso("Escribí el nombre del producto.");
   return;
  }
- const {error}=await db.from("Productos").insert([leerCampos()]);
- if(error){alert(error.message);return;}
- alert("Producto agregado");
- crearCampos();
+
+ let resultado;
+
+ if(editando!==null){
+  resultado=await db.from("Productos")
+   .update(datos).eq("id",editando);
+ }else{
+  resultado=await db.from("Productos").insert([datos]);
+ }
+
+ if(resultado.error){
+  aviso("No se pudo guardar: "+resultado.error.message);
+  return;
+ }
+
+ aviso(editando!==null?"Producto actualizado.":"Producto agregado.");
+ limpiar();
+ cargar();
+}
+
+function editar(p){
+ editando=p.id;
+ document.getElementById("nombre").value=p.Nombre??"";
+ document.getElementById("categoria").value=p.Categoría??"";
+ document.getElementById("marca").value=p.Marca??"";
+ document.getElementById("modelo").value=p.Modelo??"";
+ document.getElementById("precio").value=p.Precio??"";
+ document.getElementById("stock").value=p.Stock??"";
+ document.getElementById("descripcion").value=p.Descripción??"";
+ document.getElementById("tituloForm").textContent="Editar producto";
+ document.getElementById("guardarBtn").textContent="Guardar cambios";
+ document.getElementById("cancelarBtn").classList.remove("oculto");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+async function eliminar(id){
+ if(!confirm("¿Seguro que querés eliminar este producto?"))return;
+
+ const {error}=await db.from("Productos").delete().eq("id",id);
+
+ if(error){
+  aviso("Error al eliminar: "+error.message);
+  return;
+ }
+
+ aviso("Producto eliminado.");
  cargar();
 }
 
 function mostrarProductos(){
  const lista=document.getElementById("lista");
  lista.innerHTML="";
+
+ if(!productos.length){
+  lista.textContent="Todavía no hay productos.";
+  return;
+ }
+
  productos.forEach(p=>{
-  const id=p.id??p.ID;
-  const nombre=p.Nombre??p.Modelo??"Producto";
   const div=document.createElement("div");
   div.className="producto";
-  const titulo=document.createElement("strong");
-  titulo.textContent=nombre;
-  div.appendChild(titulo);
-  div.appendChild(document.createElement("br"));
-  const detalle=document.createElement("span");
-  detalle.textContent=JSON.stringify(p);
+
+  const nombre=document.createElement("strong");
+  nombre.textContent=p.Nombre||"Sin nombre";
+  div.appendChild(nombre);
+
+  const detalle=document.createElement("p");
+  detalle.textContent=
+   "Marca: "+(p.Marca||"-")+
+   " | Modelo: "+(p.Modelo||"-")+
+   " | Precio: $"+(p.Precio??0)+
+   " | Stock: "+(p.Stock??0);
   div.appendChild(detalle);
 
-  const editar=document.createElement("button");
-  editar.className="sec";
-  editar.textContent="Editar";
-  editar.onclick=()=>editarProducto(p);
-  div.appendChild(editar);
+  const editarBtn=document.createElement("button");
+  editarBtn.className="sec";
+  editarBtn.textContent="Editar";
+  editarBtn.onclick=()=>editar(p);
+  div.appendChild(editarBtn);
 
-  const borrar=document.createElement("button");
-  borrar.className="danger";
-  borrar.textContent="Eliminar";
-  borrar.onclick=()=>eliminar(id);
-  div.appendChild(borrar);
+  const borrarBtn=document.createElement("button");
+  borrarBtn.className="danger";
+  borrarBtn.textContent="Eliminar";
+  borrarBtn.onclick=()=>eliminar(p.id);
+  div.appendChild(borrarBtn);
+
   lista.appendChild(div);
  });
-}
-
-function editarProducto(p){
- editando=p.id??p.ID;
- crearCampos(p);
- const btn=document.querySelector("#campos").parentElement.querySelector("button");
- btn.textContent="Guardar cambios";
- btn.onclick=guardarEdicion;
- window.scrollTo({top:0,behavior:"smooth"});
-}
-
-async function guardarEdicion(){
- if(editando===null){return;}
- const columna=productos[0].id!==undefined?"id":"ID";
- const {error}=await db.from("Productos")
-  .update(leerCampos()).eq(columna,editando);
- if(error){alert(error.message);return;}
- editando=null;
- crearCampos();
- const btn=document.querySelector("#campos").parentElement.querySelector("button");
- btn.textContent="Guardar producto";
- btn.onclick=agregar;
- alert("Producto actualizado");
- cargar();
-}
-
-async function eliminar(id){
- if(id===undefined){alert("No se encontró el identificador del producto.");return;}
- if(!confirm("¿Querés eliminar este producto?"))return;
- const columna=productos[0].id!==undefined?"id":"ID";
- const {error}=await db.from("Productos").delete().eq(columna,id);
- if(error){alert(error.message);return;}
- alert("Producto eliminado");
- cargar();
 }
 
 iniciar();
