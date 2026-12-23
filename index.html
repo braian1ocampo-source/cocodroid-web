@@ -7,7 +7,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cocodroid | Tecnología y Reparaciones</title>
 <meta name="description" content="Venta de celulares, accesorios y reparación de celulares en Cutral Co.">
-<style>
+.mascota{
+ width:min(440px,95%);
+ max-height:390px;
+ object-fit:contain;
+ display:block;
+ margin:0 auto 20px;
+ filter:drop-shadow(0 0 22px #00eaff);
+}<style>
 *{box-sizing:border-box}
 body{
  margin:0;
@@ -47,10 +54,45 @@ nav a:hover{color:#00eaff}
  padding:75px 20px;
  background:radial-gradient(circle,#07313b,#05090c 70%);
 }
-.hero h1{
- font-size:42px;
- margin:0 0 15px;
- text-shadow:0 0 15px #00dfff;
+.hero{
+ position:relative;
+ overflow:hidden;
+ text-align:center;
+ padding:55px 20px;
+ background:
+ radial-gradient(ellipse at 20% 40%,#00687988,transparent 45%),
+ radial-gradient(ellipse at 80% 20%,#004b7777,transparent 45%),
+ linear-gradient(135deg,#020609,#06232d,#020609);
+ border-bottom:2px solid #00eaff;
+ box-shadow:0 0 25px #00eaff66;
+}
+
+.hero:before,.hero:after{
+ content:"";
+ position:absolute;
+ top:0;
+ width:100px;
+ height:100%;
+ background:#00eaff;
+ opacity:.22;
+ filter:blur(20px);
+ pointer-events:none;
+}
+
+.hero:before{
+ left:-65px;
+ transform:skew(-25deg);
+}
+
+.hero:after{
+ right:-65px;
+ transform:skew(25deg);
+}
+
+.hero > *{
+ position:relative;
+ z-index:1;
+}
 }
 .hero p{font-size:18px;color:#c5e9ed}
 .btn{
@@ -111,6 +153,11 @@ footer{
 </nav>
 
 <div class="hero" id="inicio">
+ <img
+ class="mascota"
+ src="cocodroid-mascota.png"
+ alt="Cocodrilo de Cocodroid"
+>
  <h1>Bienvenido a Cocodroid</h1>
  <p>Tu lugar de confianza en tecnología y reparación de celulares.</p>
  <a class="btn" href="#celulares">Ver productos</a>
