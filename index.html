@@ -162,5 +162,62 @@ footer{
  <p>Tecnología que te acompaña.</p>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "https://eyqnkoyrfncigauuuqpu.supabase.co";
+const SUPABASE_KEY = "sb_publishable_0ibwE-QWaPsjmO7EqJu3Iw_dcgSUpnb
+
+const supabase = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+async function cargarProductos() {
+  const lista = document.getElementById("productos-lista");
+
+  const { data, error } = await supabase
+    .from("Productos")
+    .select("*");
+
+  if (error) {
+    lista.textContent = "No se pudieron cargar los productos.";
+    console.error(error);
+    return;
+  }
+
+  lista.replaceChildren();
+
+  if (!data || data.length === 0) {
+    lista.textContent = "Próximamente tendremos productos disponibles.";
+    return;
+  }
+
+  data.forEach(producto => {
+    const tarjeta = document.createElement("div");
+    tarjeta.className = "card";
+
+    const titulo = document.createElement("h3");
+    titulo.textContent =
+      producto.nombre || producto.modelo || producto.name || "Celular";
+
+    tarjeta.appendChild(titulo);
+
+    Object.entries(producto).forEach(([clave, valor]) => {
+      if (valor === null || valor === "" ||
+          ["id", "created_at"].includes(clave)) return;
+
+      const detalle = document.createElement("p");
+      detalle.textContent = clave + ": " + valor;
+      tarjeta.appendChild(detalle);
+    });
+
+    lista.appendChild(tarjeta);
+  });
+}
+
+cargarProductos();
+</script>
+
 </body>
 </html>
