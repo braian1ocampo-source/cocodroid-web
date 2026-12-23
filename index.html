@@ -179,7 +179,7 @@ async function cargarProductos() {
   const { data, error } = await supabase
     .from("Productos")
     .select("*");
-
+console.log("Respuesta de Supabase:", { data, error });
  if (error) {
     lista.textContent = "Error: " + error.message;
     console.error("Error Supabase:", error);
