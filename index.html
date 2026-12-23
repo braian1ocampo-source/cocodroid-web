@@ -332,7 +332,7 @@ async function cargarProductos() {
    .select("*");
 
   if (error) throw error;
-
+console.log("Productos recibidos:", data);
   lista.replaceChildren();
 
   if (!data || data.length === 0) {
