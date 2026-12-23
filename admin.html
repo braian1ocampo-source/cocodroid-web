@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Administrador | Cocodroid</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;padding:20px;background:#05090c;color:white;
+ font-family:Arial,sans-serif;
+}
+main{max-width:850px;margin:auto}
+h1{text-align:center;color:#00eaff;text-shadow:0 0 15px #00eaff}
+.card{
+ background:#0b1820;border:1px solid #00eaff88;
+ border-radius:15px;padding:18px;margin:18px 0;
+ box-shadow:0 0 15px #00eaff22;
+}
+input,button{
+ width:100%;padding:13px;margin:7px 0;
+ border-radius:8px;border:1px solid #00eaff66;
+ font-size:16px;
+}
+input{background:#071016;color:white}
+button{
+ background:#00d9ed;color:#001015;
+ font-weight:bold;border:0;cursor:pointer;
+}
+button.sec{background:#17313c;color:white}
+button.danger{background:#a83232;color:white}
+.producto{
+ border-bottom:1px solid #00eaff44;padding:12px 0;
+}
+.producto strong{color:#00eaff}
+#mensaje{color:#00eaff;white-space:pre-wrap}
+.oculto{display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>COCODROID</h1>
+<p style="text-align:center">Panel de administración</p>
+
+<section class="card" id="login">
+<h2>Iniciar sesión</h2>
+<input id="email" type="email" placeholder="Correo administrador">
+<input id="password" type="password" placeholder="Contraseña">
+<button onclick="entrar()">Ingresar</button>
+<p id="errorLogin"></p>
+</section>
+
+<section id="panel" class="oculto">
+<div class="card">
+<h2>Administración</h2>
+<button class="sec" onclick="cargar()">Actualizar productos</button>
+<button class="sec" onclick="salir()">Cerrar sesión</button>
+</div>
+
+<div class="card">
+<h2>Agregar producto</h2>
+<div id="campos"></div>
+<button onclick="agregar()">Guardar producto</button>
+</div>
+
+<div class="card">
+<h2>Productos publicados</h2>
+<div id="lista">Cargando...</div>
+</div>
+</section>
+
+<p id="mensaje"></p>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const URL_SUPABASE="https://eyqnkoyrfncigauuuqpu.supabase.co";
+const CLAVE_PUBLICA="sb_publishable_0ibwE-QWaPsjmO7EqJu3Iw_dcgSUpnb";
+const db=supabase.createClient(URL_SUPABASE,CLAVE_PUBLICA);
+
+let productos=[];
+let columnas=[];
+let editando=null;
+
+async function iniciar(){
+ const {data:{session}}=await db.auth.getSession();
+ mostrarPanel(!!session);
+ if(session) cargar();
+}
+
+function mostrarPanel(autorizado){
+ document.getElementById("login").classList.toggle("oculto",autorizado);
+ document.getElementById("panel").classList.toggle("oculto",!autorizado);
+}
+
+async function entrar(){
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+ const {error}=await db.auth.signInWithPassword({email,password});
+ if(error){
+  document.getElementById("errorLogin").textContent=error.message;
+  return;
+ }
+ document.getElementById("errorLogin").textContent="";
+ mostrarPanel(true);
+ cargar();
+}
+
+async function salir(){
+ await db.auth.signOut();
+ mostrarPanel(false);
+}
+
+async function cargar(){
+ const {data,error}=await db.from("Productos").select("*");
+ if(error){
+  document.getElementById("lista").textContent=error.message;
+  return;
+ }
+ productos=data||[];
+ if(productos.length){
+  columnas=Object.keys(productos[0]).filter(k=>
+   !["id","ID","created_at","created_At"].includes(k)
+  );
+  crearCampos();
+ }
+ mostrarProductos();
+}
+
+function crearCampos(valores={}){
+ const area=document.getElementById("campos");
+ area.innerHTML="";
+ columnas.forEach(k=>{
+  const input=document.createElement("input");
+  input.placeholder=k;
+  input.dataset.columna=k;
+  input.value=valores[k]??"";
+  area.appendChild(input);
+ });
+}
+
+function leerCampos(){
+ const objeto={};
+ document.querySelectorAll("#campos input").forEach(input=>{
+  objeto[input.dataset.columna]=input.value;
+ });
+ return objeto;
+}
+
+async function agregar(){
+ if(!columnas.length){
+  alert("Primero necesitás tener al menos un producto para detectar las columnas.");
+  return;
+ }
+ const {error}=await db.from("Productos").insert([leerCampos()]);
+ if(error){alert(error.message);return;}
+ alert("Producto agregado");
+ crearCampos();
+ cargar();
+}
+
+function mostrarProductos(){
+ const lista=document.getElementById("lista");
+ lista.innerHTML="";
+ productos.forEach(p=>{
+  const id=p.id??p.ID;
+  const nombre=p.Nombre??p.Modelo??"Producto";
+  const div=document.createElement("div");
+  div.className="producto";
+  const titulo=document.createElement("strong");
+  titulo.textContent=nombre;
+  div.appendChild(titulo);
+  div.appendChild(document.createElement("br"));
+  const detalle=document.createElement("span");
+  detalle.textContent=JSON.stringify(p);
+  div.appendChild(detalle);
+
+  const editar=document.createElement("button");
+  editar.className="sec";
+  editar.textContent="Editar";
+  editar.onclick=()=>editarProducto(p);
+  div.appendChild(editar);
+
+  const borrar=document.createElement("button");
+  borrar.className="danger";
+  borrar.textContent="Eliminar";
+  borrar.onclick=()=>eliminar(id);
+  div.appendChild(borrar);
+  lista.appendChild(div);
+ });
+}
+
+function editarProducto(p){
+ editando=p.id??p.ID;
+ crearCampos(p);
+ const btn=document.querySelector("#campos").parentElement.querySelector("button");
+ btn.textContent="Guardar cambios";
+ btn.onclick=guardarEdicion;
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+async function guardarEdicion(){
+ if(editando===null){return;}
+ const columna=productos[0].id!==undefined?"id":"ID";
+ const {error}=await db.from("Productos")
+  .update(leerCampos()).eq(columna,editando);
+ if(error){alert(error.message);return;}
+ editando=null;
+ crearCampos();
+ const btn=document.querySelector("#campos").parentElement.querySelector("button");
+ btn.textContent="Guardar producto";
+ btn.onclick=agregar;
+ alert("Producto actualizado");
+ cargar();
+}
+
+async function eliminar(id){
+ if(id===undefined){alert("No se encontró el identificador del producto.");return;}
+ if(!confirm("¿Querés eliminar este producto?"))return;
+ const columna=productos[0].id!==undefined?"id":"ID";
+ const {error}=await db.from("Productos").delete().eq(columna,id);
+ if(error){alert(error.message);return;}
+ alert("Producto eliminado");
+ cargar();
+}
+
+iniciar();
+</script>
+</body>
+</html>
