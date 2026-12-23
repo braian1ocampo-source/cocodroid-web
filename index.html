@@ -1,5 +1,6 @@
 
 
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -7,34 +8,36 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cocodroid | Tecnología y Reparaciones</title>
 <meta name="description" content="Venta de celulares, accesorios y reparación de celulares en Cutral Co.">
+
 <style>
-.mascota{
- width:min(440px,95%);
- max-height:390px;
- object-fit:contain;
- display:block;
- margin:0 auto 20px;
- filter:drop-shadow(0 0 22px #00eaff);}
 *{box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
 body{
  margin:0;
  background:#05090c;
  color:white;
  font-family:Arial,sans-serif;
 }
+
 header{
- padding:22px 16px;
+ padding:25px 16px;
  text-align:center;
- background:#080e13;
+ background:linear-gradient(135deg,#020609,#102832,#020609);
  border-bottom:2px solid #00eaff;
 }
+
 .logo{
- font-size:38px;
+ font-size:42px;
  font-weight:900;
- color:#fff;
- text-shadow:0 0 12px #00eaff,0 0 25px #00aaff;
+ letter-spacing:3px;
+ color:white;
+ text-shadow:0 0 12px #00eaff,0 0 30px #00aaff;
 }
+
 header p{color:#00eaff;margin:8px 0 0}
+
 nav{
  display:flex;
  justify-content:center;
@@ -42,19 +45,20 @@ nav{
  gap:18px;
  padding:16px 8px;
  background:#0b141b;
+ border-bottom:1px solid #00eaff55;
 }
+
 nav a{
  color:white;
  text-decoration:none;
  font-weight:bold;
 }
+
 nav a:hover{color:#00eaff}
 
 .hero{
- position:relative;
- overflow:hidden;
  text-align:center;
- padding:55px 20px;
+ padding:75px 18px;
  background:
  radial-gradient(ellipse at 20% 40%,#00687988,transparent 45%),
  radial-gradient(ellipse at 80% 20%,#004b7777,transparent 45%),
@@ -63,52 +67,38 @@ nav a:hover{color:#00eaff}
  box-shadow:0 0 25px #00eaff66;
 }
 
-.hero:before,.hero:after{
- content:"";
- position:absolute;
- top:0;
- width:100px;
- height:100%;
- background:#00eaff;
- opacity:.22;
- filter:blur(20px);
- pointer-events:none;
+.hero h1{
+ font-size:38px;
+ text-shadow:0 0 15px #00eaff;
 }
 
-.hero:before{
- left:-65px;
- transform:skew(-25deg);
+.hero p{
+ font-size:18px;
+ color:#c5e9ed;
+ line-height:1.6;
 }
 
-.hero:after{
- right:-65px;
- transform:skew(25deg);
+.hero h2{
+ color:#00eaff;
+ font-size:21px;
 }
 
-.hero > *{
- position:relative;
- z-index:1;
-}
-.hero p{font-size:18px;color:#c5e9ed}
 .btn{
  display:inline-block;
- padding:14px 25px;
- margin:12px 5px;
+ padding:14px 23px;
+ margin:10px 5px;
  border-radius:30px;
  background:linear-gradient(135deg,#00f0ff,#008ca9);
  color:#001014;
  text-decoration:none;
  font-weight:900;
- font-size:17px;
+ font-size:16px;
  border:1px solid #8af8ff;
  box-shadow:0 0 12px #00eaff,0 0 25px #008cff66;
  transition:.3s;
 }
 
-.btn:hover{
- transform:scale(1.06);
- box-shadow:0 0 25px #00eaff;
-}
+.btn:hover{transform:scale(1.05)}
 
 .btn-whatsapp{
  background:linear-gradient(135deg,#20ff78,#00b85a);
@@ -116,11 +106,24 @@ nav a:hover{color:#00eaff}
  color:#001b0b;
  box-shadow:0 0 15px #20ff7888;
 }
-section{padding:45px 18px;text-align:center}
+
+.btn-instagram{
+ background:linear-gradient(135deg,#ff9b45,#e1306c,#833ab4);
+ border:1px solid #ffb2d0;
+ color:white;
+ box-shadow:0 0 15px #e1306c88;
+}
+
+section{
+ padding:45px 18px;
+ text-align:center;
+}
+
 section h2{
  color:#00eaff;
  font-size:29px;
 }
+
 .cards{
  display:grid;
  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
@@ -128,50 +131,55 @@ section h2{
  max-width:950px;
  margin:25px auto;
 }
+
 .card{
  background:linear-gradient(145deg,#102832,#050b10);
  border:1.5px solid #00eaff;
  border-radius:17px;
  padding:25px 18px;
- box-shadow:
- 0 0 10px #00eaff55,
- inset 0 0 15px #00eaff11;
- transition:all .3s ease;
- position:relative;
- overflow:hidden;
+ box-shadow:0 0 10px #00eaff55;
+ transition:.3s;
 }
 
 .card:hover{
  transform:translateY(-5px);
- box-shadow:
- 0 0 20px #00eaff99,
- inset 0 0 20px #00eaff22;
+ box-shadow:0 0 20px #00eaff99;
 }
 
 .card h3{
  color:#00eaff;
- text-shadow:0 0 9px #00eaff88;
  font-size:22px;
 }
 
 .card p{
- color:#e0faff;
- line-height:1.5;
- font-size:17px;
+ color:#d1e5e9;
+ line-height:1.6;
+ font-size:16px;
 }
-.card h3{color:#00eaff}
-.card p{color:#d1dce0;line-height:1.5}
+
 .contact{
  background:#0b141b;
+ border-top:1px solid #00eaff55;
 }
+
 footer{
  text-align:center;
  padding:25px;
  color:#8da6ad;
  border-top:1px solid #007f91;
 }
+
+footer strong{color:#00eaff}
+
+@media(max-width:480px){
+ .logo{font-size:34px}
+ .hero h1{font-size:30px}
+ nav{gap:13px}
+ nav a{font-size:14px}
+}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -188,25 +196,33 @@ footer{
 </nav>
 
 <div class="hero" id="inicio">
- <img
- class="mascota"
- src="cocodroid-mascota.png"
- alt="Cocodrilo de Cocodroid"
->
- <h1>Bienvenido a Cocodroid</h1>
- <p>Tu lugar de confianza en tecnología y reparación de celulares.</p>
+ <h2>BIENVENIDO A</h2>
+ <h1>COCODROID</h1>
+ <p>Tu lugar de confianza en tecnología.</p>
+ <p>Venta de celulares, accesorios y servicio técnico especializado.</p>
+
  <a class="btn" href="#celulares">Ver productos</a>
- <a class="btn" href="#contacto">Consultar</a>
+
+ <a class="btn btn-whatsapp"
+ href="https://wa.me/5493462622324?text=Hola%20Cocodroid%2C%20quiero%20hacer%20una%20consulta.">
+ Consultar por WhatsApp
+ </a>
+
+ <br>
+
+ <a class="btn btn-instagram"
+ href="https://www.instagram.com/cocodroid.vt/"
+ target="_blank" rel="noopener">
+ Instagram
+ </a>
 </div>
 
 <section id="celulares">
-  <h2>Celulares disponibles</h2>
-  <div id="productos-lista" class="cards">
-    <p>Cargando productos...</p>
-  </div>
+ <h2>Celulares disponibles</h2>
+ <div id="productos-lista" class="cards">
+  <p>Cargando productos...</p>
+ </div>
 </section>
-
-
 
 <section id="accesorios">
  <h2>Accesorios</h2>
@@ -214,21 +230,56 @@ footer{
   <div class="card">
    <h3>Accesorios para celulares</h3>
    <p>Cargadores, cables, fundas, auriculares y mucho más.</p>
+   <a class="btn btn-whatsapp"
+   href="https://wa.me/5493462622324?text=Hola%2C%20quiero%20consultar%20por%20accesorios.">
+   Consultar accesorios
+   </a>
   </div>
  </div>
 </section>
 
 <section id="reparaciones">
  <h2>Servicio técnico</h2>
+ <p>¡Soluciones para tu celular!</p>
+
  <div class="cards">
+
   <div class="card">
    <h3>Reparaciones</h3>
-   <p>Cambio de pantallas, desbloqueos y soluciones para celulares.</p>
+   <p>Reparamos celulares y solucionamos diferentes problemas.</p>
+   <a class="btn btn-whatsapp"
+   href="https://wa.me/5493462622324?text=Hola%20Cocodroid%2C%20quiero%20consultar%20por%20una%20reparaci%C3%B3n.">
+   Consultar reparación
+   </a>
   </div>
+
+  <div class="card">
+   <h3>Cambio de pantallas</h3>
+   <p>Consultá por cambio de pantalla para tu equipo.</p>
+   <a class="btn btn-whatsapp"
+   href="https://wa.me/5493462622324?text=Hola%2C%20quiero%20consultar%20por%20un%20cambio%20de%20pantalla.">
+   Consultar pantalla
+   </a>
+  </div>
+
+  <div class="card">
+   <h3>Desbloqueos</h3>
+   <p>Consultas sobre servicios de desbloqueo de celulares.</p>
+   <a class="btn btn-whatsapp"
+   href="https://wa.me/5493462622324?text=Hola%2C%20quiero%20consultar%20por%20un%20desbloqueo.">
+   Consultar desbloqueo
+   </a>
+  </div>
+
   <div class="card">
    <h3>Consultas técnicas</h3>
    <p>Contanos qué problema tiene tu equipo y te orientamos.</p>
+   <a class="btn btn-whatsapp"
+   href="https://wa.me/5493462622324?text=Hola%20Cocodroid%2C%20tengo%20una%20consulta%20t%C3%A9cnica.">
+   Hacer consulta
+   </a>
   </div>
+
  </div>
 </section>
 
@@ -236,14 +287,24 @@ footer{
  <h2>Contactanos</h2>
  <p>¿Buscás un celular o necesitás una reparación?</p>
  <p>Estamos en Cutral Co.</p>
- <a class="btn" href="https://wa.me/5493462622324">Consultar por WhatsApp</a>
+
+ <a class="btn btn-whatsapp"
+ href="https://wa.me/5493462622324?text=Hola%20Cocodroid%2C%20quiero%20hacer%20una%20consulta.">
+ WhatsApp
+ </a>
+
+ <a class="btn btn-instagram"
+ href="https://www.instagram.com/cocodroid.vt/"
+ target="_blank" rel="noopener">
+ Seguinos en Instagram
+ </a>
 </section>
 
 <footer>
- <p>COCODROID</p>
+ <strong>COCODROID</strong>
  <p>Tecnología que te acompaña.</p>
+ <p>Cutral Co</p>
 </footer>
-
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -252,75 +313,84 @@ const SUPABASE_URL = "https://eyqnkoyrfncigauuuqpu.supabase.co";
 const SUPABASE_KEY = "sb_publishable_0ibwE-QWaPsjmO7EqJu3Iw_dcgSUpnb";
 
 async function cargarProductos() {
-  const lista = document.getElementById("productos-lista");
+ const lista = document.getElementById("productos-lista");
 
-  if (!lista) {
-    console.error("No se encontró productos-lista");
-    return;
+ if (!lista) return;
+
+ lista.textContent = "Conectando con Supabase...";
+
+ try {
+  if (!window.supabase) {
+   throw new Error("No se pudo cargar Supabase.");
   }
 
-  lista.textContent = "Conectando con Supabase...";
+  const cliente = window.supabase.createClient(
+   SUPABASE_URL,
+   SUPABASE_KEY
+  );
 
-  try {
-    if (!window.supabase) {
-      throw new Error("No se pudo cargar la librería de Supabase.");
-    }
+  const { data, error } = await cliente
+   .from("Productos")
+   .select("*");
 
-    const cliente = window.supabase.createClient(
-      SUPABASE_URL,
-      SUPABASE_KEY
-    );
+  if (error) throw error;
 
-    const { data, error } = await cliente
-      .from("Productos")
-      .select("*");
+  lista.replaceChildren();
 
-    if (error) throw error;
-
-    lista.replaceChildren();
-
-    if (!data || data.length === 0) {
-      lista.textContent = "Próximamente tendremos productos disponibles.";
-      return;
-    }
-
-    data.forEach(producto => {
-      const tarjeta = document.createElement("div");
-      tarjeta.className = "card";
-
-      const titulo = document.createElement("h3");
-      titulo.textContent =
-        producto.Nombre ||
-        producto.Modelo ||
-        producto.Nombre_producto ||
-        "Celular";
-
-      tarjeta.appendChild(titulo);
-
-      Object.entries(producto).forEach(([clave, valor]) => {
-        if (
-          valor === null ||
-          valor === "" ||
-          ["id", "created_at"].includes(clave)
-        ) return;
-
-        const detalle = document.createElement("p");
-        detalle.textContent = clave + ": " + valor;
-        tarjeta.appendChild(detalle);
-      });
-
-      lista.appendChild(tarjeta);
-    });
-
-  } catch (error) {
-    console.error("Error al cargar productos:", error);
-    lista.textContent = "No se pudieron cargar los productos: " + error.message;
+  if (!data || data.length === 0) {
+   lista.textContent = "Próximamente tendremos productos disponibles.";
+   return;
   }
+
+  data.forEach(producto => {
+   const tarjeta = document.createElement("div");
+   tarjeta.className = "card";
+
+   const titulo = document.createElement("h3");
+   titulo.textContent =
+    producto.Nombre ||
+    producto.Modelo ||
+    producto.Nombre_producto ||
+    "Celular";
+
+   tarjeta.appendChild(titulo);
+
+   Object.entries(producto).forEach(([clave, valor]) => {
+    if (
+     valor === null ||
+     valor === "" ||
+     ["id", "created_at"].includes(clave)
+    ) return;
+
+    if (
+     ["Nombre", "Modelo", "Nombre_producto"].includes(clave) &&
+     valor === titulo.textContent
+    ) return;
+
+    const detalle = document.createElement("p");
+    detalle.textContent = clave + ": " + valor;
+    tarjeta.appendChild(detalle);
+   });
+
+   const boton = document.createElement("a");
+   boton.className = "btn btn-whatsapp";
+   boton.href =
+    "https://wa.me/5493462622324?text=" +
+    encodeURIComponent("Hola Cocodroid, quiero consultar por " + titulo.textContent);
+   boton.textContent = "Consultar por este celular";
+
+   tarjeta.appendChild(boton);
+   lista.appendChild(tarjeta);
+  });
+
+ } catch (error) {
+  console.error("Error al cargar productos:", error);
+  lista.textContent = "No se pudieron cargar los productos: " + error.message;
+ }
 }
 
 cargarProductos();
 </script>
-
 
 </body>
 </html>
