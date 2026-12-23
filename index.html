@@ -168,57 +168,76 @@ footer{
 const SUPABASE_URL = "https://eyqnkoyrfncigauuuqpu.supabase.co";
 const SUPABASE_KEY = "sb_publishable_0ibwE-QWaPsjmO7EqJu3Iw_dcgSUpnb";
 
-const supabase = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-
 async function cargarProductos() {
- alert("JavaScript está funcionando");
- const lista = document.getElementById("productos-lista");
+  const lista = document.getElementById("productos-lista");
 
-  const { data, error } = await supabase
-    .from("Productos")
-    .select("*");
-console.log("Respuesta de Supabase:", { data, error });
- if (error) {
-    lista.textContent = "Error: " + error.message;
-    console.error("Error Supabase:", error);
-    return;
-}
-lista.textContent = "¡Conexión con Supabase correcta!";
-  lista.replaceChildren();
-
-  if (!data || data.length === 0) {
-    lista.textContent = "Próximamente tendremos productos disponibles.";
+  if (!lista) {
+    console.error("No se encontró productos-lista");
     return;
   }
 
-  data.forEach(producto => {
-    const tarjeta = document.createElement("div");
-    tarjeta.className = "card";
+  lista.textContent = "Conectando con Supabase...";
 
-    const titulo = document.createElement("h3");
-titulo.textContent =
-  producto.Nombre || producto.Modelo || producto.Nombre_producto || "Celular";
+  try {
+    if (!window.supabase) {
+      throw new Error("No se pudo cargar la librería de Supabase.");
+    }
 
-    tarjeta.appendChild(titulo);
+    const cliente = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
 
-    Object.entries(producto).forEach(([clave, valor]) => {
-      if (valor === null || valor === "" ||
-          ["id", "created_at"].includes(clave)) return;
+    const { data, error } = await cliente
+      .from("Productos")
+      .select("*");
 
-      const detalle = document.createElement("p");
-      detalle.textContent = clave + ": " + valor;
-      tarjeta.appendChild(detalle);
+    if (error) throw error;
+
+    lista.replaceChildren();
+
+    if (!data || data.length === 0) {
+      lista.textContent = "Próximamente tendremos productos disponibles.";
+      return;
+    }
+
+    data.forEach(producto => {
+      const tarjeta = document.createElement("div");
+      tarjeta.className = "card";
+
+      const titulo = document.createElement("h3");
+      titulo.textContent =
+        producto.Nombre ||
+        producto.Modelo ||
+        producto.Nombre_producto ||
+        "Celular";
+
+      tarjeta.appendChild(titulo);
+
+      Object.entries(producto).forEach(([clave, valor]) => {
+        if (
+          valor === null ||
+          valor === "" ||
+          ["id", "created_at"].includes(clave)
+        ) return;
+
+        const detalle = document.createElement("p");
+        detalle.textContent = clave + ": " + valor;
+        tarjeta.appendChild(detalle);
+      });
+
+      lista.appendChild(tarjeta);
     });
 
-    lista.appendChild(tarjeta);
-  });
+  } catch (error) {
+    console.error("Error al cargar productos:", error);
+    lista.textContent = "No se pudieron cargar los productos: " + error.message;
+  }
 }
 
 cargarProductos();
 </script>
+
 
 </body>
 </html>
