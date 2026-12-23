@@ -185,7 +185,7 @@ console.log("Respuesta de Supabase:", { data, error });
     console.error("Error Supabase:", error);
     return;
 }
-
+lista.textContent = "¡Conexión con Supabase correcta!";
   lista.replaceChildren();
 
   if (!data || data.length === 0) {
