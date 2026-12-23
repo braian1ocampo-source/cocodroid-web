@@ -180,11 +180,11 @@ async function cargarProductos() {
     .from("Productos")
     .select("*");
 
-  if (error) {
-    lista.textContent = "No se pudieron cargar los productos.";
-    console.error(error);
+ if (error) {
+    lista.textContent = "Error: " + error.message;
+    console.error("Error Supabase:", error);
     return;
-  }
+}
 
   lista.replaceChildren();
 
