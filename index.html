@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cocodroid | Tienda y Servicio Técnico</title>
-<meta name="description" content="Celulares, accesorios, repuestos y servicio técnico en Cutral Co.">
+<meta name="description" content="Celulares, accesorios, repuestos y servicio técnico en Cutral Co y Venado Tuerto.">
 
 <style>
 *{box-sizing:border-box}
@@ -35,9 +35,7 @@ header{
  align-items:center;
  gap:12px;
 }
-.brand-block{
- text-align:left;
-}
+.brand-block{text-align:left}
 .logo{
  font-size:clamp(30px,7vw,53px);
  font-weight:1000;
@@ -145,6 +143,79 @@ nav a:hover{
  color:white;
  border-color:#ffb2d0;
 }
+
+/* NUEVA SECCION QUIENES SOMOS */
+.about{
+ background:
+ radial-gradient(ellipse at 50% 0%,#004e6080,transparent 65%),
+ linear-gradient(140deg,#07141c,#02070b);
+ border-bottom:1px solid #00dfff77;
+}
+.about-box{
+ max-width:950px;
+ margin:0 auto;
+ padding:28px 25px;
+ background:linear-gradient(145deg,#102832,#040b10);
+ border:1.5px solid var(--cyan);
+ border-radius:7px 25px 7px 25px;
+ box-shadow:0 0 18px #00dfff44;
+}
+.about-box h2{
+ color:var(--cyan);
+ font-size:28px;
+ margin:0 0 20px;
+ text-shadow:0 0 12px #00dfff88;
+}
+.about-box p{
+ color:#d4e9ee;
+ font-size:15px;
+ line-height:1.9;
+ margin:12px 0;
+}
+.about-services{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:10px;
+ margin:22px 0;
+}
+.about-services span{
+ padding:9px 13px;
+ color:#dffaff;
+ background:#061c26;
+ border:1px solid #00dfff77;
+ border-radius:8px;
+ font-size:13px;
+}
+.locations{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:14px;
+ margin:24px 0 10px;
+}
+.location-box{
+ padding:16px 10px;
+ background:#04141c;
+ border:1px solid var(--cyan);
+ border-radius:8px 18px 8px 18px;
+ box-shadow:0 0 10px #00dfff33;
+}
+.location-box strong{
+ display:block;
+ color:var(--cyan);
+ font-size:16px;
+ margin-bottom:7px;
+}
+.location-box span{
+ color:#c8e0e6;
+ font-size:13px;
+}
+.about-attention{
+ color:var(--cyan)!important;
+ font-weight:bold;
+ margin-top:22px!important;
+}
+
 section{padding:38px 15px;text-align:center}
 .section-title{
  max-width:1050px;
@@ -261,23 +332,10 @@ input,textarea{
  margin:6px 0;
 }
 @media(max-width:480px){
- header{
-  padding:16px 10px;
-  gap:7px;
- }
- .logo{
-  font-size:clamp(25px,7vw,34px);
-  letter-spacing:2px;
- }
- header p{
-  font-size:9px;
-  letter-spacing:1px;
- }
- .cart-top{
-  gap:5px;
-  padding:9px 8px;
-  font-size:11px;
- }
+ header{padding:16px 10px;gap:7px}
+ .logo{font-size:clamp(25px,7vw,34px);letter-spacing:2px}
+ header p{font-size:9px;letter-spacing:1px}
+ .cart-top{gap:5px;padding:9px 8px;font-size:11px}
  .cart-top span{font-size:19px}
  #contador{padding:3px 6px}
  nav{gap:7px}
@@ -288,6 +346,10 @@ input,textarea{
  .card{padding:15px 10px}
  .card h3{font-size:17px}
  .btn{font-size:13px;padding:11px}
+ .about-box{padding:22px 15px}
+ .about-box h2{font-size:24px}
+ .about-box p{font-size:14px}
+ .locations{grid-template-columns:1fr}
 }
 @media(max-width:350px){
  .cards{grid-template-columns:1fr}
@@ -314,6 +376,7 @@ input,textarea{
 
 <nav>
  <a href="#inicio">⌂ INICIO</a>
+ <a href="#nosotros">¿QUIÉNES SOMOS?</a>
  <a href="#celulares">▣ CELULARES</a>
  <a href="#accesorios">♫ ACCESORIOS</a>
  <a href="#repuestos">⚙ REPUESTOS</a>
@@ -331,6 +394,57 @@ input,textarea{
  CONSULTAR POR WHATSAPP
  </a>
 </div>
+
+<!-- NUEVA SECCION: QUIENES SOMOS -->
+<section class="about" id="nosotros">
+ <div class="about-box">
+
+  <h2>¿QUIÉNES SOMOS?</h2>
+
+  <p>
+   En <strong>COCODROID</strong> somos un equipo de servicio técnico
+   dedicado a la reparación y venta de equipos.
+  </p>
+
+  <p>
+   Realizamos cambios de pantalla, baterías, desbloqueos,
+   mantenimiento de notebooks y PCs, y reparaciones en general.
+  </p>
+
+  <div class="about-services">
+   <span>📱 Reparación de celulares</span>
+   <span>🔋 Cambio de baterías</span>
+   <span>🖥️ Mantenimiento de PCs</span>
+   <span>💻 Notebooks</span>
+   <span>🔓 Desbloqueos</span>
+   <span>🔧 Reparaciones generales</span>
+  </div>
+
+  <div class="locations">
+
+   <div class="location-box">
+    <strong>📍 CUTRAL CO</strong>
+    <span>Neuquén</span>
+   </div>
+
+   <div class="location-box">
+    <strong>📍 VENADO TUERTO</strong>
+    <span>Santa Fe</span>
+   </div>
+
+  </div>
+
+  <p class="about-attention">
+   ATENCIÓN CENTRALIZADA POR WHATSAPP
+  </p>
+
+  <a class="btn btn-whatsapp"
+   href="https://wa.me/5493462622324?text=Hola%20Cocodroid%2C%20quiero%20hacer%20una%20consulta.">
+   CONSULTAR POR WHATSAPP
+  </a>
+
+ </div>
+</section>
 
 <section id="celulares">
  <h2 class="section-title"><span>▣</span> CELULARES</h2>
@@ -428,15 +542,16 @@ input,textarea{
 
 <section class="contact" id="contacto">
  <h2 class="section-title"><span>✉</span> CONTACTANOS</h2>
- <p>Estamos en Cutral Co.</p>
+ <p>Atendemos en Cutral Co, Neuquén, y Venado Tuerto, Santa Fe.</p>
+ <p>Atención centralizada por WhatsApp.</p>
  <a class="btn btn-whatsapp" href="https://wa.me/5493462622324?text=Hola%20Cocodroid%2C%20quiero%20hacer%20una%20consulta.">WHATSAPP</a>
  <a class="btn btn-instagram" href="https://www.instagram.com/cocodroid.vt/" target="_blank" rel="noopener">INSTAGRAM</a>
 </section>
 
 <footer>
  <strong>COCODROID</strong>
- <p>Tecnología que te acompaña.</p>
- <p>Cutral Co</p>
+ <p>Venta y servicio técnico.</p>
+ <p>Cutral Co, Neuquén · Venado Tuerto, Santa Fe</p>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
