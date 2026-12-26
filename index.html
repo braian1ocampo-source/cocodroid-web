@@ -1,11 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cocodroid | Tienda y Servicio Técnico</title>
-<meta name="description" content="Celulares, accesorios, repuestos y servicio técnico en Cutral Co y Venado Tuerto.">
+<meta name="description" content="Celulares, accesorios, repuestos y servicio técnico en Cutral Co, Venado Tuerto y Coronel Pringles.">
 
 <style>
 *{box-sizing:border-box}
@@ -42,13 +41,45 @@ nav a:hover{background:var(--cyan);color:#001018;box-shadow:0 0 15px var(--cyan)
 .about-box p{color:#d4e9ee;font-size:15px;line-height:1.9;margin:12px 0}
 .about-services{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:22px 0}
 .about-services span{padding:9px 13px;color:#dffaff;background:#061c26;border:1px solid #00dfff77;border-radius:8px;font-size:13px}
-.locations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:24px 0 10px}
-.location-box{display:block;padding:16px 10px;background:#04141c;border:1px solid var(--cyan);border-radius:8px 18px 8px 18px;box-shadow:0 0 10px #00dfff33;text-decoration:none;cursor:pointer;transition:.2s}
-.location-box:hover{transform:translateY(-3px);background:#082431;box-shadow:0 0 18px #00dfff88}
+
+/* UBICACIONES COMPACTAS */
+.locations{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:8px;
+ margin:15px 0 8px;
+}
+.location-box{
+ display:block;
+ padding:10px 9px;
+ background:#04141c;
+ border:1px solid var(--cyan);
+ border-radius:7px 13px 7px 13px;
+ box-shadow:0 0 8px #00dfff22;
+ text-decoration:none;
+ cursor:pointer;
+ transition:.2s;
+ text-align:center;
+}
+.location-box:hover{
+ transform:translateY(-2px);
+ background:#082431;
+ box-shadow:0 0 14px #00dfff66;
+}
 .location-box:active{transform:scale(.98)}
-.location-box strong{display:block;color:var(--cyan);font-size:16px;margin-bottom:7px}
-.location-box span{color:#c8e0e6;font-size:13px}
-.about-attention{color:var(--cyan)!important;font-weight:bold;margin-top:22px!important}
+.location-box strong{
+ display:block;
+ color:var(--cyan);
+ font-size:13px;
+ margin-bottom:4px;
+}
+.location-box span{
+ color:#c8e0e6;
+ font-size:11px;
+}
+.location-box:last-child{grid-column:1/-1}
+.about-attention{color:var(--cyan)!important;font-weight:bold;margin-top:18px!important}
+
 section{padding:38px 15px;text-align:center}
 .section-title{max-width:1050px;margin:0 auto 23px;padding:15px;text-align:left;font-size:25px;color:white;background:linear-gradient(90deg,#06151e,#02070b);border:1px solid var(--cyan);border-left:5px solid var(--cyan);border-radius:7px 22px 7px 22px;box-shadow:0 0 13px #00dfff44}
 .section-title span{color:var(--cyan);margin-right:10px}
@@ -293,7 +324,10 @@ input,textarea{width:100%;padding:12px;background:#020a10;color:white;border:1px
  .about-box{padding:22px 15px}
  .about-box h2{font-size:24px}
  .about-box p{font-size:14px}
- .locations{grid-template-columns:1fr}
+ .locations{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .location-box{padding:9px 5px}
+ .location-box strong{font-size:11px}
+ .location-box span{font-size:10px}
  #coco-player{right:8px;bottom:8px}
  #coco-assistant{left:12px;bottom:15px}
  #coco-robot-button{width:66px;height:66px}
@@ -358,14 +392,24 @@ input,textarea{width:100%;padding:12px;background:#020a10;color:white;border:1px
    <span>🔓 Desbloqueos</span>
    <span>🔧 Reparaciones generales</span>
   </div>
+
   <div class="locations">
    <a class="location-box" href="https://www.google.com/maps/search/?api=1&query=Cutral+Co%2C+Neuqu%C3%A9n%2C+Argentina" target="_blank" rel="noopener">
-    <strong>📍 CUTRAL CO</strong><span>Neuquén · VER EN EL MAPA</span>
+    <strong>📍 CUTRAL CO</strong>
+    <span>Neuquén · VER EN EL MAPA</span>
    </a>
+
    <a class="location-box" href="https://www.google.com/maps/search/?api=1&query=Venado+Tuerto%2C+Santa+Fe%2C+Argentina" target="_blank" rel="noopener">
-    <strong>📍 VENADO TUERTO</strong><span>Santa Fe · VER EN EL MAPA</span>
+    <strong>📍 VENADO TUERTO</strong>
+    <span>Santa Fe · VER EN EL MAPA</span>
+   </a>
+
+   <a class="location-box" href="https://www.google.com/maps/search/?api=1&query=Coronel+Pringles%2C+Buenos+Aires%2C+Argentina" target="_blank" rel="noopener">
+    <strong>📍 CORONEL PRINGLES</strong>
+    <span>Buenos Aires · VER EN EL MAPA</span>
    </a>
   </div>
+
   <p class="about-attention">ATENCIÓN CENTRALIZADA POR WHATSAPP</p>
   <a class="btn btn-whatsapp" href="https://wa.me/5493462622324?text=Hola%20Cocodroid%2C%20quiero%20hacer%20una%20consulta.">CONSULTAR POR WHATSAPP</a>
  </div>
@@ -425,6 +469,7 @@ input,textarea{width:100%;padding:12px;background:#020a10;color:white;border:1px
    <a class="btn btn-whatsapp" href="https://wa.me/5493462622324?text=Hola%2C%20quiero%20consultar%20por%20un%20desbloqueo.">Consultar</a>
   </div>
  </div>
+
  <div id="repuestos">
   <h2 class="section-title"><span>⚙</span> REPUESTOS</h2>
   <p class="section-subtitle">Repuestos y componentes para celulares.</p>
@@ -444,7 +489,7 @@ input,textarea{width:100%;padding:12px;background:#020a10;color:white;border:1px
 
 <section class="contact" id="contacto">
  <h2 class="section-title"><span>✉</span> CONTACTANOS</h2>
- <p>Atendemos en Cutral Co, Neuquén, y Venado Tuerto, Santa Fe.</p>
+ <p>Atendemos en Cutral Co, Neuquén; Venado Tuerto, Santa Fe; y Coronel Pringles, Buenos Aires.</p>
  <p>Atención centralizada por WhatsApp.</p>
  <a class="btn btn-whatsapp" href="https://wa.me/5493462622324?text=Hola%20Cocodroid%2C%20quiero%20hacer%20una%20consulta.">WHATSAPP</a>
  <a class="btn btn-instagram" href="https://www.instagram.com/cocodroid.vt/" target="_blank" rel="noopener">INSTAGRAM</a>
@@ -453,7 +498,7 @@ input,textarea{width:100%;padding:12px;background:#020a10;color:white;border:1px
 <footer>
  <strong>COCODROID</strong>
  <p>Venta y servicio técnico.</p>
- <p>Cutral Co, Neuquén · Venado Tuerto, Santa Fe</p>
+ <p>Cutral Co, Neuquén · Venado Tuerto, Santa Fe · Coronel Pringles, Buenos Aires</p>
 </footer>
 
 <!-- ASISTENTE VIRTUAL FLOTANTE -->
@@ -769,7 +814,6 @@ cocoRobotButton.addEventListener("pointermove",function(event){
  cocoAssistant.style.right="auto";
  cocoAssistant.style.bottom="auto";
 
- /* Mueve el mensaje al lado que tenga espacio */
  if(izquierda+ancho+210>window.innerWidth){
   cocoAssistant.classList.add("label-left");
  }else{
@@ -922,7 +966,7 @@ function cocoResponder(texto){
  }
 
  if(/ubicacion|direccion|donde|localidad|ciudad/.test(consulta)){
-  return "Cocodroid tiene atención en Cutral Co (Neuquén) y Venado Tuerto (Santa Fe). En la sección ¿Quiénes somos? de esta página tenés los accesos para ver ambas ubicaciones en el mapa.";
+  return "Cocodroid tiene atención en Cutral Co (Neuquén), Venado Tuerto (Santa Fe) y Coronel Pringles (Buenos Aires). En la sección ¿Quiénes somos? podés ver las ubicaciones en el mapa.";
  }
 
  if(/whatsapp|persona|humano|contacto|hablar/.test(consulta)){
