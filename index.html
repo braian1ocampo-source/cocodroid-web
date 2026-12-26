@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -105,6 +106,43 @@ section{padding:38px 15px;text-align:center}
 .hidden{display:none!important}
 .empty{color:#9bbbc4;padding:25px;grid-column:1/-1}
 
+/* AREA PARA TECNICOS */
+.technicians-intro{
+ max-width:950px;
+ margin:0 auto 25px;
+ padding:28px 22px;
+ background:radial-gradient(ellipse at 50% 0%,#005b7080,transparent 75%),linear-gradient(145deg,#102832,#040b10);
+ border:1.5px solid var(--cyan);
+ border-radius:8px 25px 8px 25px;
+ box-shadow:0 0 20px #00dfff44;
+}
+.technicians-icon{
+ font-size:48px;
+ color:var(--cyan);
+ text-shadow:0 0 18px var(--cyan);
+}
+.technicians-intro h2{
+ color:var(--cyan);
+ font-size:28px;
+ text-shadow:0 0 12px #00dfff88;
+ margin:12px 0;
+}
+.technicians-intro p{
+ color:#d4e9ee;
+ line-height:1.8;
+ font-size:15px;
+}
+.technicians-intro strong{color:var(--cyan)}
+.technicians-contact{
+ margin-top:20px;
+ padding-top:15px;
+ border-top:1px solid #00dfff55;
+}
+.technicians-contact p{
+ font-weight:bold;
+ color:white;
+}
+
 .contact{background:linear-gradient(120deg,#07141c,#020609);border-top:1px solid var(--cyan)}
 .contact p{color:#d0e5e9;line-height:1.7}
 footer{text-align:center;padding:25px;color:#91aab2;border-top:1px solid #007f91}
@@ -190,6 +228,8 @@ input,textarea{width:100%;padding:12px;background:#020a10;color:white;border:1px
  .location-box{padding:9px 5px}
  .location-box strong{font-size:11px}
  .location-box span{font-size:10px}
+ .technicians-intro{padding:22px 14px}
+ .technicians-intro h2{font-size:23px}
  #coco-player{right:8px;bottom:8px}
  #coco-assistant{left:12px;bottom:15px}
  #coco-robot-button{width:66px;height:66px}
@@ -220,8 +260,8 @@ input,textarea{width:100%;padding:12px;background:#020a10;color:white;border:1px
  <a href="#nosotros">¿QUIÉNES SOMOS?</a>
  <a href="#celulares">▣ CELULARES</a>
  <a href="#accesorios">♫ ACCESORIOS</a>
- <a href="#repuestos">⚙ REPUESTOS</a>
  <a href="#reparaciones">⚒ SERVICIO TÉCNICO</a>
+ <a href="#repuestos">⚙ ÁREA TÉCNICOS</a>
 </nav>
 
 <div class="hero" id="inicio">
@@ -230,7 +270,7 @@ input,textarea{width:100%;padding:12px;background:#020a10;color:white;border:1px
  <p>Calidad · Confianza · Asesoramiento personalizado</p>
  <p>Venta de celulares, accesorios y servicio técnico especializado.</p>
  <a class="btn" href="#celulares">VER CELULARES »</a>
- <a class="btn btn-whatsapp" href="https://wa.me/5493462622324?text=Hola%20Cocodroid%2C%20quiero%20hacer%20una%20consulta.">CONSULTAR POR WHATSAPP</a>
+ <a class="btn btn-whatsapp" href="https://wa.me/5492996299987?text=Hola%20Cocodroid%2C%20quiero%20hacer%20una%20consulta.">CONSULTAR POR WHATSAPP</a>
 </div>
 
 <section class="about" id="nosotros">
@@ -254,12 +294,12 @@ input,textarea{width:100%;padding:12px;background:#020a10;color:white;border:1px
    </a>
   </div>
 
-  <p class="about-attention">ATENCIÓN CENTRALIZADA POR WHATSAPP</p>
-  <a class="btn btn-whatsapp" href="https://wa.me/5493462622324?text=Hola%20Cocodroid%2C%20quiero%20hacer%20una%20consulta.">CONSULTAR POR WHATSAPP</a>
+  <p class="about-attention">ATENCIÓN AL CLIENTE POR WHATSAPP</p>
+  <a class="btn btn-whatsapp" href="https://wa.me/5492996299987?text=Hola%20Cocodroid%2C%20quiero%20hacer%20una%20consulta.">CONTACTAR ATENCIÓN AL CLIENTE</a>
  </div>
 </section>
 
-<!-- CELULARES: CONTENIDO CERRADO AL INGRESAR -->
+<!-- CELULARES -->
 <section id="celulares">
  <button class="section-title category-toggle" type="button" data-target="celulares-contenido" aria-expanded="false">
   <span>▣ CELULARES</span>
@@ -273,7 +313,7 @@ input,textarea{width:100%;padding:12px;background:#020a10;color:white;border:1px
  </div>
 </section>
 
-<!-- ACCESORIOS: CONTENIDO CERRADO AL INGRESAR -->
+<!-- ACCESORIOS -->
 <section id="accesorios">
  <button class="section-title category-toggle" type="button" data-target="accesorios-contenido" aria-expanded="false">
   <span>♫ ACCESORIOS</span>
@@ -287,56 +327,73 @@ input,textarea{width:100%;padding:12px;background:#020a10;color:white;border:1px
  </div>
 </section>
 
-<!-- SERVICIO TÉCNICO -->
+<!-- SERVICIO TÉCNICO PARA CLIENTES -->
 <section id="reparaciones">
  <h2 class="section-title"><span>⚒</span> SERVICIO TÉCNICO GENERAL</h2>
- <p class="section-subtitle">Soluciones y consultas técnicas para celulares, computadoras, electrodomésticos y más.</p>
+ <p class="section-subtitle">Soluciones y consultas para celulares, computadoras, electrodomésticos y más.</p>
  <div class="cards">
   <div class="card">
    <div class="category-icon">📱</div><h3>Celulares</h3>
    <p>Reparaciones, cambios de pantallas, baterías, conectores y consultas técnicas.</p>
-   <a class="btn btn-whatsapp" href="https://wa.me/5493462622324?text=Hola%20Cocodroid%2C%20quiero%20consultar%20por%20una%20reparaci%C3%B3n%20de%20celular.">Consultar</a>
+   <a class="btn btn-whatsapp" href="https://wa.me/5492996299987?text=Hola%20Cocodroid%2C%20quiero%20consultar%20por%20una%20reparaci%C3%B3n%20de%20celular.">Consultar</a>
   </div>
   <div class="card">
    <div class="category-icon">💻</div><h3>Computadoras y notebooks</h3>
    <p>Consultas por diagnóstico, mantenimiento y reparación de computadoras y notebooks.</p>
-   <a class="btn btn-whatsapp" href="https://wa.me/5493462622324?text=Hola%20Cocodroid%2C%20quiero%20consultar%20por%20una%20computadora%20o%20notebook.">Consultar</a>
+   <a class="btn btn-whatsapp" href="https://wa.me/5492996299987?text=Hola%20Cocodroid%2C%20quiero%20consultar%20por%20una%20computadora%20o%20notebook.">Consultar</a>
   </div>
   <div class="card">
    <div class="category-icon">🌀</div><h3>Ventiladores</h3>
    <p>Consultas por revisión, mantenimiento y reparación de ventiladores.</p>
-   <a class="btn btn-whatsapp" href="https://wa.me/5493462622324?text=Hola%20Cocodroid%2C%20quiero%20consultar%20por%20un%20ventilador.">Consultar</a>
+   <a class="btn btn-whatsapp" href="https://wa.me/5492996299987?text=Hola%20Cocodroid%2C%20quiero%20consultar%20por%20un%20ventilador.">Consultar</a>
   </div>
   <div class="card">
    <div class="category-icon">🔌</div><h3>Electrodomésticos</h3>
    <p>Consultas por diagnóstico y reparación de pequeños electrodomésticos.</p>
-   <a class="btn btn-whatsapp" href="https://wa.me/5493462622324?text=Hola%20Cocodroid%2C%20quiero%20consultar%20por%20un%20electrodomestico.">Consultar</a>
+   <a class="btn btn-whatsapp" href="https://wa.me/5492996299987?text=Hola%20Cocodroid%2C%20quiero%20consultar%20por%20un%20electrodomestico.">Consultar</a>
   </div>
   <div class="card">
    <div class="category-icon">🔧</div><h3>Reparaciones generales</h3>
    <p>¿Tenés algo que necesita reparación? Contanos qué equipo es y qué problema presenta.</p>
-   <a class="btn btn-whatsapp" href="https://wa.me/5493462622324?text=Hola%20Cocodroid%2C%20quiero%20hacer%20una%20consulta%20por%20una%20reparaci%C3%B3n%20general.">Consultar</a>
+   <a class="btn btn-whatsapp" href="https://wa.me/5492996299987?text=Hola%20Cocodroid%2C%20quiero%20hacer%20una%20consulta%20por%20una%20reparaci%C3%B3n%20general.">Consultar</a>
   </div>
   <div class="card">
    <div class="category-icon">⚙</div><h3>Desbloqueos</h3>
    <p>Consultas sobre servicios de desbloqueo de celulares.</p>
-   <a class="btn btn-whatsapp" href="https://wa.me/5493462622324?text=Hola%2C%20quiero%20consultar%20por%20un%20desbloqueo.">Consultar</a>
+   <a class="btn btn-whatsapp" href="https://wa.me/5492996299987?text=Hola%2C%20quiero%20consultar%20por%20un%20desbloqueo.">Consultar</a>
   </div>
  </div>
 </section>
 
-<!-- REPUESTOS: CONTENIDO CERRADO AL INGRESAR -->
+<!-- ÁREA PARA TÉCNICOS Y REPUESTOS -->
 <section id="repuestos">
+
+ <div class="technicians-intro">
+  <div class="technicians-icon">⚙</div>
+  <h2>ÁREA PARA TÉCNICOS</h2>
+  <p><strong>¿Sos técnico o querés comprar repuestos?</strong></p>
+  <p>En Cocodroid tenemos un espacio pensado para profesionales del servicio técnico y personas que buscan repuestos y componentes para celulares.</p>
+  <p>Consultanos por disponibilidad, modelos, componentes y productos para reparación.</p>
+
+  <div class="technicians-contact">
+   <p>¿Querés comprar o realizar una consulta técnica?</p>
+   <p>Escribinos directamente por WhatsApp.</p>
+   <a class="btn btn-whatsapp" href="https://wa.me/5493462622324?text=Hola%20Cocodroid%2C%20soy%20t%C3%A9cnico%20y%20quiero%20consultar%20por%20repuestos%20y%20productos.">CONSULTAR POR WHATSAPP</a>
+  </div>
+ </div>
+
  <button class="section-title category-toggle" type="button" data-target="repuestos-contenido" aria-expanded="false">
-  <span>⚙ REPUESTOS</span>
+  <span>⚙ REPUESTOS Y COMPONENTES</span>
   <span class="toggle-arrow">⌄</span>
  </button>
+
  <div id="repuestos-contenido" class="category-content hidden">
   <p class="section-subtitle">Repuestos y componentes para celulares.</p>
   <div id="repuestos-lista" class="cards">
    <p class="empty">Cargando repuestos...</p>
   </div>
  </div>
+
 </section>
 
 <section id="carrito">
@@ -352,8 +409,8 @@ input,textarea{width:100%;padding:12px;background:#020a10;color:white;border:1px
 <section class="contact" id="contacto">
  <h2 class="section-title"><span>✉</span> CONTACTANOS</h2>
  <p>Atendemos en Cutral Co, Neuquén; Venado Tuerto, Santa Fe; y Coronel Pringles, Buenos Aires.</p>
- <p>Atención centralizada por WhatsApp.</p>
- <a class="btn btn-whatsapp" href="https://wa.me/5493462622324?text=Hola%20Cocodroid%2C%20quiero%20hacer%20una%20consulta.">WHATSAPP</a>
+ <p>Atención al cliente por WhatsApp.</p>
+ <a class="btn btn-whatsapp" href="https://wa.me/5492996299987?text=Hola%20Cocodroid%2C%20quiero%20hacer%20una%20consulta.">WHATSAPP ATENCIÓN AL CLIENTE</a>
  <a class="btn btn-instagram" href="https://www.instagram.com/cocodroid.vt/" target="_blank" rel="noopener">INSTAGRAM</a>
 </section>
 
@@ -433,6 +490,14 @@ input,textarea{width:100%;padding:12px;background:#020a10;color:white;border:1px
 const SUPABASE_URL="https://eyqnkoyrfncigauuuqpu.supabase.co";
 const SUPABASE_KEY="sb_publishable_0ibwE-QWaPsjmO7EqJu3Iw_dcgSUpnb";
 const cliente=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+/* WHATSAPP COCODROID */
+const WHATSAPP_CLIENTES="5492996299987";
+const WHATSAPP_TECNICOS="5493462622324";
+
+function enlaceWhatsApp(numero,mensaje){
+ return "https://wa.me/"+numero+"?text="+encodeURIComponent(mensaje);
+}
 
 let productos=[];
 let carrito=[];
@@ -674,18 +739,18 @@ function enviarPedido(){
   return;
  }
 
- let mensaje="Hola Cocodroid, quiero realizar este pedido:%0A%0A";
+ let mensaje="Hola Cocodroid, quiero realizar este pedido:\n\n";
  let total=0;
 
  carrito.forEach(item=>{
-  mensaje+=encodeURIComponent(item.nombre+" x"+item.cantidad+" - "+dinero(item.precio*item.cantidad))+"%0A";
+  mensaje+=item.nombre+" x"+item.cantidad+" - "+dinero(item.precio*item.cantidad)+"\n";
   total+=item.precio*item.cantidad;
  });
 
- mensaje+="%0ATOTAL: "+encodeURIComponent(dinero(total));
- mensaje+="%0AQuisiera confirmar disponibilidad y forma de pago.";
+ mensaje+="\nTOTAL: "+dinero(total);
+ mensaje+="\nQuisiera confirmar disponibilidad y forma de pago.";
 
- window.open("https://wa.me/5493462622324?text="+mensaje,"_blank");
+ window.open(enlaceWhatsApp(WHATSAPP_CLIENTES,mensaje),"_blank");
 }
 
 /* FUNCIONES DEL ASISTENTE COCODROID */
@@ -784,7 +849,9 @@ cocoRobotButton.addEventListener("click",function(event){
  cocoAbrirChat();
 });
 
-function cocoAgregarMensaje(texto,tipo,mostrarWhatsApp=false){
+/* WHATSAPP DEL ASISTENTE SEGÚN EL TIPO DE CONSULTA */
+
+function cocoAgregarMensaje(texto,tipo,numeroWhatsApp=null){
  const mensaje=document.createElement("div");
  mensaje.className="coco-message "+tipo;
 
@@ -792,12 +859,23 @@ function cocoAgregarMensaje(texto,tipo,mostrarWhatsApp=false){
  textoMensaje.textContent=texto;
  mensaje.appendChild(textoMensaje);
 
- if(mostrarWhatsApp){
+ if(numeroWhatsApp){
+  const esTecnico=numeroWhatsApp===WHATSAPP_TECNICOS;
   const enlace=document.createElement("a");
-  enlace.href="https://wa.me/5493462622324?text=Hola%20Cocodroid%2C%20vengo%20desde%20el%20asistente%20virtual%20y%20necesito%20ayuda.";
+
+  enlace.href=enlaceWhatsApp(
+   numeroWhatsApp,
+   esTecnico
+    ?"Hola Cocodroid, soy técnico y quiero consultar por repuestos."
+    :"Hola Cocodroid, vengo desde el asistente virtual y necesito ayuda."
+  );
+
   enlace.target="_blank";
   enlace.rel="noopener";
-  enlace.textContent="📲 Comunícate con Cocodroid por WhatsApp";
+  enlace.textContent=esTecnico
+   ?"⚙ Consultar por WhatsApp - Área técnicos"
+   :"📲 Comunicarme con atención al cliente";
+
   enlace.style.display="block";
   enlace.style.marginTop="10px";
   enlace.style.textDecoration="underline";
@@ -872,26 +950,26 @@ function cocoResponder(texto){
   return "Tenemos una sección de accesorios para consultar por cargadores, cables, fundas y auriculares. Para conocer qué hay disponible, escribinos por WhatsApp.";
  }
 
- if(/repar|pantalla|bateria|arreglar|arreglo|tecnico|servicio/.test(consulta)){
-  return "¡Sí! En Cocodroid realizamos consultas por reparación de celulares, cambios de pantalla, baterías, conectores y mantenimiento de computadoras y notebooks.\n\nContame qué equipo tenés y qué problema presenta. También podés enviarnos tu consulta por WhatsApp.";
+ if(/repuesto|repuestos|modulo|flex|conector|pantalla para|bateria para|soy tecnico|soy tecnica|soy profesional|mayorista|mayoristas/.test(consulta)){
+  const lista=productos.filter(esRepuesto);
+
+  if(lista.length){
+   let respuesta="¡Bienvenido al área para técnicos! ⚙\n\nEstos son los repuestos publicados:\n\n";
+   lista.slice(0,10).forEach(p=>{
+    respuesta+="• "+nombreProducto(p)+" — "+dinero(precioNumero(p.Precio))+"\n";
+   });
+   return respuesta+"\nPara consultar disponibilidad y compras, contactá al área para técnicos.";
+  }
+
+  return "¡Bienvenido al área para técnicos! ⚙\n\nPodés consultar por repuestos, componentes y productos para reparación de celulares. Escribinos directamente al WhatsApp del área técnica.";
+ }
+
+ if(/repar|arreglar|arreglo|servicio/.test(consulta)){
+  return "¡Sí! En Cocodroid realizamos consultas por reparación de celulares, cambios de pantalla, baterías, conectores y mantenimiento de computadoras y notebooks.\n\nContame qué equipo tenés y qué problema presenta.";
  }
 
  if(/computadora|notebook|pc|ventilador|electrodomestico/.test(consulta)){
   return "También recibimos consultas por computadoras, notebooks, ventiladores y pequeños electrodomésticos.\n\nContanos qué equipo necesitás revisar y cuál es el problema.";
- }
-
- if(/repuesto|repuestos|modulo|flex|conector/.test(consulta)){
-  const lista=productos.filter(esRepuesto);
-
-  if(lista.length){
-   let respuesta="Estos son los repuestos publicados:\n\n";
-   lista.slice(0,10).forEach(p=>{
-    respuesta+="• "+nombreProducto(p)+" — "+dinero(precioNumero(p.Precio))+"\n";
-   });
-   return respuesta;
-  }
-
-  return "Podés consultar por repuestos y componentes para celulares. Decime qué modelo necesitás y qué repuesto estás buscando.";
  }
 
  if(/club|beneficio|beneficios|cliente|clientes|promocion/.test(consulta)){
@@ -903,14 +981,14 @@ function cocoResponder(texto){
  }
 
  if(/whatsapp|persona|humano|contacto|hablar/.test(consulta)){
-  return "¡Por supuesto! Podés comunicarte directamente con Cocodroid por WhatsApp. Para eso, usá el enlace de contacto que aparece en esta respuesta.";
+  return "¡Por supuesto! Podés comunicarte directamente con nuestro equipo de atención al cliente por WhatsApp.";
  }
 
  if(/gracias|muchas gracias/.test(consulta)){
   return "¡De nada! 😊 Gracias por comunicarte con Cocodroid. ¡Estamos para ayudarte!";
  }
 
- return "¡Gracias por tu consulta! Todavía no tengo información precisa para responderte. Para obtener esa respuesta, comunícate con nuestro equipo de Cocodroid por WhatsApp. ¡Te vamos a ayudar!";
+ return "¡Gracias por tu consulta! Todavía no tengo información precisa para responderte. Para obtener esa respuesta, comunicate con nuestro equipo de Cocodroid por WhatsApp. ¡Te vamos a ayudar!";
 }
 
 function cocoEnviarMensaje(event){
@@ -923,12 +1001,19 @@ function cocoEnviarMensaje(event){
  cocoInput.value="";
 
  setTimeout(()=>{
+  const consulta=cocoNormalizar(texto);
+  const esTecnico=/repuesto|repuestos|modulo|flex|conector|pantalla para|bateria para|soy tecnico|soy tecnica|soy profesional|mayorista|mayoristas/.test(consulta);
+
   const respuesta=cocoResponder(texto);
 
   const noTieneRespuesta=
    respuesta.startsWith("¡Gracias por tu consulta! Todavía no tengo información precisa");
 
-  cocoAgregarMensaje(respuesta,"bot",noTieneRespuesta);
+  cocoAgregarMensaje(
+   respuesta,
+   "bot",
+   esTecnico?WHATSAPP_TECNICOS:WHATSAPP_CLIENTES
+  );
  },350);
 }
 
