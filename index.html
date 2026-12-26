@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -44,8 +45,6 @@ nav a:hover{background:var(--cyan);color:#001018;box-shadow:0 0 15px var(--cyan)
 .about-box{max-width:950px;margin:0 auto;padding:28px 25px;background:linear-gradient(145deg,#102832,#040b10);border:1.5px solid var(--cyan);border-radius:7px 25px 7px 25px;box-shadow:0 0 18px #00dfff44}
 .about-box h2{color:var(--cyan);font-size:28px;margin:0 0 20px;text-shadow:0 0 12px #00dfff88}
 .about-box p{color:#d4e9ee;font-size:15px;line-height:1.9;margin:12px 0}
-.about-services{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:22px 0}
-.about-services span{padding:9px 13px;color:#dffaff;background:#061c26;border:1px solid #00dfff77;border-radius:8px;font-size:13px}
 
 /* UBICACIONES */
 .locations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:15px 0 8px}
@@ -60,7 +59,6 @@ nav a:hover{background:var(--cyan);color:#001018;box-shadow:0 0 15px var(--cyan)
 section{padding:38px 15px;text-align:center}
 .section-title{max-width:1050px;margin:0 auto 23px;padding:15px;text-align:left;font-size:25px;color:white;background:linear-gradient(90deg,#06151e,#02070b);border:1px solid var(--cyan);border-left:5px solid var(--cyan);border-radius:7px 22px 7px 22px;box-shadow:0 0 13px #00dfff44}
 .section-title span{color:var(--cyan);margin-right:10px}
-.section-subtitle{color:#9bbbc4;margin-bottom:25px}
 
 /* APARTADOS DESPLEGABLES */
 .category-toggle{
@@ -152,8 +150,6 @@ input,textarea{width:100%;padding:12px;background:#020a10;color:white;border:1px
 .coco-robot-eye{width:8px;height:13px;border-radius:50%;background:#00f5ff;box-shadow:0 0 9px #00eaff,0 0 16px #00eaff;animation:cocoBlink 5s infinite}
 @keyframes cocoBlink{0%,45%,49%,100%{transform:scaleY(1)}47%{transform:scaleY(.12)}}
 .coco-robot-smile{position:absolute;bottom:7px;width:17px;height:7px;border-bottom:2px solid #00eaff;border-radius:50%}
-#coco-robot-label{position:absolute;left:87px;top:22px;white-space:nowrap;color:#dffcff;background:#061923;border:1px solid #00eaff;border-radius:12px;padding:8px 11px;font-size:12px;box-shadow:0 0 12px #00dfff55;pointer-events:none}
-#coco-assistant.label-left #coco-robot-label{left:auto;right:87px}
 #coco-chat{display:none;position:fixed;left:18px;bottom:112px;width:min(355px,calc(100vw - 36px));height:min(510px,calc(100dvh - 145px));min-height:350px;background:linear-gradient(145deg,#102832,#02080d);border:2px solid #00eaff;border-radius:18px 25px 12px 25px;box-shadow:0 0 25px #00dfff99,0 0 60px #008cff44;overflow:hidden;flex-direction:column}
 #coco-chat.open{display:flex}
 #coco-chat-header{display:flex;align-items:center;gap:11px;padding:13px;background:linear-gradient(100deg,#061923,#0b3543);border-bottom:1px solid #00eaff88}
@@ -198,14 +194,11 @@ input,textarea{width:100%;padding:12px;background:#020a10;color:white;border:1px
  #coco-assistant{left:12px;bottom:15px}
  #coco-robot-button{width:66px;height:66px}
  #coco-chat{left:10px;bottom:94px;width:calc(100vw - 20px);height:min(500px,calc(100dvh - 120px))}
- #coco-robot-label{left:76px;top:18px;font-size:11px}
- #coco-assistant.label-left #coco-robot-label{left:auto;right:76px}
 }
 @media(max-width:350px){
  .cards{grid-template-columns:1fr}
  .logo{font-size:24px}
  .cart-top{font-size:10px;padding:8px 6px}
- #coco-robot-label{display:none}
 }
 </style>
 </head>
@@ -245,14 +238,6 @@ input,textarea{width:100%;padding:12px;background:#020a10;color:white;border:1px
   <h2>¿QUIÉNES SOMOS?</h2>
   <p>En <strong>COCODROID</strong> somos un equipo de servicio técnico dedicado a la reparación y venta de equipos.</p>
   <p>Realizamos cambios de pantalla, baterías, desbloqueos, mantenimiento de notebooks y PCs, y reparaciones en general.</p>
-  <div class="about-services">
-   <span>📱 Reparación de celulares</span>
-   <span>🔋 Cambio de baterías</span>
-   <span>🖥️ Mantenimiento de PCs</span>
-   <span>💻 Notebooks</span>
-   <span>🔓 Desbloqueos</span>
-   <span>🔧 Reparaciones generales</span>
-  </div>
 
   <div class="locations">
    <a class="location-box" href="https://www.google.com/maps/search/?api=1&query=Cutral+Co%2C+Neuqu%C3%A9n%2C+Argentina" target="_blank" rel="noopener">
@@ -387,7 +372,6 @@ input,textarea{width:100%;padding:12px;background:#020a10;color:white;border:1px
    <i class="coco-robot-smile"></i>
   </span>
  </button>
- <span id="coco-robot-label">¡Hola! ¿En qué puedo ayudarte?</span>
  <div id="coco-chat" role="dialog" aria-label="Asistente virtual Cocodroid">
   <div id="coco-chat-header">
    <div class="coco-mini-robot">
@@ -499,7 +483,6 @@ document.querySelectorAll('nav a[href^="#"],.hero a[href="#celulares"]').forEach
    seccion.scrollIntoView({behavior:"smooth",block:"start"});
   }
  });
-
 });
 
 function guardarCarrito(){
@@ -713,7 +696,6 @@ const cocoInput=document.getElementById("coco-chat-input");
 
 function cocoAbrirChat(){
  cocoChat.classList.add("open");
- document.getElementById("coco-robot-label").style.display="none";
  setTimeout(()=>cocoInput.focus(),150);
 }
 
@@ -770,12 +752,6 @@ cocoRobotButton.addEventListener("pointermove",function(event){
  cocoAssistant.style.top=arriba+"px";
  cocoAssistant.style.right="auto";
  cocoAssistant.style.bottom="auto";
-
- if(izquierda+ancho+210>window.innerWidth){
-  cocoAssistant.classList.add("label-left");
- }else{
-  cocoAssistant.classList.remove("label-left");
- }
 
  cocoRobotButton.classList.add("dragging");
 });
