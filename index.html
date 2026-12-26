@@ -11,6 +11,7 @@
 html{scroll-behavior:smooth}
 body{margin:0;background:#02070b;color:#fff;font-family:Arial,sans-serif}
 :root{--cyan:#00eaff;--blue:#008cff;--panel:#07141c;--line:#00dfff}
+
 header{
  padding:18px 20px;
  background:radial-gradient(ellipse at 50% 100%,#004c6099,transparent 65%),linear-gradient(120deg,#020609,#10232d,#020609);
@@ -23,18 +24,22 @@ header p{color:var(--cyan);font-weight:bold;margin:7px 0 0;letter-spacing:2px;fo
 .cart-top{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin:0;padding:12px 16px;background:#02090e;border:2px solid var(--cyan);color:white;text-decoration:none;font-weight:bold;border-radius:8px 22px 8px 22px;box-shadow:0 0 15px #00dfff88;white-space:nowrap}
 .cart-top span{color:var(--cyan);font-size:23px}
 #contador{background:var(--cyan);color:#001016;border-radius:50%;padding:3px 8px}
+
 nav{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px;padding:15px 8px;background:#050d13;border-bottom:1px solid #00dfff77}
 nav a{color:white;text-decoration:none;font-weight:bold;padding:12px 15px;border:1px solid #00dfff77;border-radius:7px 18px 7px 18px;transition:.25s;font-size:13px}
 nav a:hover{background:var(--cyan);color:#001018;box-shadow:0 0 15px var(--cyan)}
+
 .hero{position:relative;overflow:hidden;text-align:center;padding:65px 18px;background:radial-gradient(ellipse at 20% 40%,#00788a77,transparent 45%),radial-gradient(ellipse at 85% 20%,#004b9977,transparent 45%),linear-gradient(130deg,#020609,#09232e,#020609);border-bottom:2px solid var(--cyan);box-shadow:0 0 25px #00eaff55}
 .hero h1{font-size:clamp(34px,7vw,55px);margin:12px 0;text-shadow:0 0 20px var(--cyan)}
 .hero h2{color:var(--cyan);font-size:17px}
 .hero p{color:#d4edf2;line-height:1.7}
 .hero strong{color:var(--cyan)}
+
 .btn{display:inline-block;padding:13px 20px;margin:7px 4px;color:#001018;background:linear-gradient(130deg,#00f0ff,#0086c9);border:1px solid #9afaff;border-radius:7px 18px 7px 18px;text-decoration:none;font-weight:900;box-shadow:0 0 13px #00cfff88;cursor:pointer;transition:.2s}
 .btn:hover{transform:translateY(-3px);box-shadow:0 0 22px var(--cyan)}
 .btn-whatsapp{background:linear-gradient(130deg,#20ff78,#00ae57);border-color:#8dffb8;color:#001b0b;box-shadow:0 0 12px #20ff7888}
 .btn-instagram{background:linear-gradient(130deg,#ff9b45,#e1306c,#833ab4);color:white;border-color:#ffb2d0}
+
 .about{background:radial-gradient(ellipse at 50% 0%,#004e6080,transparent 65%),linear-gradient(140deg,#07141c,#02070b);border-bottom:1px solid #00dfff77}
 .about-box{max-width:950px;margin:0 auto;padding:28px 25px;background:linear-gradient(145deg,#102832,#040b10);border:1.5px solid var(--cyan);border-radius:7px 25px 7px 25px;box-shadow:0 0 18px #00dfff44}
 .about-box h2{color:var(--cyan);font-size:28px;margin:0 0 20px;text-shadow:0 0 12px #00dfff88}
@@ -42,41 +47,13 @@ nav a:hover{background:var(--cyan);color:#001018;box-shadow:0 0 15px var(--cyan)
 .about-services{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:22px 0}
 .about-services span{padding:9px 13px;color:#dffaff;background:#061c26;border:1px solid #00dfff77;border-radius:8px;font-size:13px}
 
-/* UBICACIONES COMPACTAS */
-.locations{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:8px;
- margin:15px 0 8px;
-}
-.location-box{
- display:block;
- padding:10px 9px;
- background:#04141c;
- border:1px solid var(--cyan);
- border-radius:7px 13px 7px 13px;
- box-shadow:0 0 8px #00dfff22;
- text-decoration:none;
- cursor:pointer;
- transition:.2s;
- text-align:center;
-}
-.location-box:hover{
- transform:translateY(-2px);
- background:#082431;
- box-shadow:0 0 14px #00dfff66;
-}
+/* UBICACIONES */
+.locations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:15px 0 8px}
+.location-box{display:block;padding:10px 9px;background:#04141c;border:1px solid var(--cyan);border-radius:7px 13px 7px 13px;box-shadow:0 0 8px #00dfff22;text-decoration:none;cursor:pointer;transition:.2s;text-align:center}
+.location-box:hover{transform:translateY(-2px);background:#082431;box-shadow:0 0 14px #00dfff66}
 .location-box:active{transform:scale(.98)}
-.location-box strong{
- display:block;
- color:var(--cyan);
- font-size:13px;
- margin-bottom:4px;
-}
-.location-box span{
- color:#c8e0e6;
- font-size:11px;
-}
+.location-box strong{display:block;color:var(--cyan);font-size:13px;margin-bottom:4px}
+.location-box span{color:#c8e0e6;font-size:11px}
 .location-box:last-child{grid-column:1/-1}
 .about-attention{color:var(--cyan)!important;font-weight:bold;margin-top:18px!important}
 
@@ -84,6 +61,39 @@ section{padding:38px 15px;text-align:center}
 .section-title{max-width:1050px;margin:0 auto 23px;padding:15px;text-align:left;font-size:25px;color:white;background:linear-gradient(90deg,#06151e,#02070b);border:1px solid var(--cyan);border-left:5px solid var(--cyan);border-radius:7px 22px 7px 22px;box-shadow:0 0 13px #00dfff44}
 .section-title span{color:var(--cyan);margin-right:10px}
 .section-subtitle{color:#9bbbc4;margin-bottom:25px}
+
+/* APARTADOS DESPLEGABLES */
+.category-toggle{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ width:100%;
+ cursor:pointer;
+ font-family:inherit;
+ transition:.25s;
+}
+.category-toggle:hover{
+ background:linear-gradient(90deg,#0b2835,#06151e);
+ box-shadow:0 0 20px #00dfff88;
+}
+.category-toggle .toggle-arrow{
+ color:var(--cyan);
+ font-size:22px;
+ transition:transform .25s;
+}
+.category-toggle[aria-expanded="true"] .toggle-arrow{
+ transform:rotate(180deg);
+}
+.category-content{
+ max-width:1050px;
+ margin:0 auto;
+ animation:categoryOpen .3s ease;
+}
+@keyframes categoryOpen{
+ from{opacity:0;transform:translateY(-8px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:17px;max-width:1050px;margin:22px auto}
 .card{position:relative;overflow:hidden;background:linear-gradient(145deg,#102832,#040b10 75%);border:1.5px solid var(--cyan);border-radius:7px 23px 7px 23px;padding:21px 16px;box-shadow:0 0 10px #00dfff44,inset 0 0 15px #00dfff0c;transition:.25s}
 .card:hover{transform:translateY(-4px);box-shadow:0 0 22px #00dfff99}
@@ -96,6 +106,7 @@ section{padding:38px 15px;text-align:center}
 .product-detail{border-top:1px solid #00dfff55;margin-top:14px;padding-top:10px}
 .hidden{display:none!important}
 .empty{color:#9bbbc4;padding:25px;grid-column:1/-1}
+
 .contact{background:linear-gradient(120deg,#07141c,#020609);border-top:1px solid var(--cyan)}
 .contact p{color:#d0e5e9;line-height:1.7}
 footer{text-align:center;padding:25px;color:#91aab2;border-top:1px solid #007f91}
@@ -107,67 +118,20 @@ button{font-family:inherit}
 input,textarea{width:100%;padding:12px;background:#020a10;color:white;border:1px solid var(--cyan);border-radius:8px;margin:6px 0}
 
 /* REPRODUCTOR COCODROID MUSIC */
-#coco-player{
- position:fixed;right:14px;bottom:14px;z-index:9999;
- width:min(340px,calc(100vw - 24px));
- background:linear-gradient(145deg,#102832,#02090e);
- border:2px solid var(--cyan);
- border-radius:12px 25px 12px 25px;
- box-shadow:0 0 22px #00eaff88;
- overflow:hidden;
-}
-#coco-player-header{
- display:flex;justify-content:space-between;align-items:center;
- padding:13px 15px;background:#04131b;
-}
-#coco-player-header strong{
- color:var(--cyan);letter-spacing:1.5px;
- text-shadow:0 0 10px var(--cyan);
-}
-#coco-toggle-panel{
- background:transparent;border:1px solid var(--cyan);
- color:var(--cyan);border-radius:7px;padding:5px 10px;
- cursor:pointer;font-size:18px;
-}
+#coco-player{position:fixed;right:14px;bottom:14px;z-index:9999;width:min(340px,calc(100vw - 24px));background:linear-gradient(145deg,#102832,#02090e);border:2px solid var(--cyan);border-radius:12px 25px 12px 25px;box-shadow:0 0 22px #00eaff88;overflow:hidden}
+#coco-player-header{display:flex;justify-content:space-between;align-items:center;padding:13px 15px;background:#04131b}
+#coco-player-header strong{color:var(--cyan);letter-spacing:1.5px;text-shadow:0 0 10px var(--cyan)}
+#coco-toggle-panel{background:transparent;border:1px solid var(--cyan);color:var(--cyan);border-radius:7px;padding:5px 10px;cursor:pointer;font-size:18px}
 #coco-player-content{padding:13px 15px}
-#coco-track-name{
- color:white;font-size:14px;font-weight:bold;
- text-align:center;min-height:35px;
- display:flex;align-items:center;justify-content:center;
- overflow-wrap:anywhere;
-}
-#coco-track-status{
- color:#91b8c2;font-size:11px;text-align:center;
- margin:5px 0 12px;
-}
-.coco-controls{
- display:flex;justify-content:center;align-items:center;gap:12px;
-}
-.coco-controls button{
- background:#061923;color:var(--cyan);
- border:1px solid var(--cyan);border-radius:9px;
- min-width:43px;height:40px;font-size:18px;
- box-shadow:0 0 9px #00dfff44;cursor:pointer;
-}
-.coco-controls button.play{
- min-width:58px;background:var(--cyan);color:#001018;
- font-weight:bold;font-size:21px;
-}
-.coco-volume{
- display:flex;align-items:center;gap:9px;margin:13px 0;
- color:var(--cyan);font-size:13px;
-}
+#coco-track-name{color:white;font-size:14px;font-weight:bold;text-align:center;min-height:35px;display:flex;align-items:center;justify-content:center;overflow-wrap:anywhere}
+#coco-track-status{color:#91b8c2;font-size:11px;text-align:center;margin:5px 0 12px}
+.coco-controls{display:flex;justify-content:center;align-items:center;gap:12px}
+.coco-controls button{background:#061923;color:var(--cyan);border:1px solid var(--cyan);border-radius:9px;min-width:43px;height:40px;font-size:18px;box-shadow:0 0 9px #00dfff44;cursor:pointer}
+.coco-controls button.play{min-width:58px;background:var(--cyan);color:#001018;font-weight:bold;font-size:21px}
+.coco-volume{display:flex;align-items:center;gap:9px;margin:13px 0;color:var(--cyan);font-size:13px}
 .coco-volume input{margin:0;accent-color:var(--cyan);padding:0}
-#coco-playlist{
- max-height:145px;overflow-y:auto;
- border-top:1px solid #00dfff55;margin-top:10px;padding-top:8px;
-}
-.coco-song{
- display:block;width:100%;text-align:left;
- background:transparent;color:#d7f7fb;
- border:0;border-bottom:1px solid #00dfff22;
- padding:9px 7px;font-size:12px;cursor:pointer;
-}
+#coco-playlist{max-height:145px;overflow-y:auto;border-top:1px solid #00dfff55;margin-top:10px;padding-top:8px}
+.coco-song{display:block;width:100%;text-align:left;background:transparent;color:#d7f7fb;border:0;border-bottom:1px solid #00dfff22;padding:9px 7px;font-size:12px;cursor:pointer}
 .coco-song.current{color:var(--cyan);font-weight:bold;background:#00dfff16}
 .coco-song:disabled{opacity:.5}
 #coco-player.minimized #coco-player-content{display:none}
@@ -175,136 +139,38 @@ input,textarea{width:100%;padding:12px;background:#020a10;color:white;border:1px
 #coco-player audio{display:none}
 
 /* ASISTENTE VIRTUAL COCODROID */
-#coco-assistant{
- position:fixed;left:18px;bottom:22px;z-index:10001;
- font-family:Arial,sans-serif;
- touch-action:none;
- user-select:none;
- -webkit-user-select:none;
-}
-#coco-robot-button{
- width:76px;height:76px;border:2px solid #00eaff;
- border-radius:50%;
- background:radial-gradient(circle at 35% 25%,#174454,#02090e 68%);
- box-shadow:0 0 15px #00eaff,0 0 35px #008cff88;
- cursor:grab;display:flex;align-items:center;justify-content:center;
- position:relative;animation:cocoFloat 3s ease-in-out infinite;
- touch-action:none;
- user-select:none;
- -webkit-user-select:none;
-}
+#coco-assistant{position:fixed;left:18px;bottom:22px;z-index:10001;font-family:Arial,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
+#coco-robot-button{width:76px;height:76px;border:2px solid #00eaff;border-radius:50%;background:radial-gradient(circle at 35% 25%,#174454,#02090e 68%);box-shadow:0 0 15px #00eaff,0 0 35px #008cff88;cursor:grab;display:flex;align-items:center;justify-content:center;position:relative;animation:cocoFloat 3s ease-in-out infinite;touch-action:none;user-select:none;-webkit-user-select:none}
 #coco-robot-button.dragging{cursor:grabbing}
-#coco-robot-button:after{
- content:"";position:absolute;inset:-7px;
- border:1px solid #00eaff88;border-radius:50%;
- animation:cocoPulse 2.5s infinite;
-}
-@keyframes cocoFloat{
- 0%,100%{transform:translateY(0)}
- 50%{transform:translateY(-8px)}
-}
-@keyframes cocoPulse{
- 0%{transform:scale(.9);opacity:.8}
- 100%{transform:scale(1.3);opacity:0}
-}
-.coco-robot-face{
- width:48px;height:43px;border-radius:18px;
- background:linear-gradient(145deg,#14232c,#010509);
- border:2px solid #70f7ff;
- box-shadow:inset 0 0 12px #00dfff88,0 0 12px #00dfff;
- display:flex;justify-content:center;align-items:center;
- gap:8px;position:relative;
-}
-.coco-robot-face:before,.coco-robot-face:after{
- content:"";position:absolute;top:10px;width:7px;height:19px;
- border:2px solid #00eaff;background:#092b37;border-radius:7px;
-}
+#coco-robot-button:after{content:"";position:absolute;inset:-7px;border:1px solid #00eaff88;border-radius:50%;animation:cocoPulse 2.5s infinite}
+@keyframes cocoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes cocoPulse{0%{transform:scale(.9);opacity:.8}100%{transform:scale(1.3);opacity:0}}
+.coco-robot-face{width:48px;height:43px;border-radius:18px;background:linear-gradient(145deg,#14232c,#010509);border:2px solid #70f7ff;box-shadow:inset 0 0 12px #00dfff88,0 0 12px #00dfff;display:flex;justify-content:center;align-items:center;gap:8px;position:relative}
+.coco-robot-face:before,.coco-robot-face:after{content:"";position:absolute;top:10px;width:7px;height:19px;border:2px solid #00eaff;background:#092b37;border-radius:7px}
 .coco-robot-face:before{left:-10px}
 .coco-robot-face:after{right:-10px}
-.coco-robot-eye{
- width:8px;height:13px;border-radius:50%;
- background:#00f5ff;box-shadow:0 0 9px #00eaff,0 0 16px #00eaff;
- animation:cocoBlink 5s infinite;
-}
-@keyframes cocoBlink{
- 0%,45%,49%,100%{transform:scaleY(1)}
- 47%{transform:scaleY(.12)}
-}
-.coco-robot-smile{
- position:absolute;bottom:7px;width:17px;height:7px;
- border-bottom:2px solid #00eaff;border-radius:50%;
-}
-#coco-robot-label{
- position:absolute;left:87px;top:22px;white-space:nowrap;
- color:#dffcff;background:#061923;border:1px solid #00eaff;
- border-radius:12px;padding:8px 11px;font-size:12px;
- box-shadow:0 0 12px #00dfff55;pointer-events:none;
-}
-#coco-assistant.label-left #coco-robot-label{
- left:auto;right:87px;
-}
-#coco-chat{
- display:none;position:fixed;left:18px;bottom:112px;
- width:min(355px,calc(100vw - 36px));
- height:min(510px,calc(100dvh - 145px));min-height:350px;
- background:linear-gradient(145deg,#102832,#02080d);
- border:2px solid #00eaff;border-radius:18px 25px 12px 25px;
- box-shadow:0 0 25px #00dfff99,0 0 60px #008cff44;
- overflow:hidden;flex-direction:column;
-}
+.coco-robot-eye{width:8px;height:13px;border-radius:50%;background:#00f5ff;box-shadow:0 0 9px #00eaff,0 0 16px #00eaff;animation:cocoBlink 5s infinite}
+@keyframes cocoBlink{0%,45%,49%,100%{transform:scaleY(1)}47%{transform:scaleY(.12)}}
+.coco-robot-smile{position:absolute;bottom:7px;width:17px;height:7px;border-bottom:2px solid #00eaff;border-radius:50%}
+#coco-robot-label{position:absolute;left:87px;top:22px;white-space:nowrap;color:#dffcff;background:#061923;border:1px solid #00eaff;border-radius:12px;padding:8px 11px;font-size:12px;box-shadow:0 0 12px #00dfff55;pointer-events:none}
+#coco-assistant.label-left #coco-robot-label{left:auto;right:87px}
+#coco-chat{display:none;position:fixed;left:18px;bottom:112px;width:min(355px,calc(100vw - 36px));height:min(510px,calc(100dvh - 145px));min-height:350px;background:linear-gradient(145deg,#102832,#02080d);border:2px solid #00eaff;border-radius:18px 25px 12px 25px;box-shadow:0 0 25px #00dfff99,0 0 60px #008cff44;overflow:hidden;flex-direction:column}
 #coco-chat.open{display:flex}
-#coco-chat-header{
- display:flex;align-items:center;gap:11px;padding:13px;
- background:linear-gradient(100deg,#061923,#0b3543);
- border-bottom:1px solid #00eaff88;
-}
-.coco-mini-robot{
- width:42px;height:42px;border:1px solid #00eaff;
- border-radius:50%;background:#02090e;
- display:flex;align-items:center;justify-content:center;
- box-shadow:0 0 12px #00eaff88;flex-shrink:0;
-}
+#coco-chat-header{display:flex;align-items:center;gap:11px;padding:13px;background:linear-gradient(100deg,#061923,#0b3543);border-bottom:1px solid #00eaff88}
+.coco-mini-robot{width:42px;height:42px;border:1px solid #00eaff;border-radius:50%;background:#02090e;display:flex;align-items:center;justify-content:center;box-shadow:0 0 12px #00eaff88;flex-shrink:0}
 .coco-mini-robot .coco-robot-face{transform:scale(.65)}
 #coco-chat-title{flex:1;text-align:left}
 #coco-chat-title strong{display:block;color:#fff;font-size:14px}
 #coco-chat-title span{display:block;color:#39ff9a;font-size:11px;margin-top:4px}
-#coco-chat-close{
- background:transparent;color:#fff;border:0;
- font-size:25px;cursor:pointer;padding:3px 7px;
-}
-#coco-chat-messages{
- flex:1;overflow-y:auto;padding:14px 12px;
- display:flex;flex-direction:column;gap:10px;
-}
-.coco-message{
- max-width:88%;padding:11px 12px;border-radius:13px;
- font-size:13px;line-height:1.5;overflow-wrap:anywhere;
- white-space:pre-wrap;
-}
-.coco-message.bot{
- align-self:flex-start;color:#e8fbff;background:#12313d;
- border:1px solid #00dfff66;border-bottom-left-radius:3px;
-}
-.coco-message.user{
- align-self:flex-end;color:#00131a;
- background:linear-gradient(120deg,#00eaff,#49baff);
- border-bottom-right-radius:3px;
-}
+#coco-chat-close{background:transparent;color:#fff;border:0;font-size:25px;cursor:pointer;padding:3px 7px}
+#coco-chat-messages{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:10px}
+.coco-message{max-width:88%;padding:11px 12px;border-radius:13px;font-size:13px;line-height:1.5;overflow-wrap:anywhere;white-space:pre-wrap}
+.coco-message.bot{align-self:flex-start;color:#e8fbff;background:#12313d;border:1px solid #00dfff66;border-bottom-left-radius:3px}
+.coco-message.user{align-self:flex-end;color:#00131a;background:linear-gradient(120deg,#00eaff,#49baff);border-bottom-right-radius:3px}
 .coco-message a{color:#00eaff;font-weight:bold}
-#coco-chat-form{
- display:flex;gap:7px;padding:10px;background:#020a10;
- border-top:1px solid #00dfff55;
-}
-#coco-chat-input{
- flex:1;min-width:0;margin:0;padding:11px;
- border:1px solid #00dfff88;border-radius:20px;
- background:#071923;color:white;font-size:13px;
-}
-#coco-chat-send{
- width:43px;height:43px;flex-shrink:0;border:0;
- border-radius:50%;background:#00dfff;color:#001018;
- font-size:20px;font-weight:bold;cursor:pointer;
-}
+#coco-chat-form{display:flex;gap:7px;padding:10px;background:#020a10;border-top:1px solid #00dfff55}
+#coco-chat-input{flex:1;min-width:0;margin:0;padding:11px;border:1px solid #00dfff88;border-radius:20px;background:#071923;color:white;font-size:13px}
+#coco-chat-send{width:43px;height:43px;flex-shrink:0;border:0;border-radius:50%;background:#00dfff;color:#001018;font-size:20px;font-weight:bold;cursor:pointer}
 
 @media(max-width:480px){
  header{padding:16px 10px;gap:7px}
@@ -331,14 +197,9 @@ input,textarea{width:100%;padding:12px;background:#020a10;color:white;border:1px
  #coco-player{right:8px;bottom:8px}
  #coco-assistant{left:12px;bottom:15px}
  #coco-robot-button{width:66px;height:66px}
- #coco-chat{
-  left:10px;bottom:94px;width:calc(100vw - 20px);
-  height:min(500px,calc(100dvh - 120px));
- }
+ #coco-chat{left:10px;bottom:94px;width:calc(100vw - 20px);height:min(500px,calc(100dvh - 120px))}
  #coco-robot-label{left:76px;top:18px;font-size:11px}
- #coco-assistant.label-left #coco-robot-label{
-  left:auto;right:76px;
- }
+ #coco-assistant.label-left #coco-robot-label{left:auto;right:76px}
 }
 @media(max-width:350px){
  .cards{grid-template-columns:1fr}
@@ -398,12 +259,10 @@ input,textarea{width:100%;padding:12px;background:#020a10;color:white;border:1px
     <strong>📍 CUTRAL CO</strong>
     <span>Neuquén · VER EN EL MAPA</span>
    </a>
-
    <a class="location-box" href="https://www.google.com/maps/search/?api=1&query=Venado+Tuerto%2C+Santa+Fe%2C+Argentina" target="_blank" rel="noopener">
     <strong>📍 VENADO TUERTO</strong>
     <span>Santa Fe · VER EN EL MAPA</span>
    </a>
-
    <a class="location-box" href="https://www.google.com/maps/search/?api=1&query=Coronel+Pringles%2C+Buenos+Aires%2C+Argentina" target="_blank" rel="noopener">
     <strong>📍 CORONEL PRINGLES</strong>
     <span>Buenos Aires · VER EN EL MAPA</span>
@@ -415,25 +274,35 @@ input,textarea{width:100%;padding:12px;background:#020a10;color:white;border:1px
  </div>
 </section>
 
+<!-- CELULARES: CONTENIDO CERRADO AL INGRESAR -->
 <section id="celulares">
- <h2 class="section-title"><span>▣</span> CELULARES</h2>
- <p class="section-subtitle">Encontrá tu próximo equipo.</p>
- <div id="productos-lista" class="cards"><p class="empty">Conectando con productos...</p></div>
-</section>
-
-<section id="accesorios">
- <h2 class="section-title"><span>♫</span> ACCESORIOS</h2>
- <p class="section-subtitle">Todo para complementar tu celular.</p>
- <div id="accesorios-lista" class="cards">
-  <div class="card category-card">
-   <div class="category-icon">🎧</div>
-   <h3>Accesorios</h3>
-   <p>Cargadores, cables, fundas y auriculares.</p>
-   <a class="btn btn-whatsapp" href="https://wa.me/5493462622324?text=Hola%20Cocodroid%2C%20quiero%20consultar%20por%20accesorios.">Consultar</a>
+ <button class="section-title category-toggle" type="button" data-target="celulares-contenido" aria-expanded="false">
+  <span>▣ CELULARES</span>
+  <span class="toggle-arrow">⌄</span>
+ </button>
+ <div id="celulares-contenido" class="category-content hidden">
+  <p class="section-subtitle">Encontrá tu próximo equipo.</p>
+  <div id="productos-lista" class="cards">
+   <p class="empty">Conectando con productos...</p>
   </div>
  </div>
 </section>
 
+<!-- ACCESORIOS: CONTENIDO CERRADO AL INGRESAR -->
+<section id="accesorios">
+ <button class="section-title category-toggle" type="button" data-target="accesorios-contenido" aria-expanded="false">
+  <span>♫ ACCESORIOS</span>
+  <span class="toggle-arrow">⌄</span>
+ </button>
+ <div id="accesorios-contenido" class="category-content hidden">
+  <p class="section-subtitle">Todo para complementar tu celular.</p>
+  <div id="accesorios-lista" class="cards">
+   <p class="empty">Cargando accesorios...</p>
+  </div>
+ </div>
+</section>
+
+<!-- SERVICIO TÉCNICO -->
 <section id="reparaciones">
  <h2 class="section-title"><span>⚒</span> SERVICIO TÉCNICO GENERAL</h2>
  <p class="section-subtitle">Soluciones y consultas técnicas para celulares, computadoras, electrodomésticos y más.</p>
@@ -469,11 +338,19 @@ input,textarea{width:100%;padding:12px;background:#020a10;color:white;border:1px
    <a class="btn btn-whatsapp" href="https://wa.me/5493462622324?text=Hola%2C%20quiero%20consultar%20por%20un%20desbloqueo.">Consultar</a>
   </div>
  </div>
+</section>
 
- <div id="repuestos">
-  <h2 class="section-title"><span>⚙</span> REPUESTOS</h2>
+<!-- REPUESTOS: CONTENIDO CERRADO AL INGRESAR -->
+<section id="repuestos">
+ <button class="section-title category-toggle" type="button" data-target="repuestos-contenido" aria-expanded="false">
+  <span>⚙ REPUESTOS</span>
+  <span class="toggle-arrow">⌄</span>
+ </button>
+ <div id="repuestos-contenido" class="category-content hidden">
   <p class="section-subtitle">Repuestos y componentes para celulares.</p>
-  <div id="repuestos-lista" class="cards"><p class="empty">Cargando repuestos...</p></div>
+  <div id="repuestos-lista" class="cards">
+   <p class="empty">Cargando repuestos...</p>
+  </div>
  </div>
 </section>
 
@@ -503,7 +380,6 @@ input,textarea{width:100%;padding:12px;background:#020a10;color:white;border:1px
 
 <!-- ASISTENTE VIRTUAL FLOTANTE -->
 <div id="coco-assistant">
-
  <button id="coco-robot-button" type="button" aria-label="Abrir asistente Cocodroid">
   <span class="coco-robot-face">
    <i class="coco-robot-eye"></i>
@@ -511,11 +387,8 @@ input,textarea{width:100%;padding:12px;background:#020a10;color:white;border:1px
    <i class="coco-robot-smile"></i>
   </span>
  </button>
-
  <span id="coco-robot-label">¡Hola! ¿En qué puedo ayudarte?</span>
-
  <div id="coco-chat" role="dialog" aria-label="Asistente virtual Cocodroid">
-
   <div id="coco-chat-header">
    <div class="coco-mini-robot">
     <span class="coco-robot-face">
@@ -524,15 +397,12 @@ input,textarea{width:100%;padding:12px;background:#020a10;color:white;border:1px
      <i class="coco-robot-smile"></i>
     </span>
    </div>
-
    <div id="coco-chat-title">
     <strong>Asistente Cocodroid</strong>
     <span>● En línea</span>
    </div>
-
    <button id="coco-chat-close" onclick="cocoCerrarChat()" aria-label="Cerrar chat">×</button>
   </div>
-
   <div id="coco-chat-messages" aria-live="polite">
    <div class="coco-message bot">
     ¡Hola! 👋 Soy el asistente virtual de Cocodroid.
@@ -542,12 +412,10 @@ input,textarea{width:100%;padding:12px;background:#020a10;color:white;border:1px
     ¿Qué necesitás consultar?
    </div>
   </div>
-
   <form id="coco-chat-form" onsubmit="cocoEnviarMensaje(event)">
    <input id="coco-chat-input" type="text" placeholder="Escribí tu consulta..." autocomplete="off" required>
    <button id="coco-chat-send" type="submit" aria-label="Enviar mensaje">➤</button>
   </form>
-
  </div>
 </div>
 
@@ -557,26 +425,21 @@ input,textarea{width:100%;padding:12px;background:#020a10;color:white;border:1px
   <strong>♫ COCODROID MUSIC</strong>
   <button id="coco-toggle-panel" type="button" onclick="cocoMinimizar()" aria-label="Expandir reproductor">+</button>
  </div>
-
  <div id="coco-player-content">
   <div id="coco-track-name">Cargando canciones...</div>
   <div id="coco-track-status">Conectando con la playlist</div>
-
   <div class="coco-controls">
    <button type="button" onclick="cocoAnterior()" aria-label="Canción anterior">⏮</button>
    <button type="button" class="play" id="coco-play" onclick="cocoPlayPause()" aria-label="Reproducir o pausar">▶</button>
    <button type="button" onclick="cocoSiguiente()" aria-label="Canción siguiente">⏭</button>
   </div>
-
   <div class="coco-volume">
    <span>🔉</span>
    <input id="coco-volume" type="range" min="0" max="1" step="0.05" value="0.8" aria-label="Volumen">
    <span>🔊</span>
   </div>
-
   <div id="coco-playlist"></div>
  </div>
-
  <audio id="coco-audio" preload="none"></audio>
 </div>
 
@@ -595,14 +458,60 @@ try{
  if(!Array.isArray(carrito))carrito=[];
 }catch(e){carrito=[]}
 
+/* ABRIR Y CERRAR CATEGORÍAS */
+
+function alternarCategoria(id,forzarApertura=false){
+ const contenido=document.getElementById(id);
+ const boton=document.querySelector('[data-target="'+id+'"]');
+
+ if(!contenido||!boton)return;
+
+ const estaAbierto=!contenido.classList.contains("hidden");
+
+ if(forzarApertura){
+  contenido.classList.remove("hidden");
+  boton.setAttribute("aria-expanded","true");
+ }else{
+  contenido.classList.toggle("hidden");
+  boton.setAttribute("aria-expanded",String(estaAbierto));
+ }
+}
+
+document.querySelectorAll(".category-toggle").forEach(boton=>{
+ boton.addEventListener("click",()=>{
+  alternarCategoria(boton.dataset.target);
+ });
+});
+
+/* LOS ENLACES DEL MENÚ ABREN LA CATEGORÍA */
+
+document.querySelectorAll('nav a[href^="#"],.hero a[href="#celulares"]').forEach(enlace=>{
+ enlace.addEventListener("click",function(event){
+  const destino=this.getAttribute("href");
+  const seccion=document.querySelector(destino);
+  if(!seccion)return;
+
+  const boton=seccion.querySelector(".category-toggle");
+
+  if(boton){
+   event.preventDefault();
+   alternarCategoria(boton.dataset.target,true);
+   seccion.scrollIntoView({behavior:"smooth",block:"start"});
+  }
+ });
+
+});
+
 function guardarCarrito(){
  localStorage.setItem("cocodroid_carrito",JSON.stringify(carrito));
  mostrarCarrito();
 }
+
 function precioNumero(valor){
  if(typeof valor==="number")return valor;
  return Number(String(valor||"0").replace(/[^\d,.-]/g,"").replace(/\./g,"").replace(",", "."))||0;
 }
+
 function dinero(valor){return "$"+Number(valor).toLocaleString("es-AR")}
 function categoria(producto){return String(producto.Categoría||producto.Categoria||"").toLowerCase().trim()}
 function esRepuesto(p){return /repuesto|pantalla|bateria|batería|flex|pin de carga|módulo de carga|modulo de carga|camara|cámara|tapa trasera/.test(categoria(p))}
@@ -612,21 +521,26 @@ function nombreProducto(p){return p.Nombre||p.Modelo||p.Nombre_producto||"Produc
 function crearTarjeta(p,index){
  const tarjeta=document.createElement("article");
  tarjeta.className="card";
+
  const titulo=document.createElement("h3");
  titulo.textContent=nombreProducto(p);
  tarjeta.appendChild(titulo);
+
  const precio=document.createElement("div");
  precio.className="price";
  precio.textContent=dinero(precioNumero(p.Precio));
  tarjeta.appendChild(precio);
+
  const detalle=document.createElement("div");
  detalle.className="product-detail hidden";
+
  Object.entries(p).forEach(([clave,valor])=>{
   if(valor===null||valor===""||["id","created_at","Nombre","Modelo","Nombre_producto","Precio"].includes(clave))return;
   const linea=document.createElement("p");
   linea.textContent=clave+": "+valor;
   detalle.appendChild(linea);
  });
+
  const botonDetalle=document.createElement("button");
  botonDetalle.className="btn";
  botonDetalle.textContent="VER DETALLES";
@@ -634,16 +548,20 @@ function crearTarjeta(p,index){
   detalle.classList.toggle("hidden");
   botonDetalle.textContent=detalle.classList.contains("hidden")?"VER DETALLES":"OCULTAR DETALLES";
  };
+
  const botonAgregar=document.createElement("button");
  botonAgregar.className="btn btn-whatsapp";
  botonAgregar.textContent="AGREGAR AL CARRITO";
  botonAgregar.onclick=()=>agregarCarrito(p);
+
  tarjeta.append(botonDetalle,detalle,document.createElement("br"),botonAgregar);
  return tarjeta;
 }
+
 function mostrarLista(id,lista){
  const contenedor=document.getElementById(id);
  contenedor.replaceChildren();
+
  if(lista.length===0){
   const aviso=document.createElement("p");
   aviso.className="empty";
@@ -651,99 +569,139 @@ function mostrarLista(id,lista){
   contenedor.appendChild(aviso);
   return;
  }
+
  lista.forEach((p,i)=>contenedor.appendChild(crearTarjeta(p,i)));
 }
+
 async function cargarProductos(){
  const celularLista=document.getElementById("productos-lista");
+ const accesorioLista=document.getElementById("accesorios-lista");
  const repuestoLista=document.getElementById("repuestos-lista");
+
  try{
   celularLista.textContent="Conectando con Supabase...";
+  accesorioLista.textContent="Conectando con Supabase...";
   repuestoLista.textContent="Conectando con Supabase...";
+
   const {data,error}=await cliente.from("Productos").select("*");
   if(error)throw error;
+
   productos=data||[];
+
   const celulares=productos.filter(p=>!esRepuesto(p)&&!esAccesorio(p));
   const accesorios=productos.filter(esAccesorio);
   const repuestos=productos.filter(esRepuesto);
+
   mostrarLista("productos-lista",celulares);
+  mostrarLista("accesorios-lista",accesorios);
   mostrarLista("repuestos-lista",repuestos);
-  if(accesorios.length>0)mostrarLista("accesorios-lista",accesorios);
+
  }catch(error){
   console.error("Error cargando productos:",error);
   celularLista.textContent="No se pudieron cargar los productos. "+error.message;
+  accesorioLista.textContent="No se pudieron cargar los accesorios.";
   repuestoLista.textContent="No se pudieron cargar los repuestos.";
  }
 }
+
 function agregarCarrito(p){
  const id=String(p.id??nombreProducto(p));
  const existente=carrito.find(item=>String(item.id)===id);
+
  if(existente){existente.cantidad++}
  else{carrito.push({id:id,nombre:nombreProducto(p),precio:precioNumero(p.Precio),cantidad:1})}
+
  guardarCarrito();
  alert("Producto agregado al carrito.");
 }
+
 function cambiarCantidad(id,cambio){
  const item=carrito.find(p=>String(p.id)===String(id));
  if(!item)return;
+
  item.cantidad+=cambio;
  if(item.cantidad<=0)carrito=carrito.filter(p=>String(p.id)!==String(id));
+
  guardarCarrito();
 }
+
 function mostrarCarrito(){
  const lista=document.getElementById("carrito-lista");
  const contador=document.getElementById("contador");
  const total=document.getElementById("total");
+
  lista.replaceChildren();
+
  let cantidadTotal=0;
  let suma=0;
+
  carrito.forEach(item=>{
   cantidadTotal+=item.cantidad;
   suma+=item.precio*item.cantidad;
+
   const fila=document.createElement("div");
   fila.className="cart-item";
+
   const info=document.createElement("div");
   const nombre=document.createElement("strong");
   nombre.textContent=item.nombre;
+
   const importe=document.createElement("p");
   importe.textContent=dinero(item.precio*item.cantidad);
+
   info.append(nombre,importe);
+
   const controles=document.createElement("div");
   const menos=document.createElement("button");
   menos.textContent="−";
   menos.onclick=()=>cambiarCantidad(item.id,-1);
+
   const numero=document.createElement("span");
   numero.textContent=" "+item.cantidad+" ";
+
   const mas=document.createElement("button");
   mas.textContent="+";
   mas.onclick=()=>cambiarCantidad(item.id,1);
+
   controles.append(menos,numero,mas);
   fila.append(info,controles);
   lista.appendChild(fila);
  });
+
  if(carrito.length===0){
   const vacio=document.createElement("p");
   vacio.className="empty";
   vacio.textContent="Tu carrito está vacío.";
   lista.appendChild(vacio);
  }
+
  contador.textContent=cantidadTotal;
  total.textContent=dinero(suma);
 }
+
 function vaciarCarrito(){
  if(!confirm("¿Querés vaciar el carrito?"))return;
  carrito=[];
  guardarCarrito();
 }
+
 function enviarPedido(){
- if(carrito.length===0){alert("Primero agregá algún producto al carrito.");return}
+ if(carrito.length===0){
+  alert("Primero agregá algún producto al carrito.");
+  return;
+ }
+
  let mensaje="Hola Cocodroid, quiero realizar este pedido:%0A%0A";
  let total=0;
+
  carrito.forEach(item=>{
   mensaje+=encodeURIComponent(item.nombre+" x"+item.cantidad+" - "+dinero(item.precio*item.cantidad))+"%0A";
   total+=item.precio*item.cantidad;
  });
+
  mensaje+="%0ATOTAL: "+encodeURIComponent(dinero(total));
  mensaje+="%0AQuisiera confirmar disponibilidad y forma de pago.";
+
  window.open("https://wa.me/5493462622324?text="+mensaje,"_blank");
 }
 
@@ -763,7 +721,7 @@ function cocoCerrarChat(){
  cocoChat.classList.remove("open");
 }
 
-/* MOVER EL ROBOT CON EL DEDO O EL MOUSE */
+/* MOVER EL ROBOT */
 
 const cocoAssistant=document.getElementById("coco-assistant");
 const cocoRobotButton=document.getElementById("coco-robot-button");
@@ -780,7 +738,6 @@ cocoRobotButton.addEventListener("pointerdown",function(event){
 
  cocoArrastrando=true;
  cocoSeMovio=false;
-
  cocoInicioX=event.clientX;
  cocoInicioY=event.clientY;
 
@@ -999,7 +956,7 @@ function cocoEnviarMensaje(event){
  },350);
 }
 
-/* COCODROID MUSIC: PLAYLIST DESDE SUPABASE */
+/* COCODROID MUSIC */
 
 const cocoAudio=document.getElementById("coco-audio");
 const cocoPlayButton=document.getElementById("coco-play");
