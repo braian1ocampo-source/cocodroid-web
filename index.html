@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -24,14 +23,20 @@ body{
  --line:#00dfff;
 }
 header{
- padding:22px 15px;
+ padding:18px 20px;
  background:
  radial-gradient(ellipse at 50% 100%,#004c6099,transparent 65%),
  linear-gradient(120deg,#020609,#10232d,#020609);
  border-bottom:2px solid var(--cyan);
  box-shadow:0 0 22px #00cfff66;
- text-align:center;
  position:relative;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+}
+.brand-block{
+ text-align:left;
 }
 .logo{
  font-size:clamp(30px,7vw,53px);
@@ -51,8 +56,8 @@ header p{
  align-items:center;
  justify-content:center;
  gap:10px;
- margin-top:17px;
- padding:12px 20px;
+ margin:0;
+ padding:12px 16px;
  background:#02090e;
  border:2px solid var(--cyan);
  color:white;
@@ -60,6 +65,7 @@ header p{
  font-weight:bold;
  border-radius:8px 22px 8px 22px;
  box-shadow:0 0 15px #00dfff88;
+ white-space:nowrap;
 }
 .cart-top span{color:var(--cyan);font-size:23px}
 #contador{
@@ -255,6 +261,25 @@ input,textarea{
  margin:6px 0;
 }
 @media(max-width:480px){
+ header{
+  padding:16px 10px;
+  gap:7px;
+ }
+ .logo{
+  font-size:clamp(25px,7vw,34px);
+  letter-spacing:2px;
+ }
+ header p{
+  font-size:9px;
+  letter-spacing:1px;
+ }
+ .cart-top{
+  gap:5px;
+  padding:9px 8px;
+  font-size:11px;
+ }
+ .cart-top span{font-size:19px}
+ #contador{padding:3px 6px}
  nav{gap:7px}
  nav a{font-size:11px;padding:10px}
  section{padding:28px 12px}
@@ -266,6 +291,8 @@ input,textarea{
 }
 @media(max-width:350px){
  .cards{grid-template-columns:1fr}
+ .logo{font-size:24px}
+ .cart-top{font-size:10px;padding:8px 6px}
 }
 </style>
 </head>
@@ -273,11 +300,14 @@ input,textarea{
 <body>
 
 <header>
- <div class="logo">COCODROID</div>
- <p>VENTA Y REPARACIONES DE CELULARES</p>
+ <div class="brand-block">
+  <div class="logo">COCODROID</div>
+  <p>VENTA Y REPARACIONES</p>
+ </div>
+
  <a href="#carrito" class="cart-top">
   <span>🛒</span>
-  Carrito de compras
+  Carrito
   <span id="contador">0</span>
  </a>
 </header>
@@ -324,37 +354,55 @@ input,textarea{
 </section>
 
 <section id="reparaciones">
- <h2 class="section-title"><span>⚒</span> SERVICIO TÉCNICO</h2>
- <p class="section-subtitle">Soluciones para tu celular.</p>
+ <h2 class="section-title"><span>⚒</span> SERVICIO TÉCNICO GENERAL</h2>
+ <p class="section-subtitle">
+  Soluciones y consultas técnicas para celulares, computadoras, electrodomésticos y más.
+ </p>
 
  <div class="cards">
-  <div class="card">
-   <div class="category-icon">🔧</div>
-   <h3>Reparaciones</h3>
-   <p>Soluciones para diferentes problemas de tu equipo.</p>
-   <a class="btn btn-whatsapp" href="https://wa.me/5493462622324?text=Hola%20Cocodroid%2C%20quiero%20consultar%20por%20una%20reparaci%C3%B3n.">Consultar</a>
-  </div>
 
   <div class="card">
    <div class="category-icon">📱</div>
-   <h3>Cambio de pantallas</h3>
-   <p>Consultá por pantallas y módulos para tu equipo.</p>
-   <a class="btn btn-whatsapp" href="https://wa.me/5493462622324?text=Hola%2C%20quiero%20consultar%20por%20un%20cambio%20de%20pantalla.">Consultar</a>
+   <h3>Celulares</h3>
+   <p>Reparaciones, cambios de pantallas, baterías, conectores y consultas técnicas.</p>
+   <a class="btn btn-whatsapp" href="https://wa.me/5493462622324?text=Hola%20Cocodroid%2C%20quiero%20consultar%20por%20una%20reparaci%C3%B3n%20de%20celular.">Consultar</a>
+  </div>
+
+  <div class="card">
+   <div class="category-icon">💻</div>
+   <h3>Computadoras y notebooks</h3>
+   <p>Consultas por diagnóstico, mantenimiento y reparación de computadoras y notebooks.</p>
+   <a class="btn btn-whatsapp" href="https://wa.me/5493462622324?text=Hola%20Cocodroid%2C%20quiero%20consultar%20por%20una%20computadora%20o%20notebook.">Consultar</a>
+  </div>
+
+  <div class="card">
+   <div class="category-icon">🌀</div>
+   <h3>Ventiladores</h3>
+   <p>Consultas por revisión, mantenimiento y reparación de ventiladores.</p>
+   <a class="btn btn-whatsapp" href="https://wa.me/5493462622324?text=Hola%20Cocodroid%2C%20quiero%20consultar%20por%20un%20ventilador.">Consultar</a>
+  </div>
+
+  <div class="card">
+   <div class="category-icon">🔌</div>
+   <h3>Electrodomésticos</h3>
+   <p>Consultas por diagnóstico y reparación de pequeños electrodomésticos.</p>
+   <a class="btn btn-whatsapp" href="https://wa.me/5493462622324?text=Hola%20Cocodroid%2C%20quiero%20consultar%20por%20un%20electrodomestico.">Consultar</a>
+  </div>
+
+  <div class="card">
+   <div class="category-icon">🔧</div>
+   <h3>Reparaciones generales</h3>
+   <p>¿Tenés algo que necesita reparación? Contanos qué equipo es y qué problema presenta.</p>
+   <a class="btn btn-whatsapp" href="https://wa.me/5493462622324?text=Hola%20Cocodroid%2C%20quiero%20hacer%20una%20consulta%20por%20una%20reparaci%C3%B3n%20general.">Consultar</a>
   </div>
 
   <div class="card">
    <div class="category-icon">⚙</div>
    <h3>Desbloqueos</h3>
-   <p>Consultas sobre servicios de desbloqueo.</p>
+   <p>Consultas sobre servicios de desbloqueo de celulares.</p>
    <a class="btn btn-whatsapp" href="https://wa.me/5493462622324?text=Hola%2C%20quiero%20consultar%20por%20un%20desbloqueo.">Consultar</a>
   </div>
 
-  <div class="card">
-   <div class="category-icon">🛠</div>
-   <h3>Consultas técnicas</h3>
-   <p>Contanos qué problema tiene tu equipo.</p>
-   <a class="btn btn-whatsapp" href="https://wa.me/5493462622324?text=Hola%20Cocodroid%2C%20tengo%20una%20consulta%20t%C3%A9cnica.">Consultar</a>
-  </div>
  </div>
 
  <div id="repuestos">
@@ -457,7 +505,7 @@ function crearTarjeta(p,index){
 
  const detalle=document.createElement("div");
  detalle.className="product-detail hidden";
- 
+
  Object.entries(p).forEach(([clave,valor])=>{
   if(valor===null || valor==="" || ["id","created_at","Nombre","Modelo","Nombre_producto","Precio"].includes(clave)) return;
   const linea=document.createElement("p");
