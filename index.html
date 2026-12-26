@@ -143,42 +143,24 @@ input,textarea{width:100%;padding:12px;background:#020a10;color:white;border:1px
 #coco-player.minimized{width:min(260px,calc(100vw - 24px))}
 #coco-player audio{display:none}
 
-/* =====================================
-   ASISTENTE VIRTUAL FLOTANTE COCODROID
-===================================== */
-
+/* ASISTENTE VIRTUAL COCODROID */
 #coco-assistant{
- position:fixed;
- left:18px;
- bottom:22px;
- z-index:10001;
+ position:fixed;left:18px;bottom:22px;z-index:10001;
  font-family:Arial,sans-serif;
 }
-
 #coco-robot-button{
- width:76px;
- height:76px;
- border:2px solid #00eaff;
+ width:76px;height:76px;border:2px solid #00eaff;
  border-radius:50%;
  background:radial-gradient(circle at 35% 25%,#174454,#02090e 68%);
  box-shadow:0 0 15px #00eaff,0 0 35px #008cff88;
- cursor:pointer;
- display:flex;
- align-items:center;
- justify-content:center;
- position:relative;
- animation:cocoFloat 3s ease-in-out infinite;
+ cursor:pointer;display:flex;align-items:center;justify-content:center;
+ position:relative;animation:cocoFloat 3s ease-in-out infinite;
 }
-
 #coco-robot-button:after{
- content:"";
- position:absolute;
- inset:-7px;
- border:1px solid #00eaff88;
- border-radius:50%;
+ content:"";position:absolute;inset:-7px;
+ border:1px solid #00eaff88;border-radius:50%;
  animation:cocoPulse 2.5s infinite;
 }
-
 @keyframes cocoFloat{
  0%,100%{transform:translateY(0)}
  50%{transform:translateY(-8px)}
@@ -187,237 +169,100 @@ input,textarea{width:100%;padding:12px;background:#020a10;color:white;border:1px
  0%{transform:scale(.9);opacity:.8}
  100%{transform:scale(1.3);opacity:0}
 }
-
 .coco-robot-face{
- width:48px;
- height:43px;
- border-radius:18px;
+ width:48px;height:43px;border-radius:18px;
  background:linear-gradient(145deg,#14232c,#010509);
  border:2px solid #70f7ff;
  box-shadow:inset 0 0 12px #00dfff88,0 0 12px #00dfff;
- display:flex;
- justify-content:center;
- align-items:center;
- gap:8px;
- position:relative;
+ display:flex;justify-content:center;align-items:center;
+ gap:8px;position:relative;
 }
-
-.coco-robot-face:before,
-.coco-robot-face:after{
- content:"";
- position:absolute;
- top:10px;
- width:7px;
- height:19px;
- border:2px solid #00eaff;
- background:#092b37;
- border-radius:7px;
+.coco-robot-face:before,.coco-robot-face:after{
+ content:"";position:absolute;top:10px;width:7px;height:19px;
+ border:2px solid #00eaff;background:#092b37;border-radius:7px;
 }
 .coco-robot-face:before{left:-10px}
 .coco-robot-face:after{right:-10px}
-
 .coco-robot-eye{
- width:8px;
- height:13px;
- border-radius:50%;
- background:#00f5ff;
- box-shadow:0 0 9px #00eaff,0 0 16px #00eaff;
+ width:8px;height:13px;border-radius:50%;
+ background:#00f5ff;box-shadow:0 0 9px #00eaff,0 0 16px #00eaff;
  animation:cocoBlink 5s infinite;
 }
 @keyframes cocoBlink{
  0%,45%,49%,100%{transform:scaleY(1)}
  47%{transform:scaleY(.12)}
 }
-
 .coco-robot-smile{
- position:absolute;
- bottom:7px;
- width:17px;
- height:7px;
- border-bottom:2px solid #00eaff;
- border-radius:50%;
+ position:absolute;bottom:7px;width:17px;height:7px;
+ border-bottom:2px solid #00eaff;border-radius:50%;
 }
-
 #coco-robot-label{
- position:absolute;
- left:87px;
- top:22px;
- white-space:nowrap;
- color:#dffcff;
- background:#061923;
- border:1px solid #00eaff;
- border-radius:12px;
- padding:8px 11px;
- font-size:12px;
- box-shadow:0 0 12px #00dfff55;
- pointer-events:none;
+ position:absolute;left:87px;top:22px;white-space:nowrap;
+ color:#dffcff;background:#061923;border:1px solid #00eaff;
+ border-radius:12px;padding:8px 11px;font-size:12px;
+ box-shadow:0 0 12px #00dfff55;pointer-events:none;
 }
-
 #coco-chat{
- display:none;
- position:fixed;
- left:18px;
- bottom:112px;
+ display:none;position:fixed;left:18px;bottom:112px;
  width:min(355px,calc(100vw - 36px));
- height:min(510px,calc(100dvh - 145px));
- min-height:350px;
+ height:min(510px,calc(100dvh - 145px));min-height:350px;
  background:linear-gradient(145deg,#102832,#02080d);
- border:2px solid #00eaff;
- border-radius:18px 25px 12px 25px;
+ border:2px solid #00eaff;border-radius:18px 25px 12px 25px;
  box-shadow:0 0 25px #00dfff99,0 0 60px #008cff44;
- overflow:hidden;
- flex-direction:column;
+ overflow:hidden;flex-direction:column;
 }
-
 #coco-chat.open{display:flex}
-
 #coco-chat-header{
- display:flex;
- align-items:center;
- gap:11px;
- padding:13px;
+ display:flex;align-items:center;gap:11px;padding:13px;
  background:linear-gradient(100deg,#061923,#0b3543);
  border-bottom:1px solid #00eaff88;
 }
-
 .coco-mini-robot{
- width:42px;
- height:42px;
- border:1px solid #00eaff;
- border-radius:50%;
- background:#02090e;
- display:flex;
- align-items:center;
- justify-content:center;
- box-shadow:0 0 12px #00eaff88;
- flex-shrink:0;
+ width:42px;height:42px;border:1px solid #00eaff;
+ border-radius:50%;background:#02090e;
+ display:flex;align-items:center;justify-content:center;
+ box-shadow:0 0 12px #00eaff88;flex-shrink:0;
 }
-.coco-mini-robot .coco-robot-face{
- transform:scale(.65);
-}
-
-#coco-chat-title{
- flex:1;
- text-align:left;
-}
-#coco-chat-title strong{
- display:block;
- color:#fff;
- font-size:14px;
-}
-#coco-chat-title span{
- display:block;
- color:#39ff9a;
- font-size:11px;
- margin-top:4px;
-}
+.coco-mini-robot .coco-robot-face{transform:scale(.65)}
+#coco-chat-title{flex:1;text-align:left}
+#coco-chat-title strong{display:block;color:#fff;font-size:14px}
+#coco-chat-title span{display:block;color:#39ff9a;font-size:11px;margin-top:4px}
 #coco-chat-close{
- background:transparent;
- color:#fff;
- border:0;
- font-size:25px;
- cursor:pointer;
- padding:3px 7px;
+ background:transparent;color:#fff;border:0;
+ font-size:25px;cursor:pointer;padding:3px 7px;
 }
-
 #coco-chat-messages{
- flex:1;
- overflow-y:auto;
- padding:14px 12px;
- display:flex;
- flex-direction:column;
- gap:10px;
+ flex:1;overflow-y:auto;padding:14px 12px;
+ display:flex;flex-direction:column;gap:10px;
 }
-
 .coco-message{
- max-width:88%;
- padding:11px 12px;
- border-radius:13px;
- font-size:13px;
- line-height:1.5;
- overflow-wrap:anywhere;
+ max-width:88%;padding:11px 12px;border-radius:13px;
+ font-size:13px;line-height:1.5;overflow-wrap:anywhere;
  white-space:pre-wrap;
 }
 .coco-message.bot{
- align-self:flex-start;
- color:#e8fbff;
- background:#12313d;
- border:1px solid #00dfff66;
- border-bottom-left-radius:3px;
+ align-self:flex-start;color:#e8fbff;background:#12313d;
+ border:1px solid #00dfff66;border-bottom-left-radius:3px;
 }
 .coco-message.user{
- align-self:flex-end;
- color:#00131a;
+ align-self:flex-end;color:#00131a;
  background:linear-gradient(120deg,#00eaff,#49baff);
  border-bottom-right-radius:3px;
 }
-.coco-message a{
- color:#00eaff;
- font-weight:bold;
-}
-
-#coco-chat-options{
- display:flex;
- flex-wrap:wrap;
- gap:6px;
- padding:8px 11px;
- border-top:1px solid #00dfff33;
-}
-.coco-option{
- background:#061b26;
- border:1px solid #00bdda;
- color:#dffaff;
- border-radius:18px;
- padding:8px 10px;
- font-size:11px;
- cursor:pointer;
-}
-.coco-option:hover{
- background:#00dfff;
- color:#001018;
-}
-
+.coco-message a{color:#00eaff;font-weight:bold}
 #coco-chat-form{
- display:flex;
- gap:7px;
- padding:10px;
- background:#020a10;
+ display:flex;gap:7px;padding:10px;background:#020a10;
  border-top:1px solid #00dfff55;
 }
 #coco-chat-input{
- flex:1;
- min-width:0;
- margin:0;
- padding:11px;
- border:1px solid #00dfff88;
- border-radius:20px;
- background:#071923;
- color:white;
- font-size:13px;
+ flex:1;min-width:0;margin:0;padding:11px;
+ border:1px solid #00dfff88;border-radius:20px;
+ background:#071923;color:white;font-size:13px;
 }
 #coco-chat-send{
- width:43px;
- height:43px;
- flex-shrink:0;
- border:0;
- border-radius:50%;
- background:#00dfff;
- color:#001018;
- font-size:20px;
- font-weight:bold;
- cursor:pointer;
-}
-#coco-chat-whatsapp{
- display:block;
- text-align:center;
- padding:10px;
- margin:0 10px 10px;
- border-radius:20px;
- background:linear-gradient(120deg,#20ff78,#00ae57);
- color:#001b0b;
- font-size:12px;
- font-weight:bold;
- text-decoration:none;
+ width:43px;height:43px;flex-shrink:0;border:0;
+ border-radius:50%;background:#00dfff;color:#001018;
+ font-size:20px;font-weight:bold;cursor:pointer;
 }
 
 @media(max-width:480px){
@@ -443,9 +288,7 @@ input,textarea{width:100%;padding:12px;background:#020a10;color:white;border:1px
  #coco-assistant{left:12px;bottom:15px}
  #coco-robot-button{width:66px;height:66px}
  #coco-chat{
-  left:10px;
-  bottom:94px;
-  width:calc(100vw - 20px);
+  left:10px;bottom:94px;width:calc(100vw - 20px);
   height:min(500px,calc(100dvh - 120px));
  }
  #coco-robot-label{left:76px;top:18px;font-size:11px}
@@ -642,22 +485,10 @@ input,textarea{width:100%;padding:12px;background:#020a10;color:white;border:1px
    </div>
   </div>
 
-  <div id="coco-chat-options">
-   <button class="coco-option" onclick="cocoOpcion('¿Qué celulares tienen disponibles?')">📱 Celulares</button>
-   <button class="coco-option" onclick="cocoOpcion('Quiero consultar precios')">💰 Precios</button>
-   <button class="coco-option" onclick="cocoOpcion('Quiero consultar por accesorios')">🎧 Accesorios</button>
-   <button class="coco-option" onclick="cocoOpcion('Quiero consultar por reparaciones')">🔧 Reparaciones</button>
-   <button class="coco-option" onclick="cocoOpcion('Quiero saber sobre el Club de Clientes')">⭐ Club de Clientes</button>
-  </div>
-
   <form id="coco-chat-form" onsubmit="cocoEnviarMensaje(event)">
    <input id="coco-chat-input" type="text" placeholder="Escribí tu consulta..." autocomplete="off" required>
    <button id="coco-chat-send" type="submit" aria-label="Enviar mensaje">➤</button>
   </form>
-
-  <a id="coco-chat-whatsapp" href="https://wa.me/5493462622324?text=Hola%20Cocodroid%2C%20vengo%20desde%20el%20asistente%20virtual." target="_blank" rel="noopener">
-   ☎ Continuar por WhatsApp
-  </a>
 
  </div>
 </div>
@@ -858,9 +689,7 @@ function enviarPedido(){
  window.open("https://wa.me/5493462622324?text="+mensaje,"_blank");
 }
 
-/* =====================================
-   FUNCIONES DEL ASISTENTE COCODROID
-===================================== */
+/* FUNCIONES DEL ASISTENTE COCODROID */
 
 const cocoChat=document.getElementById("coco-chat");
 const cocoMensajes=document.getElementById("coco-chat-messages");
@@ -876,10 +705,26 @@ function cocoCerrarChat(){
  cocoChat.classList.remove("open");
 }
 
-function cocoAgregarMensaje(texto,tipo){
+function cocoAgregarMensaje(texto,tipo,mostrarWhatsApp=false){
  const mensaje=document.createElement("div");
  mensaje.className="coco-message "+tipo;
- mensaje.textContent=texto;
+
+ const textoMensaje=document.createElement("span");
+ textoMensaje.textContent=texto;
+ mensaje.appendChild(textoMensaje);
+
+ if(mostrarWhatsApp){
+  const enlace=document.createElement("a");
+  enlace.href="https://wa.me/5493462622324?text=Hola%20Cocodroid%2C%20vengo%20desde%20el%20asistente%20virtual%20y%20necesito%20ayuda.";
+  enlace.target="_blank";
+  enlace.rel="noopener";
+  enlace.textContent="📲 Comunícate con Cocodroid por WhatsApp";
+  enlace.style.display="block";
+  enlace.style.marginTop="10px";
+  enlace.style.textDecoration="underline";
+  mensaje.appendChild(enlace);
+ }
+
  cocoMensajes.appendChild(mensaje);
  cocoMensajes.scrollTop=cocoMensajes.scrollHeight;
 }
@@ -948,7 +793,7 @@ function cocoResponder(texto){
   return "Tenemos una sección de accesorios para consultar por cargadores, cables, fundas y auriculares. Para conocer qué hay disponible, escribinos por WhatsApp.";
  }
 
- if(/repar|pantalla|bateria|bateria|arreglar|arreglo|tecnico|servicio/.test(consulta)){
+ if(/repar|pantalla|bateria|arreglar|arreglo|tecnico|servicio/.test(consulta)){
   return "¡Sí! En Cocodroid realizamos consultas por reparación de celulares, cambios de pantalla, baterías, conectores y mantenimiento de computadoras y notebooks.\n\nContame qué equipo tenés y qué problema presenta. También podés enviarnos tu consulta por WhatsApp.";
  }
 
@@ -979,14 +824,14 @@ function cocoResponder(texto){
  }
 
  if(/whatsapp|persona|humano|contacto|hablar/.test(consulta)){
-  return "¡Por supuesto! Podés continuar la conversación directamente con Cocodroid por WhatsApp usando el botón verde de este chat.";
+  return "¡Por supuesto! Podés comunicarte directamente con Cocodroid por WhatsApp. Para eso, usá el enlace de contacto que aparece en esta respuesta.";
  }
 
  if(/gracias|muchas gracias/.test(consulta)){
   return "¡De nada! 😊 Gracias por comunicarte con Cocodroid. ¡Estamos para ayudarte!";
  }
 
- return "¡Gracias por tu consulta! Todavía no tengo una respuesta precisa para eso. Podés explicarme un poquito más o continuar por WhatsApp para recibir atención personalizada.";
+ return "¡Gracias por tu consulta! Todavía no tengo información precisa para responderte. Para obtener esa respuesta, comunícate con nuestro equipo de Cocodroid por WhatsApp. ¡Te vamos a ayudar!";
 }
 
 function cocoEnviarMensaje(event){
@@ -1000,16 +845,12 @@ function cocoEnviarMensaje(event){
 
  setTimeout(()=>{
   const respuesta=cocoResponder(texto);
-  cocoAgregarMensaje(respuesta,"bot");
+
+  const noTieneRespuesta=
+   respuesta.startsWith("¡Gracias por tu consulta! Todavía no tengo información precisa");
+
+  cocoAgregarMensaje(respuesta,"bot",noTieneRespuesta);
  },350);
-}
-
-function cocoOpcion(texto){
- cocoAgregarMensaje(texto,"user");
-
- setTimeout(()=>{
-  cocoAgregarMensaje(cocoResponder(texto),"bot");
- },300);
 }
 
 /* COCODROID MUSIC: PLAYLIST DESDE SUPABASE */
