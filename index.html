@@ -144,7 +144,7 @@ nav a:hover{
  border-color:#ffb2d0;
 }
 
-/* NUEVA SECCION QUIENES SOMOS */
+/* QUIENES SOMOS */
 .about{
  background:
  radial-gradient(ellipse at 50% 0%,#004e6080,transparent 65%),
@@ -193,12 +193,26 @@ nav a:hover{
  gap:14px;
  margin:24px 0 10px;
 }
+
+/* UBICACIONES CLICKEABLES */
 .location-box{
+ display:block;
  padding:16px 10px;
  background:#04141c;
  border:1px solid var(--cyan);
  border-radius:8px 18px 8px 18px;
  box-shadow:0 0 10px #00dfff33;
+ text-decoration:none;
+ cursor:pointer;
+ transition:.2s;
+}
+.location-box:hover{
+ transform:translateY(-3px);
+ background:#082431;
+ box-shadow:0 0 18px #00dfff88;
+}
+.location-box:active{
+ transform:scale(.98);
 }
 .location-box strong{
  display:block;
@@ -395,7 +409,6 @@ input,textarea{
  </a>
 </div>
 
-<!-- NUEVA SECCION: QUIENES SOMOS -->
 <section class="about" id="nosotros">
  <div class="about-box">
 
@@ -422,15 +435,19 @@ input,textarea{
 
   <div class="locations">
 
-   <div class="location-box">
+   <a class="location-box"
+    href="https://www.google.com/maps/search/?api=1&query=Cutral+Co%2C+Neuqu%C3%A9n%2C+Argentina"
+    target="_blank" rel="noopener">
     <strong>📍 CUTRAL CO</strong>
-    <span>Neuquén</span>
-   </div>
+    <span>Neuquén · VER EN EL MAPA</span>
+   </a>
 
-   <div class="location-box">
+   <a class="location-box"
+    href="https://www.google.com/maps/search/?api=1&query=Venado+Tuerto%2C+Santa+Fe%2C+Argentina"
+    target="_blank" rel="noopener">
     <strong>📍 VENADO TUERTO</strong>
-    <span>Santa Fe</span>
-   </div>
+    <span>Santa Fe · VER EN EL MAPA</span>
+   </a>
 
   </div>
 
