@@ -1,10 +1,12 @@
 
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Administrador Cocodroid</title>
+
 <style>
 *{box-sizing:border-box}
 body{
@@ -13,6 +15,7 @@ body{
 }
 main{max-width:850px;margin:auto}
 h1{text-align:center;color:#00eaff;text-shadow:0 0 15px #00eaff}
+h2{color:#00eaff}
 .card{
  background:#0b1820;border:1px solid #00eaff88;
  border-radius:15px;padding:18px;margin:18px 0
@@ -21,7 +24,7 @@ input,button{
  width:100%;padding:13px;margin:7px 0;
  border-radius:8px;font-size:16px
 }
-input{
+input,textarea{
  background:#071016;color:white;
  border:1px solid #00eaff66
 }
@@ -29,19 +32,30 @@ button{
  background:#00d9ed;color:#001015;
  font-weight:bold;border:0;cursor:pointer
 }
+button:disabled{opacity:.5;cursor:not-allowed}
 .sec{background:#17313c;color:white}
 .danger{background:#a83232;color:white}
-.producto{
+.producto,.cancion{
  border-bottom:1px solid #00eaff44;
  padding:14px 0
 }
-.producto strong{color:#00eaff}
-.oculto{display:none}
+.producto strong,.cancion strong{color:#00eaff}
+.oculto{display:none!important}
 #mensaje{color:#00eaff;white-space:pre-wrap}
+.cancion audio{width:100%;margin-top:10px}
+.cancion-acciones{
+ display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px
+}
+.cancion-acciones button{font-size:13px;padding:11px 5px}
+.etiqueta{
+ color:#9bbbc4;font-size:13px;line-height:1.5
+}
 </style>
 </head>
+
 <body>
 <main>
+
 <h1>COCODROID</h1>
 <p style="text-align:center">Panel de administración</p>
 
@@ -54,22 +68,26 @@ button{
 </section>
 
 <section id="panel" class="oculto">
+
 <div class="card">
 <h2>Administración</h2>
 <button class="sec" type="button" onclick="cargar()">🔄 Actualizar productos</button>
-<button class="sec" onclick="salir()">Cerrar sesión</button>
+<button class="sec" type="button" onclick="salir()">Cerrar sesión</button>
 </div>
 
 <div class="card">
 <h2 id="tituloForm">Agregar producto</h2>
+
 <input id="nombre" placeholder="Nombre del producto">
 <input id="categoria" placeholder="Categoría">
 <input id="marca" placeholder="Marca">
 <input id="modelo" placeholder="Modelo">
 <input id="precio" type="number" placeholder="Precio">
 <input id="stock" type="number" placeholder="Stock">
+
 <textarea id="descripcion" placeholder="Descripción"
 style="width:100%;padding:13px;background:#071016;color:white;border:1px solid #00eaff66;border-radius:8px"></textarea>
+
 <button onclick="guardar()" id="guardarBtn">Guardar producto</button>
 <button class="sec oculto" id="cancelarBtn" onclick="cancelar()">Cancelar edición</button>
 </div>
@@ -78,28 +96,89 @@ style="width:100%;padding:13px;background:#071016;color:white;border:1px solid #
 <h2>Productos publicados</h2>
 <div id="lista">Cargando productos...</div>
 </div>
+
+<!-- COCODROID MUSIC -->
+<div class="card" id="musicaAdmin">
+
+<h2>🎵 COCODROID MUSIC</h2>
+
+<p class="etiqueta">
+Desde acá podés cargar las canciones que después aparecerán
+en el reproductor de la página pública.
+</p>
+
+<label for="nombreMusica">Nombre de la canción</label>
+<input id="nombreMusica" type="text" placeholder="Ejemplo: Mi canción favorita">
+
+<label for="archivoMusica">Seleccionar archivo MP3</label>
+<input
+ id="archivoMusica"
+ type="file"
+ accept=".mp3,audio/mpeg"
+>
+
+<p class="etiqueta">
+Formato MP3 · Tamaño máximo: 20 MB por canción.
+</p>
+
+<button id="subirMusicaBtn" type="button" onclick="subirMusica()">
+⬆ SUBIR CANCIÓN
+</button>
+
+<button class="sec" type="button" onclick="cargarMusica()">
+🔄 ACTUALIZAR LISTA DE MÚSICA
+</button>
+
+<div class="card" style="background:#061018">
+<h3>🎧 Lista de reproducción</h3>
+<div id="listaMusica">Cargando canciones...</div>
+</div>
+
+<p id="mensajeMusica" style="color:#00eaff;white-space:pre-wrap"></p>
+
+</div>
+<!-- FIN COCODROID MUSIC -->
+
 </section>
 
 <p id="mensaje"></p>
+
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
 const URL_SUPABASE="https://eyqnkoyrfncigauuuqpu.supabase.co";
 const CLAVE_PUBLICA="sb_publishable_0ibwE-QWaPsjmO7EqJu3Iw_dcgSUpnb";
+
 const db=supabase.createClient(URL_SUPABASE,CLAVE_PUBLICA);
 
 let productos=[];
 let editando=null;
+let canciones=[];
 
 function aviso(t){
  document.getElementById("mensaje").textContent=t;
 }
 
+function avisoMusica(t){
+ document.getElementById("mensajeMusica").textContent=t;
+}
+
 async function iniciar(){
- const {data:{session}}=await db.auth.getSession();
+ const {data:{session},error}=await db.auth.getSession();
+
+ if(error){
+  document.getElementById("errorLogin").textContent=error.message;
+  return;
+ }
+
  mostrarPanel(!!session);
- if(session) cargar();
+
+ if(session){
+  cargar();
+  cargarMusica();
+ }
 }
 
 function mostrarPanel(si){
@@ -110,23 +189,38 @@ function mostrarPanel(si){
 async function entrar(){
  const email=document.getElementById("email").value.trim();
  const password=document.getElementById("password").value;
+
+ const boton=document.querySelector("#login button");
+ boton.disabled=true;
+
  const {error}=await db.auth.signInWithPassword({email,password});
+
+ boton.disabled=false;
+
  if(error){
   document.getElementById("errorLogin").textContent=error.message;
   return;
  }
+
  document.getElementById("errorLogin").textContent="";
  mostrarPanel(true);
+
  cargar();
+ cargarMusica();
 }
 
 async function salir(){
  await db.auth.signOut();
  mostrarPanel(false);
+ canciones=[];
+ document.getElementById("listaMusica").textContent="Iniciá sesión para administrar la música.";
 }
+
+/* PRODUCTOS */
 
 async function cargar(){
  aviso("Cargando productos...");
+
  const {data,error}=await db.from("Productos")
   .select("*").order("id",{ascending:false});
 
@@ -156,7 +250,9 @@ function leerFormulario(){
 function limpiar(){
  ["nombre","categoria","marca","modelo","precio","stock","descripcion"]
  .forEach(id=>document.getElementById(id).value="");
+
  editando=null;
+
  document.getElementById("tituloForm").textContent="Agregar producto";
  document.getElementById("guardarBtn").textContent="Guardar producto";
  document.getElementById("cancelarBtn").classList.add("oculto");
@@ -172,6 +268,9 @@ async function guardar(){
   return;
  }
 
+ const boton=document.getElementById("guardarBtn");
+ boton.disabled=true;
+
  let resultado;
 
  if(editando!==null){
@@ -180,6 +279,8 @@ async function guardar(){
  }else{
   resultado=await db.from("Productos").insert([datos]);
  }
+
+ boton.disabled=false;
 
  if(resultado.error){
   aviso("No se pudo guardar: "+resultado.error.message);
@@ -193,6 +294,7 @@ async function guardar(){
 
 function editar(p){
  editando=p.id;
+
  document.getElementById("nombre").value=p.Nombre??"";
  document.getElementById("categoria").value=p.Categoría??"";
  document.getElementById("marca").value=p.Marca??"";
@@ -200,9 +302,11 @@ function editar(p){
  document.getElementById("precio").value=p.Precio??"";
  document.getElementById("stock").value=p.Stock??"";
  document.getElementById("descripcion").value=p.Descripción??"";
+
  document.getElementById("tituloForm").textContent="Editar producto";
  document.getElementById("guardarBtn").textContent="Guardar cambios";
  document.getElementById("cancelarBtn").classList.remove("oculto");
+
  window.scrollTo({top:0,behavior:"smooth"});
 }
 
@@ -261,7 +365,227 @@ function mostrarProductos(){
  });
 }
 
+/* COCODROID MUSIC */
+
+async function cargarMusica(){
+ const lista=document.getElementById("listaMusica");
+
+ lista.textContent="Cargando canciones...";
+
+ const {data,error}=await db.from("musica")
+  .select("*")
+  .order("orden",{ascending:true})
+  .order("id",{ascending:true});
+
+ if(error){
+  lista.textContent="Error al cargar canciones: "+error.message;
+  avisoMusica("Revisá la configuración de la tabla musica.");
+  return;
+ }
+
+ canciones=data||[];
+ mostrarMusica();
+
+ avisoMusica("Canciones cargadas: "+canciones.length);
+}
+
+function mostrarMusica(){
+ const lista=document.getElementById("listaMusica");
+ lista.replaceChildren();
+
+ if(!canciones.length){
+  lista.textContent="Todavía no hay canciones. ¡Subí la primera!";
+  return;
+ }
+
+ canciones.forEach((c,index)=>{
+  const div=document.createElement("div");
+  div.className="cancion";
+
+  const nombre=document.createElement("strong");
+  nombre.textContent=(index+1)+". "+c.nombre;
+  div.appendChild(nombre);
+
+  const audio=document.createElement("audio");
+  audio.controls=true;
+  audio.preload="none";
+  audio.src=c.archivo_url;
+  div.appendChild(audio);
+
+  const acciones=document.createElement("div");
+  acciones.className="cancion-acciones";
+
+  const arriba=document.createElement("button");
+  arriba.className="sec";
+  arriba.textContent="↑ Subir";
+  arriba.disabled=index===0;
+  arriba.onclick=()=>moverCancion(index,-1);
+
+  const abajo=document.createElement("button");
+  abajo.className="sec";
+  abajo.textContent="↓ Bajar";
+  abajo.disabled=index===canciones.length-1;
+  abajo.onclick=()=>moverCancion(index,1);
+
+  const borrar=document.createElement("button");
+  borrar.className="danger";
+  borrar.textContent="Eliminar";
+  borrar.onclick=()=>eliminarCancion(c);
+
+  acciones.append(arriba,abajo,borrar);
+  div.appendChild(acciones);
+
+  lista.appendChild(div);
+ });
+}
+
+async function subirMusica(){
+ const nombre=document.getElementById("nombreMusica").value.trim();
+ const input=document.getElementById("archivoMusica");
+ const archivo=input.files[0];
+
+ if(!nombre){
+  avisoMusica("Escribí el nombre de la canción.");
+  return;
+ }
+
+ if(!archivo){
+  avisoMusica("Seleccioná un archivo MP3.");
+  return;
+ }
+
+ const esMp3=archivo.type==="audio/mpeg"||archivo.name.toLowerCase().endsWith(".mp3");
+
+ if(!esMp3){
+  avisoMusica("El archivo debe ser MP3.");
+  return;
+ }
+
+ if(archivo.size>20*1024*1024){
+  avisoMusica("El archivo supera el límite de 20 MB.");
+  return;
+ }
+
+ const boton=document.getElementById("subirMusicaBtn");
+ boton.disabled=true;
+ boton.textContent="SUBIENDO CANCIÓN...";
+
+ try{
+  const extension="mp3";
+  const nombreSeguro=archivo.name
+   .replace(/\.mp3$/i,"")
+   .normalize("NFD")
+   .replace(/[\u0300-\u036f]/g,"")
+   .replace(/[^a-zA-Z0-9_-]/g,"-")
+   .slice(0,50);
+
+  const identificador=window.crypto?.randomUUID
+   ?window.crypto.randomUUID()
+   :Date.now()+"-"+Math.random().toString(36).slice(2);
+
+  const ruta=identificador+"-"+nombreSeguro+"."+extension;
+
+  avisoMusica("Subiendo archivo...");
+
+  const {error:uploadError}=await db.storage
+   .from("cocodroid-music")
+   .upload(ruta,archivo,{
+    contentType:"audio/mpeg",
+    upsert:false
+   });
+
+  if(uploadError)throw uploadError;
+
+  const {data:urlData}=db.storage
+   .from("cocodroid-music")
+   .getPublicUrl(ruta);
+
+  const {error:insertError}=await db.from("musica").insert([{
+   nombre:nombre,
+   archivo_url:urlData.publicUrl,
+   storage_path:ruta,
+   orden:canciones.length
+  }]);
+
+  if(insertError){
+   await db.storage.from("cocodroid-music").remove([ruta]);
+   throw insertError;
+  }
+
+  document.getElementById("nombreMusica").value="";
+  input.value="";
+
+  avisoMusica("¡Canción subida correctamente!");
+  await cargarMusica();
+
+ }catch(error){
+  console.error(error);
+  avisoMusica("No se pudo subir la canción: "+error.message);
+ }finally{
+  boton.disabled=false;
+  boton.textContent="⬆ SUBIR CANCIÓN";
+ }
+}
+
+async function eliminarCancion(c){
+ if(!confirm("¿Querés eliminar la canción '"+c.nombre+"'?"))return;
+
+ avisoMusica("Eliminando canción...");
+
+ const {error:storageError}=await db.storage
+  .from("cocodroid-music")
+  .remove([c.storage_path]);
+
+ if(storageError){
+  avisoMusica("No se pudo eliminar el archivo: "+storageError.message);
+  return;
+ }
+
+ const {error:dbError}=await db.from("musica")
+  .delete().eq("id",c.id);
+
+ if(dbError){
+  avisoMusica("El archivo se eliminó, pero no se pudo borrar el registro: "+dbError.message);
+  return;
+ }
+
+ avisoMusica("Canción eliminada.");
+ await cargarMusica();
+}
+
+async function moverCancion(index,direccion){
+ const destino=index+direccion;
+
+ if(destino<0||destino>=canciones.length)return;
+
+ const actual=canciones[index];
+ const otra=canciones[destino];
+
+ const boton=document.querySelectorAll("#listaMusica button");
+ boton.forEach(b=>b.disabled=true);
+
+ try{
+  const {error:error1}=await db.from("musica")
+   .update({orden:otra.orden}).eq("id",actual.id);
+
+  if(error1)throw error1;
+
+  const {error:error2}=await db.from("musica")
+   .update({orden:actual.orden}).eq("id",otra.id);
+
+  if(error2)throw error2;
+
+  avisoMusica("Orden de reproducción actualizado.");
+  await cargarMusica();
+
+ }catch(error){
+  avisoMusica("No se pudo cambiar el orden: "+error.message);
+  await cargarMusica();
+ }
+}
+
 iniciar();
 </script>
+
 </body>
 </html>
