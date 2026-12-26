@@ -494,10 +494,10 @@ input,textarea{width:100%;padding:12px;background:#020a10;color:white;border:1px
 </div>
 
 <!-- REPRODUCTOR COCODROID MUSIC -->
-<div id="coco-player">
+<div id="coco-player" class="minimized">
  <div id="coco-player-header">
   <strong>♫ COCODROID MUSIC</strong>
-  <button id="coco-toggle-panel" type="button" onclick="cocoMinimizar()" aria-label="Minimizar reproductor">−</button>
+  <button id="coco-toggle-panel" type="button" onclick="cocoMinimizar()" aria-label="Expandir reproductor">+</button>
  </div>
 
  <div id="coco-player-content">
@@ -977,7 +977,10 @@ function cocoMinimizar(){
  const reproductor=document.getElementById("coco-player");
  const boton=document.getElementById("coco-toggle-panel");
  reproductor.classList.toggle("minimized");
- boton.textContent=reproductor.classList.contains("minimized")?"+":"−";
+
+ const cerrado=reproductor.classList.contains("minimized");
+ boton.textContent=cerrado?"+":"−";
+ boton.setAttribute("aria-label",cerrado?"Expandir reproductor":"Minimizar reproductor");
 }
 
 document.getElementById("coco-volume").addEventListener("input",function(){
