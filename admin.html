@@ -1,5 +1,3 @@
-
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -238,7 +236,7 @@ async function cargar(){
 function leerFormulario(){
  return {
   "Nombre":document.getElementById("nombre").value.trim(),
-  "Categoría":document.getElementById("categoria").value.trim(),
+  "Categoria":document.getElementById("categoria").value.trim(),
   "Marca":document.getElementById("marca").value.trim(),
   "Modelo":document.getElementById("modelo").value.trim(),
   "Precio":Number(document.getElementById("precio").value),
@@ -258,7 +256,9 @@ function limpiar(){
  document.getElementById("cancelarBtn").classList.add("oculto");
 }
 
-function cancelar(){limpiar()}
+function cancelar(){
+ limpiar();
+}
 
 async function guardar(){
  const datos=leerFormulario();
@@ -273,11 +273,17 @@ async function guardar(){
 
  let resultado;
 
- if(editando!==null){
-  resultado=await db.from("Productos")
-   .update(datos).eq("id",editando);
- }else{
-  resultado=await db.from("Productos").insert([datos]);
+ try{
+  if(editando!==null){
+   resultado=await db.from("Productos")
+    .update(datos).eq("id",editando);
+  }else{
+   resultado=await db.from("Productos").insert([datos]);
+  }
+ }catch(error){
+  boton.disabled=false;
+  aviso("No se pudo guardar: "+error.message);
+  return;
  }
 
  boton.disabled=false;
@@ -289,14 +295,14 @@ async function guardar(){
 
  aviso(editando!==null?"Producto actualizado.":"Producto agregado.");
  limpiar();
- cargar();
+ await cargar();
 }
 
 function editar(p){
  editando=p.id;
 
  document.getElementById("nombre").value=p.Nombre??"";
- document.getElementById("categoria").value=p.Categoría??"";
+ document.getElementById("categoria").value=p.Categoria??"";
  document.getElementById("marca").value=p.Marca??"";
  document.getElementById("modelo").value=p.Modelo??"";
  document.getElementById("precio").value=p.Precio??"";
@@ -321,7 +327,7 @@ async function eliminar(id){
  }
 
  aviso("Producto eliminado.");
- cargar();
+ await cargar();
 }
 
 function mostrarProductos(){
@@ -343,7 +349,8 @@ function mostrarProductos(){
 
   const detalle=document.createElement("p");
   detalle.textContent=
-   "Marca: "+(p.Marca||"-")+
+   "Categoría: "+(p.Categoria||"-")+
+   " | Marca: "+(p.Marca||"-")+
    " | Modelo: "+(p.Modelo||"-")+
    " | Precio: $"+(p.Precio??0)+
    " | Stock: "+(p.Stock??0);
