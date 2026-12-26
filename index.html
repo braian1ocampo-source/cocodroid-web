@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -76,16 +75,73 @@ button{font-family:inherit}
 .cart-total{font-size:25px;color:var(--cyan);font-weight:bold;margin:20px}
 input,textarea{width:100%;padding:12px;background:#020a10;color:white;border:1px solid var(--cyan);border-radius:8px;margin:6px 0}
 
-/* BOTÓN DE MÚSICA */
-#coco-music{
- position:fixed;right:15px;bottom:18px;z-index:9999;
- padding:13px 17px;border:2px solid #00eaff;
- border-radius:10px 24px 10px 24px;background:#02090e;
- color:#00eaff;font-weight:900;
- box-shadow:0 0 18px #00eaff99;cursor:pointer;
+/* REPRODUCTOR COCODROID MUSIC */
+#coco-player{
+ position:fixed;right:14px;bottom:14px;z-index:9999;
+ width:min(340px,calc(100vw - 24px));
+ background:linear-gradient(145deg,#102832,#02090e);
+ border:2px solid var(--cyan);
+ border-radius:12px 25px 12px 25px;
+ box-shadow:0 0 22px #00eaff88;
+ overflow:hidden;
 }
-#coco-music.active{background:#00dfff;color:#001018}
-#coco-music:focus-visible{outline:2px solid white;outline-offset:4px}
+#coco-player-header{
+ display:flex;justify-content:space-between;align-items:center;
+ padding:13px 15px;background:#04131b;
+}
+#coco-player-header strong{
+ color:var(--cyan);letter-spacing:1.5px;
+ text-shadow:0 0 10px var(--cyan);
+}
+#coco-toggle-panel{
+ background:transparent;border:1px solid var(--cyan);
+ color:var(--cyan);border-radius:7px;padding:5px 10px;
+ cursor:pointer;font-size:18px;
+}
+#coco-player-content{padding:13px 15px}
+#coco-track-name{
+ color:white;font-size:14px;font-weight:bold;
+ text-align:center;min-height:35px;
+ display:flex;align-items:center;justify-content:center;
+ overflow-wrap:anywhere;
+}
+#coco-track-status{
+ color:#91b8c2;font-size:11px;text-align:center;
+ margin:5px 0 12px;
+}
+.coco-controls{
+ display:flex;justify-content:center;align-items:center;gap:12px;
+}
+.coco-controls button{
+ background:#061923;color:var(--cyan);
+ border:1px solid var(--cyan);border-radius:9px;
+ min-width:43px;height:40px;font-size:18px;
+ box-shadow:0 0 9px #00dfff44;cursor:pointer;
+}
+.coco-controls button.play{
+ min-width:58px;background:var(--cyan);color:#001018;
+ font-weight:bold;font-size:21px;
+}
+.coco-volume{
+ display:flex;align-items:center;gap:9px;margin:13px 0;
+ color:var(--cyan);font-size:13px;
+}
+.coco-volume input{margin:0;accent-color:var(--cyan);padding:0}
+#coco-playlist{
+ max-height:145px;overflow-y:auto;
+ border-top:1px solid #00dfff55;margin-top:10px;padding-top:8px;
+}
+.coco-song{
+ display:block;width:100%;text-align:left;
+ background:transparent;color:#d7f7fb;
+ border:0;border-bottom:1px solid #00dfff22;
+ padding:9px 7px;font-size:12px;cursor:pointer;
+}
+.coco-song.current{color:var(--cyan);font-weight:bold;background:#00dfff16}
+.coco-song:disabled{opacity:.5}
+#coco-player.minimized #coco-player-content{display:none}
+#coco-player.minimized{width:min(260px,calc(100vw - 24px))}
+#coco-player audio{display:none}
 
 @media(max-width:480px){
  header{padding:16px 10px;gap:7px}
@@ -106,7 +162,7 @@ input,textarea{width:100%;padding:12px;background:#020a10;color:white;border:1px
  .about-box h2{font-size:24px}
  .about-box p{font-size:14px}
  .locations{grid-template-columns:1fr}
- #coco-music{right:10px;bottom:12px;padding:11px 13px;font-size:12px}
+ #coco-player{right:8px;bottom:8px}
 }
 @media(max-width:350px){
  .cards{grid-template-columns:1fr}
@@ -257,7 +313,34 @@ input,textarea{width:100%;padding:12px;background:#020a10;color:white;border:1px
  <p>Cutral Co, Neuquén · Venado Tuerto, Santa Fe</p>
 </footer>
 
-<button id="coco-music" type="button" onclick="cocoToggleMusic()">♫ ACTIVAR MÚSICA</button>
+<!-- REPRODUCTOR COCODROID MUSIC -->
+<div id="coco-player">
+ <div id="coco-player-header">
+  <strong>♫ COCODROID MUSIC</strong>
+  <button id="coco-toggle-panel" type="button" onclick="cocoMinimizar()" aria-label="Minimizar reproductor">−</button>
+ </div>
+
+ <div id="coco-player-content">
+  <div id="coco-track-name">Cargando canciones...</div>
+  <div id="coco-track-status">Conectando con la playlist</div>
+
+  <div class="coco-controls">
+   <button type="button" onclick="cocoAnterior()" aria-label="Canción anterior">⏮</button>
+   <button type="button" class="play" id="coco-play" onclick="cocoPlayPause()" aria-label="Reproducir o pausar">▶</button>
+   <button type="button" onclick="cocoSiguiente()" aria-label="Canción siguiente">⏭</button>
+  </div>
+
+  <div class="coco-volume">
+   <span>🔉</span>
+   <input id="coco-volume" type="range" min="0" max="1" step="0.05" value="0.8" aria-label="Volumen">
+   <span>🔊</span>
+  </div>
+
+  <div id="coco-playlist"></div>
+ </div>
+
+ <audio id="coco-audio" preload="none"></audio>
+</div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -426,107 +509,163 @@ function enviarPedido(){
  window.open("https://wa.me/5493462622324?text="+mensaje,"_blank");
 }
 
-/* MÚSICA INSTRUMENTAL ORIGINAL */
-let cocoAudio=null;
-let cocoTimer=null;
-let cocoPlaying=false;
-let cocoStep=0;
-let cocoNoiseBuffer=null;
+/* COCODROID MUSIC: PLAYLIST DESDE SUPABASE */
 
-function cocoTone(freq,start,duration,type="sine",volume=0.05){
- const t=cocoAudio.currentTime+start;
- const osc=cocoAudio.createOscillator();
- const gain=cocoAudio.createGain();
- osc.type=type;
- osc.frequency.setValueAtTime(freq,t);
- gain.gain.setValueAtTime(0.001,t);
- gain.gain.linearRampToValueAtTime(volume,t+0.012);
- gain.gain.exponentialRampToValueAtTime(0.001,t+duration);
- osc.connect(gain);
- gain.connect(cocoAudio.destination);
- osc.start(t);
- osc.stop(t+duration+0.02);
+const cocoAudio=document.getElementById("coco-audio");
+const cocoPlayButton=document.getElementById("coco-play");
+const cocoTrackName=document.getElementById("coco-track-name");
+const cocoTrackStatus=document.getElementById("coco-track-status");
+const cocoPlaylistElement=document.getElementById("coco-playlist");
+
+let cocoCanciones=[];
+let cocoIndice=-1;
+
+cocoAudio.volume=0.8;
+
+async function cocoCargarPlaylist(){
+ cocoTrackName.textContent="Cargando canciones...";
+ cocoTrackStatus.textContent="Conectando con COCODROID MUSIC...";
+
+ const {data,error}=await cliente
+  .from("musica")
+  .select("id,nombre,archivo_url,orden")
+  .order("orden",{ascending:true})
+  .order("id",{ascending:true});
+
+ if(error){
+  console.error("Error al cargar la música:",error);
+  cocoTrackName.textContent="No se pudo cargar la música";
+  cocoTrackStatus.textContent="Error de conexión con la playlist";
+  return;
+ }
+
+ cocoCanciones=data||[];
+ cocoMostrarPlaylist();
+
+ if(cocoCanciones.length===0){
+  cocoTrackName.textContent="Todavía no hay canciones";
+  cocoTrackStatus.textContent="Próximamente en COCODROID MUSIC";
+  return;
+ }
+
+ cocoTrackName.textContent="COCODROID MUSIC";
+ cocoTrackStatus.textContent=cocoCanciones.length+" canción(es) disponibles";
 }
-function cocoNoise(t,duration,volume,frequency){
- const source=cocoAudio.createBufferSource();
- source.buffer=cocoNoiseBuffer;
- const filter=cocoAudio.createBiquadFilter();
- filter.type="highpass";
- filter.frequency.value=frequency;
- const gain=cocoAudio.createGain();
- gain.gain.setValueAtTime(volume,t);
- gain.gain.exponentialRampToValueAtTime(0.001,t+duration);
- source.connect(filter);
- filter.connect(gain);
- gain.connect(cocoAudio.destination);
- source.start(t);
- source.stop(t+duration);
+
+function cocoMostrarPlaylist(){
+ cocoPlaylistElement.replaceChildren();
+
+ cocoCanciones.forEach((cancion,index)=>{
+  const boton=document.createElement("button");
+  boton.type="button";
+  boton.className="coco-song"+(index===cocoIndice?" current":"");
+  boton.textContent=(index===cocoIndice?"♫  ":"▶  ")+cancion.nombre;
+  boton.onclick=()=>cocoReproducir(index);
+  cocoPlaylistElement.appendChild(boton);
+ });
 }
-function cocoBeat(){
- const t=cocoAudio.currentTime;
- const step=cocoStep%16;
 
- // Patrón rítmico urbano lento, con bajo y percusión
- if([0,6,8,12].includes(step)){
-  cocoTone(step===8?73:65,0,0.22,"triangle",0.10);
- }
- if([0,8].includes(step)){
-  cocoTone(48,0,0.11,"sine",0.13);
- }
- if([4,12].includes(step)){
-  cocoNoise(t,0.12,0.07,1100);
- }
- if([2,6,10,14].includes(step)){
-  cocoNoise(t,0.045,0.035,6500);
- }
- if([3,7,11,15].includes(step)){
-  cocoNoise(t,0.035,0.025,7500);
- }
+async function cocoReproducir(index){
+ if(index<0||index>=cocoCanciones.length)return;
 
- // Notas suaves tipo teclado
- const notes=[220,0,261.63,0,293.66,0,261.63,0];
- const note=notes[cocoStep%notes.length];
- if(note)cocoTone(note,0.015,0.30,"sine",0.018);
+ const cancion=cocoCanciones[index];
 
- cocoStep++;
-}
-async function cocoToggleMusic(){
- const button=document.getElementById("coco-music");
+ cocoIndice=index;
+ cocoAudio.pause();
+ cocoAudio.src=cancion.archivo_url;
+ cocoAudio.load();
+
+ cocoTrackName.textContent=cancion.nombre;
+ cocoTrackStatus.textContent="Preparando reproducción...";
+ cocoPlayButton.textContent="Ⅱ";
+ cocoMostrarPlaylist();
+
  try{
-  if(!cocoAudio){
-   const AudioContextClass=window.AudioContext||window.webkitAudioContext;
-   if(!AudioContextClass){
-    alert("Tu navegador no permite reproducir este sonido.");
-    return;
-   }
-   cocoAudio=new AudioContextClass();
-   cocoNoiseBuffer=cocoAudio.createBuffer(1,cocoAudio.sampleRate,cocoAudio.sampleRate);
-   const data=cocoNoiseBuffer.getChannelData(0);
-   for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1;
-  }
-  if(!cocoPlaying){
-   await cocoAudio.resume();
-   cocoPlaying=true;
-   cocoBeat();
-   cocoTimer=setInterval(cocoBeat,187.5);
-   button.textContent="♫ PAUSAR MÚSICA";
-   button.classList.add("active");
-  }else{
-   clearInterval(cocoTimer);
-   cocoTimer=null;
-   await cocoAudio.suspend();
-   cocoPlaying=false;
-   button.textContent="♫ ACTIVAR MÚSICA";
-   button.classList.remove("active");
-  }
+  await cocoAudio.play();
+  cocoTrackStatus.textContent="Reproduciendo ahora";
  }catch(error){
-  console.error("Error de audio:",error);
-  alert("No se pudo activar la música. Probá nuevamente.");
+  console.error("Error al reproducir:",error);
+  cocoTrackStatus.textContent="Tocá reproducir para escuchar";
+  cocoPlayButton.textContent="▶";
  }
 }
+
+async function cocoPlayPause(){
+ if(cocoCanciones.length===0){
+  await cocoCargarPlaylist();
+  if(cocoCanciones.length===0)return;
+ }
+
+ if(cocoAudio.paused){
+  if(!cocoAudio.src||cocoIndice<0){
+   await cocoReproducir(0);
+   return;
+  }
+
+  try{
+   await cocoAudio.play();
+   cocoPlayButton.textContent="Ⅱ";
+   cocoTrackStatus.textContent="Reproduciendo ahora";
+  }catch(error){
+   console.error(error);
+   cocoTrackStatus.textContent="No se pudo reproducir. Probá otra vez.";
+  }
+ }else{
+  cocoAudio.pause();
+  cocoPlayButton.textContent="▶";
+  cocoTrackStatus.textContent="En pausa";
+ }
+}
+
+function cocoSiguiente(){
+ if(cocoCanciones.length===0)return;
+ const siguiente=(cocoIndice+1)%cocoCanciones.length;
+ cocoReproducir(siguiente);
+}
+
+function cocoAnterior(){
+ if(cocoCanciones.length===0)return;
+ const anterior=cocoIndice<=0?cocoCanciones.length-1:cocoIndice-1;
+ cocoReproducir(anterior);
+}
+
+function cocoMinimizar(){
+ const reproductor=document.getElementById("coco-player");
+ const boton=document.getElementById("coco-toggle-panel");
+ reproductor.classList.toggle("minimized");
+ boton.textContent=reproductor.classList.contains("minimized")?"+":"−";
+}
+
+document.getElementById("coco-volume").addEventListener("input",function(){
+ cocoAudio.volume=Number(this.value);
+});
+
+cocoAudio.addEventListener("ended",()=>{
+ if(cocoCanciones.length>1)cocoSiguiente();
+ else{
+  cocoPlayButton.textContent="▶";
+  cocoTrackStatus.textContent="Canción finalizada";
+ }
+});
+
+cocoAudio.addEventListener("play",()=>{
+ cocoPlayButton.textContent="Ⅱ";
+});
+
+cocoAudio.addEventListener("pause",()=>{
+ cocoPlayButton.textContent="▶";
+});
+
+cocoAudio.addEventListener("error",()=>{
+ if(cocoAudio.src){
+  cocoTrackStatus.textContent="No se pudo cargar esta canción";
+  cocoPlayButton.textContent="▶";
+ }
+});
 
 mostrarCarrito();
 cargarProductos();
+cocoCargarPlaylist();
 </script>
 
 </body>
