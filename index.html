@@ -147,15 +147,22 @@ input,textarea{width:100%;padding:12px;background:#020a10;color:white;border:1px
 #coco-assistant{
  position:fixed;left:18px;bottom:22px;z-index:10001;
  font-family:Arial,sans-serif;
+ touch-action:none;
+ user-select:none;
+ -webkit-user-select:none;
 }
 #coco-robot-button{
  width:76px;height:76px;border:2px solid #00eaff;
  border-radius:50%;
  background:radial-gradient(circle at 35% 25%,#174454,#02090e 68%);
  box-shadow:0 0 15px #00eaff,0 0 35px #008cff88;
- cursor:pointer;display:flex;align-items:center;justify-content:center;
+ cursor:grab;display:flex;align-items:center;justify-content:center;
  position:relative;animation:cocoFloat 3s ease-in-out infinite;
+ touch-action:none;
+ user-select:none;
+ -webkit-user-select:none;
 }
+#coco-robot-button.dragging{cursor:grabbing}
 #coco-robot-button:after{
  content:"";position:absolute;inset:-7px;
  border:1px solid #00eaff88;border-radius:50%;
@@ -201,6 +208,9 @@ input,textarea{width:100%;padding:12px;background:#020a10;color:white;border:1px
  color:#dffcff;background:#061923;border:1px solid #00eaff;
  border-radius:12px;padding:8px 11px;font-size:12px;
  box-shadow:0 0 12px #00dfff55;pointer-events:none;
+}
+#coco-assistant.label-left #coco-robot-label{
+ left:auto;right:87px;
 }
 #coco-chat{
  display:none;position:fixed;left:18px;bottom:112px;
@@ -292,6 +302,9 @@ input,textarea{width:100%;padding:12px;background:#020a10;color:white;border:1px
   height:min(500px,calc(100dvh - 120px));
  }
  #coco-robot-label{left:76px;top:18px;font-size:11px}
+ #coco-assistant.label-left #coco-robot-label{
+  left:auto;right:76px;
+ }
 }
 @media(max-width:350px){
  .cards{grid-template-columns:1fr}
@@ -446,7 +459,7 @@ input,textarea{width:100%;padding:12px;background:#020a10;color:white;border:1px
 <!-- ASISTENTE VIRTUAL FLOTANTE -->
 <div id="coco-assistant">
 
- <button id="coco-robot-button" type="button" onclick="cocoAbrirChat()" aria-label="Abrir asistente Cocodroid">
+ <button id="coco-robot-button" type="button" aria-label="Abrir asistente Cocodroid">
   <span class="coco-robot-face">
    <i class="coco-robot-eye"></i>
    <i class="coco-robot-eye"></i>
@@ -704,6 +717,95 @@ function cocoAbrirChat(){
 function cocoCerrarChat(){
  cocoChat.classList.remove("open");
 }
+
+/* MOVER EL ROBOT CON EL DEDO O EL MOUSE */
+
+const cocoAssistant=document.getElementById("coco-assistant");
+const cocoRobotButton=document.getElementById("coco-robot-button");
+
+let cocoArrastrando=false;
+let cocoSeMovio=false;
+let cocoInicioX=0;
+let cocoInicioY=0;
+let cocoOffsetX=0;
+let cocoOffsetY=0;
+
+cocoRobotButton.addEventListener("pointerdown",function(event){
+ if(event.button!==undefined&&event.button!==0)return;
+
+ cocoArrastrando=true;
+ cocoSeMovio=false;
+
+ cocoInicioX=event.clientX;
+ cocoInicioY=event.clientY;
+
+ const rect=cocoAssistant.getBoundingClientRect();
+ cocoOffsetX=event.clientX-rect.left;
+ cocoOffsetY=event.clientY-rect.top;
+
+ cocoRobotButton.setPointerCapture(event.pointerId);
+});
+
+cocoRobotButton.addEventListener("pointermove",function(event){
+ if(!cocoArrastrando)return;
+
+ const dx=event.clientX-cocoInicioX;
+ const dy=event.clientY-cocoInicioY;
+
+ if(Math.abs(dx)>5||Math.abs(dy)>5)cocoSeMovio=true;
+ if(!cocoSeMovio)return;
+
+ const ancho=cocoAssistant.offsetWidth;
+ const alto=cocoAssistant.offsetHeight;
+
+ let izquierda=event.clientX-cocoOffsetX;
+ let arriba=event.clientY-cocoOffsetY;
+
+ izquierda=Math.max(0,Math.min(window.innerWidth-ancho,izquierda));
+ arriba=Math.max(0,Math.min(window.innerHeight-alto,arriba));
+
+ cocoAssistant.style.left=izquierda+"px";
+ cocoAssistant.style.top=arriba+"px";
+ cocoAssistant.style.right="auto";
+ cocoAssistant.style.bottom="auto";
+
+ /* Mueve el mensaje al lado que tenga espacio */
+ if(izquierda+ancho+210>window.innerWidth){
+  cocoAssistant.classList.add("label-left");
+ }else{
+  cocoAssistant.classList.remove("label-left");
+ }
+
+ cocoRobotButton.classList.add("dragging");
+});
+
+function cocoTerminarArrastre(){
+ if(!cocoArrastrando)return;
+
+ cocoArrastrando=false;
+ cocoRobotButton.classList.remove("dragging");
+
+ if(cocoSeMovio){
+  cocoRobotButton.dataset.moved="1";
+  setTimeout(()=>{
+   delete cocoRobotButton.dataset.moved;
+  },250);
+ }
+}
+
+cocoRobotButton.addEventListener("pointerup",cocoTerminarArrastre);
+cocoRobotButton.addEventListener("pointercancel",cocoTerminarArrastre);
+
+cocoRobotButton.addEventListener("click",function(event){
+ if(cocoRobotButton.dataset.moved==="1"){
+  event.preventDefault();
+  event.stopPropagation();
+  delete cocoRobotButton.dataset.moved;
+  return;
+ }
+
+ cocoAbrirChat();
+});
 
 function cocoAgregarMensaje(texto,tipo,mostrarWhatsApp=false){
  const mensaje=document.createElement("div");
