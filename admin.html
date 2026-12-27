@@ -7,47 +7,112 @@
 
 <style>
 *{box-sizing:border-box}
+
 body{
- margin:0;padding:20px;background:#05090c;
- color:white;font-family:Arial,sans-serif
+ margin:0;
+ padding:20px;
+ background:#05090c;
+ color:white;
+ font-family:Arial,sans-serif
 }
+
 main{max-width:850px;margin:auto}
-h1{text-align:center;color:#00eaff;text-shadow:0 0 15px #00eaff}
+
+h1{
+ text-align:center;
+ color:#00eaff;
+ text-shadow:0 0 15px #00eaff
+}
+
 h2{color:#00eaff}
+
 .card{
- background:#0b1820;border:1px solid #00eaff88;
- border-radius:15px;padding:18px;margin:18px 0
+ background:#0b1820;
+ border:1px solid #00eaff88;
+ border-radius:15px;
+ padding:18px;
+ margin:18px 0
 }
-input,button{
- width:100%;padding:13px;margin:7px 0;
- border-radius:8px;font-size:16px
+
+input,select,button,textarea{
+ width:100%;
+ padding:13px;
+ margin:7px 0;
+ border-radius:8px;
+ font-size:16px
 }
-input,textarea{
- background:#071016;color:white;
+
+input,select,textarea{
+ background:#071016;
+ color:white;
  border:1px solid #00eaff66
 }
+
+select option{background:#071016;color:white}
+
 button{
- background:#00d9ed;color:#001015;
- font-weight:bold;border:0;cursor:pointer
+ background:#00d9ed;
+ color:#001015;
+ font-weight:bold;
+ border:0;
+ cursor:pointer
 }
+
 button:disabled{opacity:.5;cursor:not-allowed}
+
 .sec{background:#17313c;color:white}
 .danger{background:#a83232;color:white}
+
 .producto,.cancion{
  border-bottom:1px solid #00eaff44;
  padding:14px 0
 }
+
 .producto strong,.cancion strong{color:#00eaff}
+
 .oculto{display:none!important}
-#mensaje{color:#00eaff;white-space:pre-wrap}
+
+#mensaje,#mensajeMusica{
+ color:#00eaff;
+ white-space:pre-wrap
+}
+
 .cancion audio{width:100%;margin-top:10px}
+
 .cancion-acciones{
- display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px
+ display:grid;
+ grid-template-columns:1fr 1fr 1fr;
+ gap:7px
 }
-.cancion-acciones button{font-size:13px;padding:11px 5px}
+
+.cancion-acciones button{
+ font-size:13px;
+ padding:11px 5px
+}
+
 .etiqueta{
- color:#9bbbc4;font-size:13px;line-height:1.5
+ color:#9bbbc4;
+ font-size:13px;
+ line-height:1.5
 }
+
+.campo{margin-bottom:10px}
+
+.campo label{
+ display:block;
+ color:#9bbbc4;
+ font-size:14px;
+ margin:8px 0 3px
+}
+
+.acciones-producto{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:8px
+}
+
+#camposCelular{border-top:1px solid #00eaff44;margin-top:12px;padding-top:10px}
+
 </style>
 </head>
 
@@ -74,20 +139,79 @@ button:disabled{opacity:.5;cursor:not-allowed}
 </div>
 
 <div class="card">
+
 <h2 id="tituloForm">Agregar producto</h2>
 
-<input id="nombre" placeholder="Nombre del producto">
-<input id="categoria" placeholder="Categoría">
-<input id="marca" placeholder="Marca">
-<input id="modelo" placeholder="Modelo">
-<input id="precio" type="number" placeholder="Precio">
-<input id="stock" type="number" placeholder="Stock">
+<div class="campo">
+<label for="nombre">Nombre del producto</label>
+<input id="nombre" placeholder="Ejemplo: Samsung A12">
+</div>
 
-<textarea id="descripcion" placeholder="Descripción"
+<div class="campo">
+<label for="categoria">Categoría</label>
+<select id="categoria" onchange="actualizarCampos()">
+<option value="">Seleccionar categoría</option>
+<option value="Celulares">Celulares</option>
+<option value="Accesorios">Accesorios</option>
+<option value="Repuestos">Repuestos</option>
+</select>
+</div>
+
+<div class="campo">
+<label for="marca">Marca</label>
+<input id="marca" placeholder="Ejemplo: Samsung">
+</div>
+
+<div class="campo">
+<label for="modelo">Modelo</label>
+<input id="modelo" placeholder="Ejemplo: A12">
+</div>
+
+<div id="camposCelular" class="oculto">
+
+<h3 style="color:#00eaff">Datos del celular</h3>
+
+<div class="campo">
+<label for="ram">Memoria RAM</label>
+<input id="ram" placeholder="Ejemplo: 4 GB">
+</div>
+
+<div class="campo">
+<label for="almacenamiento">Almacenamiento</label>
+<input id="almacenamiento" placeholder="Ejemplo: 64 GB">
+</div>
+
+</div>
+
+<div class="campo">
+<label for="estado">Estado</label>
+<select id="estado">
+<option value="">Seleccionar estado</option>
+<option value="Nuevo">Nuevo</option>
+<option value="Usado">Usado</option>
+<option value="Reacondicionado">Reacondicionado</option>
+</select>
+</div>
+
+<div class="campo">
+<label for="stock">Stock (cantidad)</label>
+<input id="stock" type="number" min="0" step="1" placeholder="Ejemplo: 5">
+</div>
+
+<div class="campo">
+<label for="precio">Precio por unidad</label>
+<input id="precio" type="number" min="0" step="0.01" placeholder="Ejemplo: 150000">
+</div>
+
+<div class="campo">
+<label for="descripcion">Descripción</label>
+<textarea id="descripcion" placeholder="Descripción del producto"
 style="width:100%;padding:13px;background:#071016;color:white;border:1px solid #00eaff66;border-radius:8px"></textarea>
+</div>
 
 <button onclick="guardar()" id="guardarBtn">Guardar producto</button>
 <button class="sec oculto" id="cancelarBtn" onclick="cancelar()">Cancelar edición</button>
+
 </div>
 
 <div class="card">
@@ -96,6 +220,7 @@ style="width:100%;padding:13px;background:#071016;color:white;border:1px solid #
 </div>
 
 <!-- COCODROID MUSIC -->
+
 <div class="card" id="musicaAdmin">
 
 <h2>🎵 COCODROID MUSIC</h2>
@@ -132,9 +257,10 @@ Formato MP3 · Tamaño máximo: 20 MB por canción.
 <div id="listaMusica">Cargando canciones...</div>
 </div>
 
-<p id="mensajeMusica" style="color:#00eaff;white-space:pre-wrap"></p>
+<p id="mensajeMusica"></p>
 
 </div>
+
 <!-- FIN COCODROID MUSIC -->
 
 </section>
@@ -162,6 +288,8 @@ function aviso(t){
 function avisoMusica(t){
  document.getElementById("mensajeMusica").textContent=t;
 }
+
+/* INICIO DE SESIÓN */
 
 async function iniciar(){
  const {data:{session},error}=await db.auth.getSession();
@@ -209,18 +337,31 @@ async function entrar(){
 
 async function salir(){
  await db.auth.signOut();
+
  mostrarPanel(false);
  canciones=[];
- document.getElementById("listaMusica").textContent="Iniciá sesión para administrar la música.";
+
+ document.getElementById("listaMusica").textContent=
+ "Iniciá sesión para administrar la música.";
 }
 
 /* PRODUCTOS */
+
+function actualizarCampos(){
+ const categoria=document.getElementById("categoria").value;
+
+ const esCelular=categoria==="Celulares";
+
+ document.getElementById("camposCelular")
+  .classList.toggle("oculto",!esCelular);
+}
 
 async function cargar(){
  aviso("Cargando productos...");
 
  const {data,error}=await db.from("Productos")
-  .select("*").order("id",{ascending:false});
+  .select("*")
+  .order("id",{ascending:false});
 
  if(error){
   aviso("Error al cargar: "+error.message);
@@ -230,26 +371,49 @@ async function cargar(){
 
  productos=data||[];
  mostrarProductos();
+
  aviso("Productos cargados: "+productos.length);
 }
 
 function leerFormulario(){
+
+ const categoria=document.getElementById("categoria").value;
+ const esCelular=categoria==="Celulares";
+
  return {
   "Nombre":document.getElementById("nombre").value.trim(),
-  "Categoria":document.getElementById("categoria").value.trim(),
+  "Categoría":categoria,
   "Marca":document.getElementById("marca").value.trim(),
   "Modelo":document.getElementById("modelo").value.trim(),
   "Precio":Number(document.getElementById("precio").value),
   "Stock":Number(document.getElementById("stock").value),
+  "Estado":document.getElementById("estado").value,
+  "Memoria RAM":esCelular?document.getElementById("ram").value.trim():null,
+  "Almacenamiento":esCelular?document.getElementById("almacenamiento").value.trim():null,
   "Descripción":document.getElementById("descripcion").value.trim()
  };
 }
 
 function limpiar(){
- ["nombre","categoria","marca","modelo","precio","stock","descripcion"]
- .forEach(id=>document.getElementById(id).value="");
+
+ [
+  "nombre",
+  "categoria",
+  "marca",
+  "modelo",
+  "precio",
+  "stock",
+  "estado",
+  "ram",
+  "almacenamiento",
+  "descripcion"
+ ].forEach(id=>{
+  document.getElementById(id).value="";
+ });
 
  editando=null;
+
+ actualizarCampos();
 
  document.getElementById("tituloForm").textContent="Agregar producto";
  document.getElementById("guardarBtn").textContent="Guardar producto";
@@ -258,9 +422,11 @@ function limpiar(){
 
 function cancelar(){
  limpiar();
+ aviso("Edición cancelada.");
 }
 
 async function guardar(){
+
  const datos=leerFormulario();
 
  if(!datos.Nombre){
@@ -268,46 +434,89 @@ async function guardar(){
   return;
  }
 
+ if(!datos["Categoría"]){
+  aviso("Seleccioná una categoría.");
+  return;
+ }
+
+ if(!Number.isFinite(datos.Precio)||datos.Precio<0||
+    document.getElementById("precio").value===""){
+  aviso("Ingresá un precio válido.");
+  return;
+ }
+
+ if(!Number.isInteger(datos.Stock)||datos.Stock<0||
+    document.getElementById("stock").value===""){
+  aviso("Ingresá una cantidad de stock válida.");
+  return;
+ }
+
  const boton=document.getElementById("guardarBtn");
  boton.disabled=true;
-
- let resultado;
+ boton.textContent="GUARDANDO...";
 
  try{
+
+  let resultado;
+
   if(editando!==null){
+
    resultado=await db.from("Productos")
-    .update(datos).eq("id",editando);
+    .update(datos)
+    .eq("id",editando);
+
   }else{
-   resultado=await db.from("Productos").insert([datos]);
+
+   resultado=await db.from("Productos")
+    .insert([datos]);
+
   }
+
+  if(resultado.error)throw resultado.error;
+
+  aviso(editando!==null
+   ?"Producto actualizado correctamente."
+   :"Producto agregado correctamente.");
+
+  limpiar();
+
+  await cargar();
+
  }catch(error){
-  boton.disabled=false;
+
   aviso("No se pudo guardar: "+error.message);
-  return;
+
+ }finally{
+
+  boton.disabled=false;
+  boton.textContent=editando!==null
+   ?"Guardar cambios"
+   :"Guardar producto";
+
+  if(editando===null){
+   document.getElementById("guardarBtn").textContent="Guardar producto";
+  }
+
  }
 
- boton.disabled=false;
-
- if(resultado.error){
-  aviso("No se pudo guardar: "+resultado.error.message);
-  return;
- }
-
- aviso(editando!==null?"Producto actualizado.":"Producto agregado.");
- limpiar();
- await cargar();
 }
 
 function editar(p){
+
  editando=p.id;
 
  document.getElementById("nombre").value=p.Nombre??"";
- document.getElementById("categoria").value=p.Categoria??"";
+ document.getElementById("categoria").value=p["Categoría"]??p.Categoria??"";
  document.getElementById("marca").value=p.Marca??"";
  document.getElementById("modelo").value=p.Modelo??"";
  document.getElementById("precio").value=p.Precio??"";
  document.getElementById("stock").value=p.Stock??"";
- document.getElementById("descripcion").value=p.Descripción??"";
+ document.getElementById("estado").value=p.Estado??"";
+ document.getElementById("ram").value=p["Memoria RAM"]??"";
+ document.getElementById("almacenamiento").value=p.Almacenamiento??"";
+ document.getElementById("descripcion").value=p["Descripción"]??"";
+
+ actualizarCampos();
 
  document.getElementById("tituloForm").textContent="Editar producto";
  document.getElementById("guardarBtn").textContent="Guardar cambios";
@@ -317,9 +526,12 @@ function editar(p){
 }
 
 async function eliminar(id){
+
  if(!confirm("¿Seguro que querés eliminar este producto?"))return;
 
- const {error}=await db.from("Productos").delete().eq("id",id);
+ const {error}=await db.from("Productos")
+  .delete()
+  .eq("id",id);
 
  if(error){
   aviso("Error al eliminar: "+error.message);
@@ -331,8 +543,9 @@ async function eliminar(id){
 }
 
 function mostrarProductos(){
+
  const lista=document.getElementById("lista");
- lista.innerHTML="";
+ lista.replaceChildren();
 
  if(!productos.length){
   lista.textContent="Todavía no hay productos.";
@@ -340,6 +553,7 @@ function mostrarProductos(){
  }
 
  productos.forEach(p=>{
+
   const div=document.createElement("div");
   div.className="producto";
 
@@ -348,35 +562,42 @@ function mostrarProductos(){
   div.appendChild(nombre);
 
   const detalle=document.createElement("p");
+
   detalle.textContent=
-   "Categoría: "+(p.Categoria||"-")+
-   " | Marca: "+(p.Marca||"-")+
+   "Categoría: "+(p["Categoría"]||p.Categoria||"-")+
    " | Modelo: "+(p.Modelo||"-")+
-   " | Precio: $"+(p.Precio??0)+
-   " | Stock: "+(p.Stock??0);
+   " | Estado: "+(p.Estado||"-")+
+   " | Precio por unidad: $"+(p.Precio??0)+
+   " | Stock: "+(p.Stock??"No informado");
+
   div.appendChild(detalle);
+
+  const acciones=document.createElement("div");
+  acciones.className="acciones-producto";
 
   const editarBtn=document.createElement("button");
   editarBtn.className="sec";
-  editarBtn.textContent="Editar";
+  editarBtn.textContent="✏️ Editar";
   editarBtn.onclick=()=>editar(p);
-  div.appendChild(editarBtn);
 
   const borrarBtn=document.createElement("button");
   borrarBtn.className="danger";
-  borrarBtn.textContent="Eliminar";
+  borrarBtn.textContent="🗑 Eliminar";
   borrarBtn.onclick=()=>eliminar(p.id);
-  div.appendChild(borrarBtn);
+
+  acciones.append(editarBtn,borrarBtn);
+  div.appendChild(acciones);
 
   lista.appendChild(div);
+
  });
 }
 
 /* COCODROID MUSIC */
 
 async function cargarMusica(){
- const lista=document.getElementById("listaMusica");
 
+ const lista=document.getElementById("listaMusica");
  lista.textContent="Cargando canciones...";
 
  const {data,error}=await db.from("musica")
@@ -397,6 +618,7 @@ async function cargarMusica(){
 }
 
 function mostrarMusica(){
+
  const lista=document.getElementById("listaMusica");
  lista.replaceChildren();
 
@@ -406,6 +628,7 @@ function mostrarMusica(){
  }
 
  canciones.forEach((c,index)=>{
+
   const div=document.createElement("div");
   div.className="cancion";
 
@@ -443,10 +666,12 @@ function mostrarMusica(){
   div.appendChild(acciones);
 
   lista.appendChild(div);
+
  });
 }
 
 async function subirMusica(){
+
  const nombre=document.getElementById("nombreMusica").value.trim();
  const input=document.getElementById("archivoMusica");
  const archivo=input.files[0];
@@ -461,7 +686,8 @@ async function subirMusica(){
   return;
  }
 
- const esMp3=archivo.type==="audio/mpeg"||archivo.name.toLowerCase().endsWith(".mp3");
+ const esMp3=archivo.type==="audio/mpeg"||
+  archivo.name.toLowerCase().endsWith(".mp3");
 
  if(!esMp3){
   avisoMusica("El archivo debe ser MP3.");
@@ -478,7 +704,9 @@ async function subirMusica(){
  boton.textContent="SUBIENDO CANCIÓN...";
 
  try{
+
   const extension="mp3";
+
   const nombreSeguro=archivo.name
    .replace(/\.mp3$/i,"")
    .normalize("NFD")
@@ -526,15 +754,20 @@ async function subirMusica(){
   await cargarMusica();
 
  }catch(error){
+
   console.error(error);
   avisoMusica("No se pudo subir la canción: "+error.message);
+
  }finally{
+
   boton.disabled=false;
   boton.textContent="⬆ SUBIR CANCIÓN";
+
  }
 }
 
 async function eliminarCancion(c){
+
  if(!confirm("¿Querés eliminar la canción '"+c.nombre+"'?"))return;
 
  avisoMusica("Eliminando canción...");
@@ -549,7 +782,8 @@ async function eliminarCancion(c){
  }
 
  const {error:dbError}=await db.from("musica")
-  .delete().eq("id",c.id);
+  .delete()
+  .eq("id",c.id);
 
  if(dbError){
   avisoMusica("El archivo se eliminó, pero no se pudo borrar el registro: "+dbError.message);
@@ -561,6 +795,7 @@ async function eliminarCancion(c){
 }
 
 async function moverCancion(index,direccion){
+
  const destino=index+direccion;
 
  if(destino<0||destino>=canciones.length)return;
@@ -572,13 +807,16 @@ async function moverCancion(index,direccion){
  boton.forEach(b=>b.disabled=true);
 
  try{
+
   const {error:error1}=await db.from("musica")
-   .update({orden:otra.orden}).eq("id",actual.id);
+   .update({orden:otra.orden})
+   .eq("id",actual.id);
 
   if(error1)throw error1;
 
   const {error:error2}=await db.from("musica")
-   .update({orden:actual.orden}).eq("id",otra.id);
+   .update({orden:actual.orden})
+   .eq("id",otra.id);
 
   if(error2)throw error2;
 
@@ -586,8 +824,10 @@ async function moverCancion(index,direccion){
   await cargarMusica();
 
  }catch(error){
+
   avisoMusica("No se pudo cambiar el orden: "+error.message);
   await cargarMusica();
+
  }
 }
 
