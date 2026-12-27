@@ -75,7 +75,9 @@ section{padding:38px 15px;text-align:center}
 .category-card{min-height:135px;display:flex;flex-direction:column;justify-content:center;align-items:center;cursor:pointer}
 .category-icon{font-size:43px;color:var(--cyan);text-shadow:0 0 15px var(--cyan)}
 .category-card h3{margin:12px 0 0}
-.product-detail{border-top:1px solid #00dfff55;margin-top:14px;padding-top:10px}
+.product-detail{border-top:1px solid #00dfff55;margin-top:14px;padding-top:10px;text-align:left}
+.product-detail p{margin:8px 0;font-size:14px}
+.product-detail .precio-unidad{font-weight:900;color:var(--cyan);font-size:17px;margin-top:13px;padding-top:10px;border-top:1px solid #00dfff55}
 .hidden{display:none!important}
 .empty{color:#9bbbc4;padding:25px;grid-column:1/-1}
 
@@ -112,6 +114,8 @@ section{padding:38px 15px;text-align:center}
 }
 #celulares .product-detail,
 #accesorios .product-detail{border-color:#ff48a055}
+#celulares .product-detail .precio-unidad,
+#accesorios .product-detail .precio-unidad{color:var(--pink-light);border-color:#ff48a055}
 #celulares .btn,
 #accesorios .btn{
  background:linear-gradient(130deg,#ff8abd,#ff238c);
@@ -576,6 +580,29 @@ function esRepuesto(p){return /repuesto|pantalla|bateria|batería|flex|pin de ca
 function esAccesorio(p){return /accesorio/.test(categoria(p))}
 function nombreProducto(p){return p.Nombre||p.Modelo||p.Nombre_producto||"Producto"}
 
+/* BUSCAR DATOS DEL PRODUCTO */
+function normalizarClave(texto){
+ return String(texto||"")
+  .toLowerCase()
+  .normalize("NFD")
+  .replace(/[\u0300-\u036f]/g,"")
+  .replace(/[_-]/g," ")
+  .trim();
+}
+
+function obtenerDato(producto,claves){
+ const entrada=Object.entries(producto);
+ for(const claveBuscada of claves){
+  const buscada=normalizarClave(claveBuscada);
+  const encontrado=entrada.find(([clave,valor])=>
+   normalizarClave(clave)===buscada&&valor!==null&&valor!==""
+  );
+  if(encontrado)return encontrado[1];
+ }
+ return null;
+}
+
+/* DETALLE UNIFICADO PARA CELULARES, ACCESORIOS Y REPUESTOS */
 function crearTarjeta(p,index){
  const tarjeta=document.createElement("article");
  tarjeta.className="card";
@@ -584,20 +611,56 @@ function crearTarjeta(p,index){
  titulo.textContent=nombreProducto(p);
  tarjeta.appendChild(titulo);
 
- const precio=document.createElement("div");
- precio.className="price";
- precio.textContent=dinero(precioNumero(p.Precio));
- tarjeta.appendChild(precio);
-
  const detalle=document.createElement("div");
  detalle.className="product-detail hidden";
 
- Object.entries(p).forEach(([clave,valor])=>{
-  if(valor===null||valor===""||["id","created_at","Nombre","Modelo","Nombre_producto","Precio"].includes(clave))return;
+ const esCelular=!esRepuesto(p)&&!esAccesorio(p);
+
+ const modelo=obtenerDato(p,["Modelo","Modelo del producto"]);
+ const ram=obtenerDato(p,["Memoria RAM","RAM","Memoria_Ram"]);
+ const almacenamiento=obtenerDato(p,["Almacenamiento","Memoria interna","Capacidad","Almacenamiento interno"]);
+ const stock=obtenerDato(p,["Stock","Cantidad"]);
+ const estado=obtenerDato(p,["Estado","Condición","Condicion"]);
+
+ function agregarLinea(etiqueta,valor){
+  if(valor===null||valor===undefined||String(valor).trim()==="")return;
+
   const linea=document.createElement("p");
-  linea.textContent=clave+": "+valor;
+  linea.textContent=etiqueta+": "+valor;
   detalle.appendChild(linea);
- });
+ }
+
+ if(modelo!==null)agregarLinea("Modelo",modelo);
+
+ if(esCelular){
+  if(ram!==null){
+   const valorRam=String(ram);
+   agregarLinea("Memoria RAM",/gb/i.test(valorRam)?valorRam:valorRam+" GB");
+  }
+
+  if(almacenamiento!==null){
+   const valorAlmacenamiento=String(almacenamiento);
+   agregarLinea("Almacenamiento",/gb/i.test(valorAlmacenamiento)?valorAlmacenamiento:valorAlmacenamiento+" GB");
+  }
+ }
+
+ if(estado!==null)agregarLinea("Estado",estado);
+
+ if(stock!==null){
+  const cantidad=Number(stock);
+  if(Number.isFinite(cantidad)){
+   agregarLinea("Stock",cantidad);
+  }else{
+   agregarLinea("Stock",stock);
+  }
+ }else{
+  agregarLinea("Stock","No informado");
+ }
+
+ const precioLinea=document.createElement("p");
+ precioLinea.className="precio-unidad";
+ precioLinea.textContent="Precio por unidad: "+dinero(precioNumero(p.Precio));
+ detalle.appendChild(precioLinea);
 
  const botonDetalle=document.createElement("button");
  botonDetalle.className="btn";
