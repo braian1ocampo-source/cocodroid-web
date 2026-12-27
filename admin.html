@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -33,8 +34,6 @@ h2{color:#00eaff}
  padding:18px;
  margin:18px 0
 }
-
-/* APARTADOS DESPLEGABLES */
 
 .desplegable{
  padding:0;
@@ -156,7 +155,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
  margin-top:12px;
  padding-top:10px
 }
-
 </style>
 </head>
 
@@ -182,7 +180,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <button class="sec" type="button" onclick="salir()">Cerrar sesión</button>
 </div>
 
-<!-- CARGA DE PRODUCTOS: SIEMPRE ABIERTA -->
+<!-- CARGA DE PRODUCTOS -->
 
 <div class="card">
 
@@ -197,7 +195,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <label for="categoria">Categoría</label>
 <select id="categoria" onchange="actualizarCampos()">
 <option value="">Seleccionar categoría</option>
-<option value="Celulares">Celulares</option>
+<option value="Celular">Celulares</option>
 <option value="Accesorios">Accesorios</option>
 <option value="Repuestos">Repuestos</option>
 </select>
@@ -260,22 +258,18 @@ style="width:100%;padding:13px;background:#071016;color:white;border:1px solid #
 
 </div>
 
-<!-- PRODUCTOS PUBLICADOS: DESPLEGABLE -->
+<!-- PRODUCTOS PUBLICADOS -->
 
 <details class="card desplegable" id="productosAdmin">
-
 <summary>📋 Productos publicados</summary>
-
 <div class="contenido-desplegable">
 <div id="lista">Cargando productos...</div>
 </div>
-
 </details>
 
-<!-- COCODROID MUSIC: DESPLEGABLE -->
+<!-- COCODROID MUSIC -->
 
 <details class="card desplegable" id="musicaAdmin">
-
 <summary>🎵 COCODROID MUSIC</summary>
 
 <div class="contenido-desplegable">
@@ -289,11 +283,7 @@ en el reproductor de la página pública.
 <input id="nombreMusica" type="text" placeholder="Ejemplo: Mi canción favorita">
 
 <label for="archivoMusica">Seleccionar archivo MP3</label>
-<input
- id="archivoMusica"
- type="file"
- accept=".mp3,audio/mpeg"
->
+<input id="archivoMusica" type="file" accept=".mp3,audio/mpeg">
 
 <p class="etiqueta">
 Formato MP3 · Tamaño máximo: 20 MB por canción.
@@ -403,8 +393,7 @@ async function salir(){
 
 function actualizarCampos(){
  const categoria=document.getElementById("categoria").value;
-
- const esCelular=categoria==="Celulares";
+ const esCelular=categoria==="Celular"||categoria==="Celulares";
 
  document.getElementById("camposCelular")
   .classList.toggle("oculto",!esCelular);
@@ -432,11 +421,11 @@ async function cargar(){
 function leerFormulario(){
 
  const categoria=document.getElementById("categoria").value;
- const esCelular=categoria==="Celulares";
+ const esCelular=categoria==="Celular"||categoria==="Celulares";
 
  return {
   "Nombre":document.getElementById("nombre").value.trim(),
-  "Categoría":categoria,
+  "Categoria":categoria,
   "Marca":document.getElementById("marca").value.trim(),
   "Modelo":document.getElementById("modelo").value.trim(),
   "Precio":Number(document.getElementById("precio").value),
@@ -488,7 +477,7 @@ async function guardar(){
   return;
  }
 
- if(!datos["Categoría"]){
+ if(!datos.Categoria){
   aviso("Seleccioná una categoría.");
   return;
  }
@@ -533,7 +522,6 @@ async function guardar(){
    :"Producto agregado correctamente.");
 
   limpiar();
-
   await cargar();
 
  }catch(error){
@@ -554,7 +542,7 @@ function editar(p){
  editando=p.id;
 
  document.getElementById("nombre").value=p.Nombre??"";
- document.getElementById("categoria").value=p["Categoría"]??p.Categoria??"";
+ document.getElementById("categoria").value=p.Categoria??"";
  document.getElementById("marca").value=p.Marca??"";
  document.getElementById("modelo").value=p.Modelo??"";
  document.getElementById("precio").value=p.Precio??"";
@@ -612,7 +600,7 @@ function mostrarProductos(){
   const detalle=document.createElement("p");
 
   detalle.textContent=
-   "Categoría: "+(p["Categoría"]||p.Categoria||"-")+
+   "Categoría: "+(p.Categoria||"-")+
    " | Modelo: "+(p.Modelo||"-")+
    " | Estado: "+(p.Estado||"-")+
    " | Precio por unidad: $"+(p.Precio??0)+
