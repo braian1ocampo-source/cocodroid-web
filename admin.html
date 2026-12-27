@@ -34,6 +34,46 @@ h2{color:#00eaff}
  margin:18px 0
 }
 
+/* APARTADOS DESPLEGABLES */
+
+.desplegable{
+ padding:0;
+ overflow:hidden
+}
+
+.desplegable summary{
+ list-style:none;
+ cursor:pointer;
+ padding:20px 18px;
+ color:#00eaff;
+ font-size:19px;
+ font-weight:bold;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ user-select:none
+}
+
+.desplegable summary::-webkit-details-marker{
+ display:none
+}
+
+.desplegable summary::after{
+ content:"＋";
+ color:#00eaff;
+ font-size:25px
+}
+
+.desplegable[open] summary::after{
+ content:"－"
+}
+
+.contenido-desplegable{
+ padding:0 18px 18px;
+ border-top:1px solid #00eaff44
+}
+
 input,select,button,textarea{
  width:100%;
  padding:13px;
@@ -111,7 +151,11 @@ button:disabled{opacity:.5;cursor:not-allowed}
  gap:8px
 }
 
-#camposCelular{border-top:1px solid #00eaff44;margin-top:12px;padding-top:10px}
+#camposCelular{
+ border-top:1px solid #00eaff44;
+ margin-top:12px;
+ padding-top:10px
+}
 
 </style>
 </head>
@@ -138,9 +182,11 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <button class="sec" type="button" onclick="salir()">Cerrar sesión</button>
 </div>
 
+<!-- CARGA DE PRODUCTOS: SIEMPRE ABIERTA -->
+
 <div class="card">
 
-<h2 id="tituloForm">Agregar producto</h2>
+<h2 id="tituloForm">📦 Cargar y actualizar productos</h2>
 
 <div class="campo">
 <label for="nombre">Nombre del producto</label>
@@ -214,16 +260,25 @@ style="width:100%;padding:13px;background:#071016;color:white;border:1px solid #
 
 </div>
 
-<div class="card">
-<h2>Productos publicados</h2>
+<!-- PRODUCTOS PUBLICADOS: DESPLEGABLE -->
+
+<details class="card desplegable" id="productosAdmin">
+
+<summary>📋 Productos publicados</summary>
+
+<div class="contenido-desplegable">
 <div id="lista">Cargando productos...</div>
 </div>
 
-<!-- COCODROID MUSIC -->
+</details>
 
-<div class="card" id="musicaAdmin">
+<!-- COCODROID MUSIC: DESPLEGABLE -->
 
-<h2>🎵 COCODROID MUSIC</h2>
+<details class="card desplegable" id="musicaAdmin">
+
+<summary>🎵 COCODROID MUSIC</summary>
+
+<div class="contenido-desplegable">
 
 <p class="etiqueta">
 Desde acá podés cargar las canciones que después aparecerán
@@ -260,8 +315,7 @@ Formato MP3 · Tamaño máximo: 20 MB por canción.
 <p id="mensajeMusica"></p>
 
 </div>
-
-<!-- FIN COCODROID MUSIC -->
+</details>
 
 </section>
 
@@ -415,7 +469,7 @@ function limpiar(){
 
  actualizarCampos();
 
- document.getElementById("tituloForm").textContent="Agregar producto";
+ document.getElementById("tituloForm").textContent="📦 Cargar y actualizar productos";
  document.getElementById("guardarBtn").textContent="Guardar producto";
  document.getElementById("cancelarBtn").classList.add("oculto");
 }
@@ -489,13 +543,7 @@ async function guardar(){
  }finally{
 
   boton.disabled=false;
-  boton.textContent=editando!==null
-   ?"Guardar cambios"
-   :"Guardar producto";
-
-  if(editando===null){
-   document.getElementById("guardarBtn").textContent="Guardar producto";
-  }
+  boton.textContent="Guardar producto";
 
  }
 
@@ -518,7 +566,7 @@ function editar(p){
 
  actualizarCampos();
 
- document.getElementById("tituloForm").textContent="Editar producto";
+ document.getElementById("tituloForm").textContent="✏️ Editar producto";
  document.getElementById("guardarBtn").textContent="Guardar cambios";
  document.getElementById("cancelarBtn").classList.remove("oculto");
 
