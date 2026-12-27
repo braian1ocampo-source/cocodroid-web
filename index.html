@@ -11,7 +11,7 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:#02070b;color:#fff;font-family:Arial,sans-serif}
-:root{--cyan:#00eaff;--blue:#008cff;--panel:#07141c;--line:#00dfff}
+:root{--cyan:#00eaff;--blue:#008cff;--panel:#07141c;--line:#00dfff;--pink:#FF48A0;--pink-light:#FF8ABD}
 
 header{
  padding:18px 20px;
@@ -46,25 +46,8 @@ nav a:hover{background:var(--cyan);color:#001018;box-shadow:0 0 15px var(--cyan)
 .about-box h2{color:var(--cyan);font-size:28px;margin:0 0 20px;text-shadow:0 0 12px #00dfff88}
 .about-box p{color:#d4e9ee;font-size:15px;line-height:1.9;margin:12px 0}
 
-/* UBICACIONES POR PROVINCIA */
 .locations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:15px 0 8px}
-
-.location-box{
- display:block;
- width:100%;
- padding:12px 9px;
- background:#04141c;
- border:1px solid var(--cyan);
- border-radius:7px 13px 7px 13px;
- box-shadow:0 0 8px #00dfff22;
- text-decoration:none;
- cursor:pointer;
- transition:.2s;
- text-align:center;
- font-family:inherit;
- color:white;
-}
-
+.location-box{display:block;width:100%;padding:12px 9px;background:#04141c;border:1px solid var(--cyan);border-radius:7px 13px 7px 13px;box-shadow:0 0 8px #00dfff22;text-decoration:none;cursor:pointer;transition:.2s;text-align:center;font-family:inherit;color:white}
 .location-box:hover{transform:translateY(-2px);background:#082431;box-shadow:0 0 14px #00dfff66}
 .location-box:active{transform:scale(.98)}
 .location-box strong{display:block;color:var(--cyan);font-size:14px;margin-bottom:6px}
@@ -76,37 +59,12 @@ section{padding:38px 15px;text-align:center}
 .section-title{max-width:1050px;margin:0 auto 23px;padding:15px;text-align:left;font-size:25px;color:white;background:linear-gradient(90deg,#06151e,#02070b);border:1px solid var(--cyan);border-left:5px solid var(--cyan);border-radius:7px 22px 7px 22px;box-shadow:0 0 13px #00dfff44}
 .section-title span{color:var(--cyan);margin-right:10px}
 
-/* APARTADOS DESPLEGABLES */
-.category-toggle{
- display:flex;
- justify-content:space-between;
- align-items:center;
- width:100%;
- cursor:pointer;
- font-family:inherit;
- transition:.25s;
-}
-.category-toggle:hover{
- background:linear-gradient(90deg,#0b2835,#06151e);
- box-shadow:0 0 20px #00dfff88;
-}
-.category-toggle .toggle-arrow{
- color:var(--cyan);
- font-size:22px;
- transition:transform .25s;
-}
-.category-toggle[aria-expanded="true"] .toggle-arrow{
- transform:rotate(180deg);
-}
-.category-content{
- max-width:1050px;
- margin:0 auto;
- animation:categoryOpen .3s ease;
-}
-@keyframes categoryOpen{
- from{opacity:0;transform:translateY(-8px)}
- to{opacity:1;transform:translateY(0)}
-}
+.category-toggle{display:flex;justify-content:space-between;align-items:center;width:100%;cursor:pointer;font-family:inherit;transition:.25s}
+.category-toggle:hover{background:linear-gradient(90deg,#0b2835,#06151e);box-shadow:0 0 20px #00dfff88}
+.category-toggle .toggle-arrow{color:var(--cyan);font-size:22px;transition:transform .25s}
+.category-toggle[aria-expanded="true"] .toggle-arrow{transform:rotate(180deg)}
+.category-content{max-width:1050px;margin:0 auto;animation:categoryOpen .3s ease}
+@keyframes categoryOpen{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
 
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:17px;max-width:1050px;margin:22px auto}
 .card{position:relative;overflow:hidden;background:linear-gradient(145deg,#102832,#040b10 75%);border:1.5px solid var(--cyan);border-radius:7px 23px 7px 23px;padding:21px 16px;box-shadow:0 0 10px #00dfff44,inset 0 0 15px #00dfff0c;transition:.25s}
@@ -121,42 +79,61 @@ section{padding:38px 15px;text-align:center}
 .hidden{display:none!important}
 .empty{color:#9bbbc4;padding:25px;grid-column:1/-1}
 
+/* ROSA NEÓN: SOLO CELULARES Y ACCESORIOS */
+#celulares .section-title,
+#accesorios .section-title{
+ color:var(--pink-light);
+ border-color:var(--pink);
+ border-left-color:var(--pink);
+ box-shadow:0 0 16px #ff48a066;
+}
+#celulares .section-title span,
+#accesorios .section-title span{color:var(--pink-light)}
+#celulares .category-toggle:hover,
+#accesorios .category-toggle:hover{
+ background:linear-gradient(90deg,#351024,#100610);
+ box-shadow:0 0 20px #ff48a077;
+}
+#celulares .toggle-arrow,
+#accesorios .toggle-arrow{color:var(--pink)}
+#celulares .card,
+#accesorios .card{
+ border-color:var(--pink);
+ box-shadow:0 0 12px #ff48a044,inset 0 0 15px #ff48a011;
+}
+#celulares .card:hover,
+#accesorios .card:hover{box-shadow:0 0 23px #ff48a099}
+#celulares .card h3,
+#accesorios .card h3,
+#celulares .card .price,
+#accesorios .card .price{
+ color:var(--pink-light);
+ text-shadow:0 0 9px #ff48a066;
+}
+#celulares .product-detail,
+#accesorios .product-detail{border-color:#ff48a055}
+#celulares .btn,
+#accesorios .btn{
+ background:linear-gradient(130deg,#ff8abd,#ff238c);
+ border-color:#ffc1df;
+ color:#210817;
+ box-shadow:0 0 14px #ff48a077;
+}
+#celulares .btn:hover,
+#accesorios .btn:hover{box-shadow:0 0 23px #ff48a0}
+#celulares .empty,
+#accesorios .empty{color:#ffb4d5}
+#celulares .section-subtitle,
+#accesorios .section-subtitle{color:#ffc1df}
+
 /* AREA PARA TECNICOS */
-.technicians-intro{
- max-width:950px;
- margin:0 auto 25px;
- padding:28px 22px;
- background:radial-gradient(ellipse at 50% 0%,#005b7080,transparent 75%),linear-gradient(145deg,#102832,#040b10);
- border:1.5px solid var(--cyan);
- border-radius:8px 25px 8px 25px;
- box-shadow:0 0 20px #00dfff44;
-}
-.technicians-icon{
- font-size:48px;
- color:var(--cyan);
- text-shadow:0 0 18px var(--cyan);
-}
-.technicians-intro h2{
- color:var(--cyan);
- font-size:28px;
- text-shadow:0 0 12px #00dfff88;
- margin:12px 0;
-}
-.technicians-intro p{
- color:#d4e9ee;
- line-height:1.8;
- font-size:15px;
-}
+.technicians-intro{max-width:950px;margin:0 auto 25px;padding:28px 22px;background:radial-gradient(ellipse at 50% 0%,#005b7080,transparent 75%),linear-gradient(145deg,#102832,#040b10);border:1.5px solid var(--cyan);border-radius:8px 25px 8px 25px;box-shadow:0 0 20px #00dfff44}
+.technicians-icon{font-size:48px;color:var(--cyan);text-shadow:0 0 18px var(--cyan)}
+.technicians-intro h2{color:var(--cyan);font-size:28px;text-shadow:0 0 12px #00dfff88;margin:12px 0}
+.technicians-intro p{color:#d4e9ee;line-height:1.8;font-size:15px}
 .technicians-intro strong{color:var(--cyan)}
-.technicians-contact{
- margin-top:20px;
- padding-top:15px;
- border-top:1px solid #00dfff55;
-}
-.technicians-contact p{
- font-weight:bold;
- color:white;
-}
+.technicians-contact{margin-top:20px;padding-top:15px;border-top:1px solid #00dfff55}
+.technicians-contact p{font-weight:bold;color:white}
 
 .contact{background:linear-gradient(120deg,#07141c,#020609);border-top:1px solid var(--cyan)}
 .contact p{color:#d0e5e9;line-height:1.7}
@@ -294,24 +271,19 @@ input,textarea{width:100%;padding:12px;background:#020a10;color:white;border:1px
   <p>En <strong>COCODROID</strong> somos un equipo de servicio técnico dedicado a la reparación y venta de equipos.</p>
   <p>Realizamos cambios de pantalla, baterías, desbloqueos, mantenimiento de notebooks y PCs, y reparaciones en general.</p>
 
-  <!-- CONTACTOS POR PROVINCIA -->
   <div class="locations">
-
    <button class="location-box" type="button" onclick="contactarProvincia('Santa Fe')">
     <strong>📍 SANTA FE</strong>
     <span>Contactar por WhatsApp</span>
    </button>
-
    <button class="location-box" type="button" onclick="contactarProvincia('Buenos Aires')">
     <strong>📍 BUENOS AIRES</strong>
     <span>Contactar por WhatsApp</span>
    </button>
-
    <button class="location-box" type="button" onclick="contactarProvincia('Neuquén')">
     <strong>📍 NEUQUÉN</strong>
     <span>Contactar por WhatsApp</span>
    </button>
-
   </div>
 
   <p class="about-attention">ATENCIÓN AL CLIENTE POR PROVINCIA</p>
@@ -319,7 +291,6 @@ input,textarea{width:100%;padding:12px;background:#020a10;color:white;border:1px
  </div>
 </section>
 
-<!-- CELULARES -->
 <section id="celulares">
  <button class="section-title category-toggle" type="button" data-target="celulares-contenido" aria-expanded="false">
   <span>▣ CELULARES</span>
@@ -333,7 +304,6 @@ input,textarea{width:100%;padding:12px;background:#020a10;color:white;border:1px
  </div>
 </section>
 
-<!-- ACCESORIOS -->
 <section id="accesorios">
  <button class="section-title category-toggle" type="button" data-target="accesorios-contenido" aria-expanded="false">
   <span>♫ ACCESORIOS</span>
@@ -347,7 +317,6 @@ input,textarea{width:100%;padding:12px;background:#020a10;color:white;border:1px
  </div>
 </section>
 
-<!-- SERVICIO TÉCNICO PARA CLIENTES -->
 <section id="reparaciones">
  <h2 class="section-title"><span>⚒</span> SERVICIO TÉCNICO GENERAL</h2>
  <p class="section-subtitle">Soluciones y consultas para celulares, computadoras, electrodomésticos y más.</p>
@@ -385,16 +354,13 @@ input,textarea{width:100%;padding:12px;background:#020a10;color:white;border:1px
  </div>
 </section>
 
-<!-- ÁREA PARA TÉCNICOS Y REPUESTOS -->
 <section id="repuestos">
-
  <div class="technicians-intro">
   <div class="technicians-icon">⚙</div>
   <h2>ÁREA PARA TÉCNICOS</h2>
   <p><strong>¿Sos técnico o querés comprar repuestos?</strong></p>
   <p>En Cocodroid tenemos un espacio pensado para profesionales del servicio técnico y personas que buscan repuestos y componentes para celulares.</p>
   <p>Consultanos por disponibilidad, modelos, componentes y productos para reparación.</p>
-
   <div class="technicians-contact">
    <p>¿Querés comprar o realizar una consulta técnica?</p>
    <p>Escribinos directamente por WhatsApp.</p>
@@ -406,14 +372,12 @@ input,textarea{width:100%;padding:12px;background:#020a10;color:white;border:1px
   <span>⚙ REPUESTOS Y COMPONENTES</span>
   <span class="toggle-arrow">⌄</span>
  </button>
-
  <div id="repuestos-contenido" class="category-content hidden">
   <p class="section-subtitle">Repuestos y componentes para celulares.</p>
   <div id="repuestos-lista" class="cards">
    <p class="empty">Cargando repuestos...</p>
   </div>
  </div>
-
 </section>
 
 <section id="carrito">
@@ -440,7 +404,6 @@ input,textarea{width:100%;padding:12px;background:#020a10;color:white;border:1px
  <p>Cutral Co, Neuquén · Venado Tuerto, Santa Fe · Coronel Pringles, Buenos Aires</p>
 </footer>
 
-<!-- ASISTENTE VIRTUAL FLOTANTE -->
 <div id="coco-assistant">
  <button id="coco-robot-button" type="button" aria-label="Abrir asistente Cocodroid">
   <span class="coco-robot-face">
@@ -480,7 +443,6 @@ input,textarea{width:100%;padding:12px;background:#020a10;color:white;border:1px
  </div>
 </div>
 
-<!-- REPRODUCTOR COCODROID MUSIC -->
 <div id="coco-player" class="minimized">
  <div id="coco-player-header">
   <strong>♫ COCODROID MUSIC</strong>
@@ -520,19 +482,16 @@ function enlaceWhatsApp(numero,mensaje){
 }
 
 /* CONTACTOS POR PROVINCIA */
-
-const WHATSAPP_SANTA_FE="";
+const WHATSAPP_SANTA_FE="5493462622324";
 const WHATSAPP_BUENOS_AIRES="";
-const WHATSAPP_NEUQUEN="";
+const WHATSAPP_NEUQUEN="5492996299987";
 
 function contactarProvincia(provincia){
-
  const numeros={
   "Santa Fe":WHATSAPP_SANTA_FE,
   "Buenos Aires":WHATSAPP_BUENOS_AIRES,
   "Neuquén":WHATSAPP_NEUQUEN
  };
-
  const numero=numeros[provincia];
 
  if(!numero){
@@ -541,7 +500,6 @@ function contactarProvincia(provincia){
  }
 
  const mensaje="Hola Cocodroid, estoy en "+provincia+" y quiero realizar una consulta.";
-
  window.open(enlaceWhatsApp(numero,mensaje),"_blank");
 }
 
@@ -554,11 +512,9 @@ try{
 }catch(e){carrito=[]}
 
 /* ABRIR Y CERRAR CATEGORÍAS */
-
 function alternarCategoria(id,forzarApertura=false){
  const contenido=document.getElementById(id);
  const boton=document.querySelector('[data-target="'+id+'"]');
-
  if(!contenido||!boton)return;
 
  const estaAbierto=!contenido.classList.contains("hidden");
@@ -579,7 +535,6 @@ document.querySelectorAll(".category-toggle").forEach(boton=>{
 });
 
 /* LOS ENLACES DEL MENÚ ABREN LA CATEGORÍA */
-
 document.querySelectorAll('nav a[href^="#"],.hero a[href="#celulares"]').forEach(enlace=>{
  enlace.addEventListener("click",function(event){
   const destino=this.getAttribute("href");
@@ -587,7 +542,6 @@ document.querySelectorAll('nav a[href^="#"],.hero a[href="#celulares"]').forEach
   if(!seccion)return;
 
   const boton=seccion.querySelector(".category-toggle");
-
   if(boton){
    event.preventDefault();
    alternarCategoria(boton.dataset.target,true);
@@ -606,7 +560,17 @@ function precioNumero(valor){
  return Number(String(valor||"0").replace(/[^\d,.-]/g,"").replace(/\./g,"").replace(",", "."))||0;
 }
 
-function dinero(valor){return "$"+Number(valor).toLocaleString("es-AR")}
+/* FORMATO DE PRECIOS: CONVIERTE VALORES ABREVIADOS A PESOS COMPLETOS */
+function dinero(valor){
+ let numero=Number(valor)||0;
+
+ if(Math.abs(numero)>0&&Math.abs(numero)<100000){
+  numero*=1000;
+ }
+
+ return "$"+numero.toLocaleString("es-AR");
+}
+
 function categoria(producto){return String(producto.Categoría||producto.Categoria||"").toLowerCase().trim()}
 function esRepuesto(p){return /repuesto|pantalla|bateria|batería|flex|pin de carga|módulo de carga|modulo de carga|camara|cámara|tapa trasera/.test(categoria(p))}
 function esAccesorio(p){return /accesorio/.test(categoria(p))}
@@ -715,7 +679,6 @@ function cambiarCantidad(id,cambio){
 
  item.cantidad+=cambio;
  if(item.cantidad<=0)carrito=carrito.filter(p=>String(p.id)!==String(id));
-
  guardarCarrito();
 }
 
@@ -723,7 +686,6 @@ function mostrarCarrito(){
  const lista=document.getElementById("carrito-lista");
  const contador=document.getElementById("contador");
  const total=document.getElementById("total");
-
  lista.replaceChildren();
 
  let cantidadTotal=0;
@@ -742,7 +704,6 @@ function mostrarCarrito(){
 
   const importe=document.createElement("p");
   importe.textContent=dinero(item.precio*item.cantidad);
-
   info.append(nombre,importe);
 
   const controles=document.createElement("div");
@@ -795,12 +756,10 @@ function enviarPedido(){
 
  mensaje+="\nTOTAL: "+dinero(total);
  mensaje+="\nQuisiera confirmar disponibilidad y forma de pago.";
-
  window.open(enlaceWhatsApp(WHATSAPP_CLIENTES,mensaje),"_blank");
 }
 
 /* FUNCIONES DEL ASISTENTE COCODROID */
-
 const cocoChat=document.getElementById("coco-chat");
 const cocoMensajes=document.getElementById("coco-chat-messages");
 const cocoInput=document.getElementById("coco-chat-input");
@@ -815,7 +774,6 @@ function cocoCerrarChat(){
 }
 
 /* MOVER EL ROBOT */
-
 const cocoAssistant=document.getElementById("coco-assistant");
 const cocoRobotButton=document.getElementById("coco-robot-button");
 
@@ -828,7 +786,6 @@ let cocoOffsetY=0;
 
 cocoRobotButton.addEventListener("pointerdown",function(event){
  if(event.button!==undefined&&event.button!==0)return;
-
  cocoArrastrando=true;
  cocoSeMovio=false;
  cocoInicioX=event.clientX;
@@ -837,7 +794,6 @@ cocoRobotButton.addEventListener("pointerdown",function(event){
  const rect=cocoAssistant.getBoundingClientRect();
  cocoOffsetX=event.clientX-rect.left;
  cocoOffsetY=event.clientY-rect.top;
-
  cocoRobotButton.setPointerCapture(event.pointerId);
 });
 
@@ -846,7 +802,6 @@ cocoRobotButton.addEventListener("pointermove",function(event){
 
  const dx=event.clientX-cocoInicioX;
  const dy=event.clientY-cocoInicioY;
-
  if(Math.abs(dx)>5||Math.abs(dy)>5)cocoSeMovio=true;
  if(!cocoSeMovio)return;
 
@@ -863,21 +818,17 @@ cocoRobotButton.addEventListener("pointermove",function(event){
  cocoAssistant.style.top=arriba+"px";
  cocoAssistant.style.right="auto";
  cocoAssistant.style.bottom="auto";
-
  cocoRobotButton.classList.add("dragging");
 });
 
 function cocoTerminarArrastre(){
  if(!cocoArrastrando)return;
-
  cocoArrastrando=false;
  cocoRobotButton.classList.remove("dragging");
 
  if(cocoSeMovio){
   cocoRobotButton.dataset.moved="1";
-  setTimeout(()=>{
-   delete cocoRobotButton.dataset.moved;
-  },250);
+  setTimeout(()=>{delete cocoRobotButton.dataset.moved;},250);
  }
 }
 
@@ -891,12 +842,10 @@ cocoRobotButton.addEventListener("click",function(event){
   delete cocoRobotButton.dataset.moved;
   return;
  }
-
  cocoAbrirChat();
 });
 
 /* WHATSAPP DEL ASISTENTE SEGÚN EL TIPO DE CONSULTA */
-
 function cocoAgregarMensaje(texto,tipo,numeroWhatsApp=null){
  const mensaje=document.createElement("div");
  mensaje.className="coco-message "+tipo;
@@ -949,21 +898,16 @@ function cocoResponder(texto){
 
  if(/celular|telefono|telefonos|equipo|equipos|disponible|disponibles/.test(consulta)){
   const lista=productos.filter(p=>!esRepuesto(p)&&!esAccesorio(p));
-
   if(lista.length===0){
    return "En este momento no puedo mostrarte celulares publicados. Podés consultar directamente por WhatsApp para conocer la disponibilidad.";
   }
 
   let respuesta="¡Estos son los celulares que figuran publicados en nuestra tienda! 📱\n\n";
-
   lista.slice(0,12).forEach(p=>{
    respuesta+="• "+nombreProducto(p)+" — "+dinero(precioNumero(p.Precio))+"\n";
   });
-
   respuesta+="\nLa disponibilidad y los precios se confirman con Cocodroid.";
-
   if(lista.length>12)respuesta+="\nHay más equipos publicados en la sección Celulares de la página.";
-
   return respuesta;
  }
 
@@ -978,13 +922,11 @@ function cocoResponder(texto){
     nombreProducto(p)+" figura publicado a "+dinero(precioNumero(p.Precio))+". La disponibilidad y el precio final se confirman por WhatsApp."
    ).join("\n");
   }
-
   return "¡Claro! Decime qué modelo de celular o producto te interesa y te ayudo a buscarlo en nuestra tienda. Si no aparece publicado, podés consultarlo por WhatsApp.";
  }
 
  if(/accesorio|accesorios|funda|fundas|cargador|cable|auricular/.test(consulta)){
   const lista=productos.filter(esAccesorio);
-
   if(lista.length){
    let respuesta="Estos son los accesorios publicados:\n\n";
    lista.slice(0,10).forEach(p=>{
@@ -992,13 +934,11 @@ function cocoResponder(texto){
    });
    return respuesta+"\nPodés consultar disponibilidad por WhatsApp.";
   }
-
   return "Tenemos una sección de accesorios para consultar por cargadores, cables, fundas y auriculares. Para conocer qué hay disponible, escribinos por WhatsApp.";
  }
 
  if(/repuesto|repuestos|modulo|flex|conector|pantalla para|bateria para|soy tecnico|soy tecnica|soy profesional|mayorista|mayoristas/.test(consulta)){
   const lista=productos.filter(esRepuesto);
-
   if(lista.length){
    let respuesta="¡Bienvenido al área para técnicos! ⚙\n\nEstos son los repuestos publicados:\n\n";
    lista.slice(0,10).forEach(p=>{
@@ -1006,7 +946,6 @@ function cocoResponder(texto){
    });
    return respuesta+"\nPara consultar disponibilidad y compras, contactá al área para técnicos.";
   }
-
   return "¡Bienvenido al área para técnicos! ⚙\n\nPodés consultar por repuestos, componentes y productos para reparación de celulares. Escribinos directamente al WhatsApp del área técnica.";
  }
 
@@ -1049,7 +988,6 @@ function cocoEnviarMensaje(event){
  setTimeout(()=>{
   const consulta=cocoNormalizar(texto);
   const esTecnico=/repuesto|repuestos|modulo|flex|conector|pantalla para|bateria para|soy tecnico|soy tecnica|soy profesional|mayorista|mayoristas/.test(consulta);
-
   const respuesta=cocoResponder(texto);
 
   cocoAgregarMensaje(
@@ -1061,7 +999,6 @@ function cocoEnviarMensaje(event){
 }
 
 /* COCODROID MUSIC */
-
 const cocoAudio=document.getElementById("coco-audio");
 const cocoPlayButton=document.getElementById("coco-play");
 const cocoTrackName=document.getElementById("coco-track-name");
@@ -1120,7 +1057,6 @@ async function cocoReproducir(index){
  if(index<0||index>=cocoCanciones.length)return;
 
  const cancion=cocoCanciones[index];
-
  cocoIndice=index;
  cocoAudio.pause();
  cocoAudio.src=cancion.archivo_url;
