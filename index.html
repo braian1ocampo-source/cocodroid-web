@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -160,8 +161,42 @@ input,textarea{width:100%;padding:12px;background:#020a10;color:white;border:1px
 .coco-controls{display:flex;justify-content:center;align-items:center;gap:12px}
 .coco-controls button{background:#061923;color:var(--cyan);border:1px solid var(--cyan);border-radius:9px;min-width:43px;height:40px;font-size:18px;box-shadow:0 0 9px #00dfff44;cursor:pointer}
 .coco-controls button.play{min-width:58px;background:var(--cyan);color:#001018;font-weight:bold;font-size:21px}
-.coco-volume{display:flex;align-items:center;gap:9px;margin:13px 0;color:var(--cyan);font-size:13px}
-.coco-volume input{margin:0;accent-color:var(--cyan);padding:0}
+
+/* BARRA DE PROGRESO MUSICAL */
+.coco-progress{margin:15px 0 10px}
+.coco-progress input{
+ display:block;
+ width:100%;
+ height:8px;
+ margin:0;
+ padding:0;
+ border:0;
+ border-radius:20px;
+ background:linear-gradient(90deg,var(--cyan) 0%,#24404a 0%);
+ appearance:none;
+ -webkit-appearance:none;
+ cursor:pointer;
+ touch-action:pan-y;
+}
+.coco-progress input::-webkit-slider-thumb{
+ appearance:none;
+ -webkit-appearance:none;
+ width:17px;
+ height:17px;
+ border-radius:50%;
+ background:#fff;
+ border:3px solid var(--cyan);
+ box-shadow:0 0 10px var(--cyan);
+}
+.coco-progress input::-moz-range-thumb{
+ width:12px;
+ height:12px;
+ border-radius:50%;
+ background:#fff;
+ border:3px solid var(--cyan);
+ box-shadow:0 0 10px var(--cyan);
+}
+.coco-times{display:flex;justify-content:space-between;align-items:center;margin-top:8px;color:#b7d9df;font-size:11px;font-variant-numeric:tabular-nums}
 #coco-playlist{max-height:145px;overflow-y:auto;border-top:1px solid #00dfff55;margin-top:10px;padding-top:8px}
 .coco-song{display:block;width:100%;text-align:left;background:transparent;color:#d7f7fb;border:0;border-bottom:1px solid #00dfff22;padding:9px 7px;font-size:12px;cursor:pointer}
 .coco-song.current{color:var(--cyan);font-weight:bold;background:#00dfff16}
@@ -455,16 +490,21 @@ input,textarea{width:100%;padding:12px;background:#020a10;color:white;border:1px
  <div id="coco-player-content">
   <div id="coco-track-name">Cargando canciones...</div>
   <div id="coco-track-status">Conectando con la playlist</div>
+
   <div class="coco-controls">
    <button type="button" onclick="cocoAnterior()" aria-label="Canción anterior">⏮</button>
    <button type="button" class="play" id="coco-play" onclick="cocoPlayPause()" aria-label="Reproducir o pausar">▶</button>
    <button type="button" onclick="cocoSiguiente()" aria-label="Canción siguiente">⏭</button>
   </div>
-  <div class="coco-volume">
-   <span>🔉</span>
-   <input id="coco-volume" type="range" min="0" max="1" step="0.05" value="0.8" aria-label="Volumen">
-   <span>🔊</span>
+
+  <div class="coco-progress">
+   <input id="coco-progress" type="range" min="0" max="100" step="0.1" value="0" aria-label="Progreso de la canción">
+   <div class="coco-times">
+    <span id="coco-current-time">0:00</span>
+    <span id="coco-duration">0:00</span>
+   </div>
   </div>
+
   <div id="coco-playlist"></div>
  </div>
  <audio id="coco-audio" preload="none"></audio>
@@ -1067,12 +1107,77 @@ const cocoPlayButton=document.getElementById("coco-play");
 const cocoTrackName=document.getElementById("coco-track-name");
 const cocoTrackStatus=document.getElementById("coco-track-status");
 const cocoPlaylistElement=document.getElementById("coco-playlist");
+const cocoProgress=document.getElementById("coco-progress");
+const cocoCurrentTime=document.getElementById("coco-current-time");
+const cocoDuration=document.getElementById("coco-duration");
 
 let cocoCanciones=[];
 let cocoIndice=-1;
+let cocoBuscando=false;
 
-cocoAudio.volume=0.8;
+/* CONVERTIR SEGUNDOS A MINUTOS Y SEGUNDOS */
+function cocoFormatoTiempo(segundos){
+ if(!Number.isFinite(segundos)||segundos<0)return "0:00";
 
+ const minutos=Math.floor(segundos/60);
+ const segundosRestantes=Math.floor(segundos%60);
+
+ return minutos+":"+String(segundosRestantes).padStart(2,"0");
+}
+
+/* ACTUALIZAR BARRA Y TIEMPOS */
+function cocoActualizarProgreso(){
+ const duracion=cocoAudio.duration;
+ const actual=cocoAudio.currentTime;
+
+ if(!Number.isFinite(duracion)||duracion<=0){
+  cocoProgress.value=0;
+  cocoCurrentTime.textContent=cocoFormatoTiempo(actual);
+  cocoDuration.textContent="0:00";
+  cocoProgress.style.background="linear-gradient(90deg,#24404a 0%,#24404a 100%)";
+  return;
+ }
+
+ const porcentaje=(actual/duracion)*100;
+
+ if(!cocoBuscando)cocoProgress.value=porcentaje;
+
+ cocoCurrentTime.textContent=cocoFormatoTiempo(actual);
+ cocoDuration.textContent=cocoFormatoTiempo(duracion);
+
+ cocoProgress.style.background=
+  "linear-gradient(90deg,var(--cyan) "+porcentaje+"%,#24404a "+porcentaje+"%)";
+}
+
+/* ADELANTAR O RETROCEDER CON LA BARRA */
+cocoProgress.addEventListener("input",function(){
+ const duracion=cocoAudio.duration;
+
+ if(!Number.isFinite(duracion)||duracion<=0)return;
+
+ cocoBuscando=true;
+ const porcentaje=Number(this.value);
+ const nuevoTiempo=(porcentaje/100)*duracion;
+
+ cocoCurrentTime.textContent=cocoFormatoTiempo(nuevoTiempo);
+ this.style.background=
+  "linear-gradient(90deg,var(--cyan) "+porcentaje+"%,#24404a "+porcentaje+"%)";
+});
+
+cocoProgress.addEventListener("change",function(){
+ const duracion=cocoAudio.duration;
+
+ if(!Number.isFinite(duracion)||duracion<=0){
+  cocoBuscando=false;
+  return;
+ }
+
+ cocoAudio.currentTime=(Number(this.value)/100)*duracion;
+ cocoBuscando=false;
+ cocoActualizarProgreso();
+});
+
+/* CARGAR LISTA DE CANCIONES */
 async function cocoCargarPlaylist(){
  cocoTrackName.textContent="Cargando canciones...";
  cocoTrackStatus.textContent="Conectando con COCODROID MUSIC...";
@@ -1103,6 +1208,7 @@ async function cocoCargarPlaylist(){
  cocoTrackStatus.textContent=cocoCanciones.length+" canción(es) disponibles";
 }
 
+/* MOSTRAR PLAYLIST */
 function cocoMostrarPlaylist(){
  cocoPlaylistElement.replaceChildren();
 
@@ -1116,6 +1222,7 @@ function cocoMostrarPlaylist(){
  });
 }
 
+/* REPRODUCIR UNA CANCIÓN */
 async function cocoReproducir(index){
  if(index<0||index>=cocoCanciones.length)return;
 
@@ -1124,6 +1231,11 @@ async function cocoReproducir(index){
  cocoAudio.pause();
  cocoAudio.src=cancion.archivo_url;
  cocoAudio.load();
+
+ cocoProgress.value=0;
+ cocoCurrentTime.textContent="0:00";
+ cocoDuration.textContent="0:00";
+ cocoProgress.style.background="linear-gradient(90deg,#24404a 0%,#24404a 100%)";
 
  cocoTrackName.textContent=cancion.nombre;
  cocoTrackStatus.textContent="Preparando reproducción...";
@@ -1140,6 +1252,7 @@ async function cocoReproducir(index){
  }
 }
 
+/* REPRODUCIR Y PAUSAR */
 async function cocoPlayPause(){
  if(cocoCanciones.length===0){
   await cocoCargarPlaylist();
@@ -1167,18 +1280,21 @@ async function cocoPlayPause(){
  }
 }
 
+/* CANCIÓN SIGUIENTE */
 function cocoSiguiente(){
  if(cocoCanciones.length===0)return;
  const siguiente=(cocoIndice+1)%cocoCanciones.length;
  cocoReproducir(siguiente);
 }
 
+/* CANCIÓN ANTERIOR */
 function cocoAnterior(){
  if(cocoCanciones.length===0)return;
  const anterior=cocoIndice<=0?cocoCanciones.length-1:cocoIndice-1;
  cocoReproducir(anterior);
 }
 
+/* MINIMIZAR REPRODUCTOR */
 function cocoMinimizar(){
  const reproductor=document.getElementById("coco-player");
  const boton=document.getElementById("coco-toggle-panel");
@@ -1189,15 +1305,18 @@ function cocoMinimizar(){
  boton.setAttribute("aria-label",cerrado?"Expandir reproductor":"Minimizar reproductor");
 }
 
-document.getElementById("coco-volume").addEventListener("input",function(){
- cocoAudio.volume=Number(this.value);
-});
+/* EVENTOS DEL AUDIO */
+cocoAudio.addEventListener("loadedmetadata",cocoActualizarProgreso);
+cocoAudio.addEventListener("timeupdate",cocoActualizarProgreso);
+cocoAudio.addEventListener("durationchange",cocoActualizarProgreso);
+cocoAudio.addEventListener("seeked",cocoActualizarProgreso);
 
 cocoAudio.addEventListener("ended",()=>{
  if(cocoCanciones.length>1)cocoSiguiente();
  else{
   cocoPlayButton.textContent="▶";
   cocoTrackStatus.textContent="Canción finalizada";
+  cocoActualizarProgreso();
  }
 });
 
