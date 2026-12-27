@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -47,12 +46,28 @@ nav a:hover{background:var(--cyan);color:#001018;box-shadow:0 0 15px var(--cyan)
 .about-box h2{color:var(--cyan);font-size:28px;margin:0 0 20px;text-shadow:0 0 12px #00dfff88}
 .about-box p{color:#d4e9ee;font-size:15px;line-height:1.9;margin:12px 0}
 
-/* UBICACIONES */
+/* UBICACIONES POR PROVINCIA */
 .locations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:15px 0 8px}
-.location-box{display:block;padding:10px 9px;background:#04141c;border:1px solid var(--cyan);border-radius:7px 13px 7px 13px;box-shadow:0 0 8px #00dfff22;text-decoration:none;cursor:pointer;transition:.2s;text-align:center}
+
+.location-box{
+ display:block;
+ width:100%;
+ padding:12px 9px;
+ background:#04141c;
+ border:1px solid var(--cyan);
+ border-radius:7px 13px 7px 13px;
+ box-shadow:0 0 8px #00dfff22;
+ text-decoration:none;
+ cursor:pointer;
+ transition:.2s;
+ text-align:center;
+ font-family:inherit;
+ color:white;
+}
+
 .location-box:hover{transform:translateY(-2px);background:#082431;box-shadow:0 0 14px #00dfff66}
 .location-box:active{transform:scale(.98)}
-.location-box strong{display:block;color:var(--cyan);font-size:13px;margin-bottom:4px}
+.location-box strong{display:block;color:var(--cyan);font-size:14px;margin-bottom:6px}
 .location-box span{color:#c8e0e6;font-size:11px}
 .location-box:last-child{grid-column:1/-1}
 .about-attention{color:var(--cyan)!important;font-weight:bold;margin-top:18px!important}
@@ -225,7 +240,7 @@ input,textarea{width:100%;padding:12px;background:#020a10;color:white;border:1px
  .about-box h2{font-size:24px}
  .about-box p{font-size:14px}
  .locations{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
- .location-box{padding:9px 5px}
+ .location-box{padding:10px 5px}
  .location-box strong{font-size:11px}
  .location-box span{font-size:10px}
  .technicians-intro{padding:22px 14px}
@@ -279,23 +294,28 @@ input,textarea{width:100%;padding:12px;background:#020a10;color:white;border:1px
   <p>En <strong>COCODROID</strong> somos un equipo de servicio técnico dedicado a la reparación y venta de equipos.</p>
   <p>Realizamos cambios de pantalla, baterías, desbloqueos, mantenimiento de notebooks y PCs, y reparaciones en general.</p>
 
+  <!-- CONTACTOS POR PROVINCIA -->
   <div class="locations">
-   <a class="location-box" href="https://www.google.com/maps/search/?api=1&query=Cutral+Co%2C+Neuqu%C3%A9n%2C+Argentina" target="_blank" rel="noopener">
-    <strong>📍 CUTRAL CO</strong>
-    <span>Neuquén · VER EN EL MAPA</span>
-   </a>
-   <a class="location-box" href="https://www.google.com/maps/search/?api=1&query=Venado+Tuerto%2C+Santa+Fe%2C+Argentina" target="_blank" rel="noopener">
-    <strong>📍 VENADO TUERTO</strong>
-    <span>Santa Fe · VER EN EL MAPA</span>
-   </a>
-   <a class="location-box" href="https://www.google.com/maps/search/?api=1&query=Coronel+Pringles%2C+Buenos+Aires%2C+Argentina" target="_blank" rel="noopener">
-    <strong>📍 CORONEL PRINGLES</strong>
-    <span>Buenos Aires · VER EN EL MAPA</span>
-   </a>
+
+   <button class="location-box" type="button" onclick="contactarProvincia('Santa Fe')">
+    <strong>📍 SANTA FE</strong>
+    <span>Contactar por WhatsApp</span>
+   </button>
+
+   <button class="location-box" type="button" onclick="contactarProvincia('Buenos Aires')">
+    <strong>📍 BUENOS AIRES</strong>
+    <span>Contactar por WhatsApp</span>
+   </button>
+
+   <button class="location-box" type="button" onclick="contactarProvincia('Neuquén')">
+    <strong>📍 NEUQUÉN</strong>
+    <span>Contactar por WhatsApp</span>
+   </button>
+
   </div>
 
-  <p class="about-attention">ATENCIÓN AL CLIENTE POR WHATSAPP</p>
-  <a class="btn btn-whatsapp" href="https://wa.me/5492996299987?text=Hola%20Cocodroid%2C%20quiero%20hacer%20una%20consulta.">CONTACTAR ATENCIÓN AL CLIENTE</a>
+  <p class="about-attention">ATENCIÓN AL CLIENTE POR PROVINCIA</p>
+  <p>¿Estás en Santa Fe, Buenos Aires o Neuquén? Elegí tu provincia y comunicate con nuestro contacto de atención correspondiente. Te derivaremos al WhatsApp de tu zona.</p>
  </div>
 </section>
 
@@ -497,6 +517,32 @@ const WHATSAPP_TECNICOS="5493462622324";
 
 function enlaceWhatsApp(numero,mensaje){
  return "https://wa.me/"+numero+"?text="+encodeURIComponent(mensaje);
+}
+
+/* CONTACTOS POR PROVINCIA */
+
+const WHATSAPP_SANTA_FE="";
+const WHATSAPP_BUENOS_AIRES="";
+const WHATSAPP_NEUQUEN="";
+
+function contactarProvincia(provincia){
+
+ const numeros={
+  "Santa Fe":WHATSAPP_SANTA_FE,
+  "Buenos Aires":WHATSAPP_BUENOS_AIRES,
+  "Neuquén":WHATSAPP_NEUQUEN
+ };
+
+ const numero=numeros[provincia];
+
+ if(!numero){
+  alert("El WhatsApp de "+provincia+" todavía no está configurado.");
+  return;
+ }
+
+ const mensaje="Hola Cocodroid, estoy en "+provincia+" y quiero realizar una consulta.";
+
+ window.open(enlaceWhatsApp(numero,mensaje),"_blank");
 }
 
 let productos=[];
@@ -976,8 +1022,8 @@ function cocoResponder(texto){
   return "⭐ ¡También podés consultar por el Club de Clientes Cocodroid! Para conocer los beneficios disponibles y cómo participar, escribinos por WhatsApp.";
  }
 
- if(/ubicacion|direccion|donde|localidad|ciudad/.test(consulta)){
-  return "Cocodroid tiene atención en Cutral Co (Neuquén), Venado Tuerto (Santa Fe) y Coronel Pringles (Buenos Aires). En la sección ¿Quiénes somos? podés ver las ubicaciones en el mapa.";
+ if(/ubicacion|direccion|donde|localidad|ciudad|provincia|santa fe|neuquen|buenos aires/.test(consulta)){
+  return "Cocodroid tiene atención en Santa Fe, Buenos Aires y Neuquén. Elegí tu provincia en el apartado ¿Quiénes somos? para comunicarte con nuestro contacto de WhatsApp correspondiente.";
  }
 
  if(/whatsapp|persona|humano|contacto|hablar/.test(consulta)){
@@ -1005,9 +1051,6 @@ function cocoEnviarMensaje(event){
   const esTecnico=/repuesto|repuestos|modulo|flex|conector|pantalla para|bateria para|soy tecnico|soy tecnica|soy profesional|mayorista|mayoristas/.test(consulta);
 
   const respuesta=cocoResponder(texto);
-
-  const noTieneRespuesta=
-   respuesta.startsWith("¡Gracias por tu consulta! Todavía no tengo información precisa");
 
   cocoAgregarMensaje(
    respuesta,
