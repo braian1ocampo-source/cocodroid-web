@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taller Cocodroid | Panel</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--bg:#05090c;--panel:#0b151b;--panel2:#101e25;--cyan:#00e5ff;--cyan2:#00a9c0;--text:#f4fbff;--muted:#91a8b2;--line:#17343d;--green:#31d69a;--red:#ff647c}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#09202a 0%,var(--bg) 48%);color:var(--text);font-family:Arial,sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.wrap{max-width:1180px;margin:auto;padding:22px}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:24px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:46px;height:46px;border:1px solid var(--cyan);border-radius:14px;display:grid;place-items:center;color:var(--cyan);font-size:25px;font-weight:900;box-shadow:0 0 18px #00e5ff35}
+h1{font-size:22px;margin:0;letter-spacing:1px}
+.sub{font-size:12px;color:var(--muted);margin-top:4px}
+.tag{border:1px solid #087d8c;color:var(--cyan);padding:7px 11px;border-radius:30px;font-size:11px;letter-spacing:1px}
+.panel{background:linear-gradient(145deg,#0d1a20,#081116);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 10px 30px #0005}
+.login{max-width:430px;margin:8vh auto}
+h2{margin:0 0 8px;font-size:21px}
+.muted{color:var(--muted);font-size:13px;line-height:1.5}
+label{display:block;color:#b9d0d8;font-size:12px;margin:15px 0 7px}
+input,select,textarea{width:100%;background:#061015;border:1px solid #23434c;border-radius:10px;padding:12px;color:white;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 2px #00e5ff18}
+.btn{border:0;border-radius:10px;padding:12px 16px;background:var(--cyan);color:#001216;font-weight:800}
+.btn:hover{filter:brightness(1.08)}
+.btn.secondary{background:#13262e;color:#dffaff;border:1px solid #24505a}
+.btn.small{padding:8px 11px;font-size:12px}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.full{width:100%;margin-top:18px}
+.top-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hidden{display:none!important}
+.notice{padding:11px 13px;border-radius:10px;margin-top:13px;font-size:13px;background:#10252b;border:1px solid #20505a;color:#c8f8ff}
+.notice.error{background:#2a1119;border-color:#6b2939;color:#ffc0ca}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:18px 0}
+.stat{background:#0a171d;border:1px solid var(--line);border-radius:14px;padding:16px}
+.stat strong{display:block;font-size:27px;color:var(--cyan);margin-top:7px}
+.stat span{font-size:12px;color:var(--muted)}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:25px 0 12px}
+.section-head h2{font-size:17px;margin:0}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}
+.filters input,.filters select{max-width:240px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:680px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #183039;font-size:13px}
+th{color:var(--muted);font-weight:600}
+td{color:#eaf8fb}
+.status{display:inline-block;padding:5px 8px;border-radius:20px;background:#15343b;color:#8cf3ff;font-size:11px}
+.empty{text-align:center;padding:28px;color:var(--muted);font-size:13px}
+footer{text-align:center;color:#58717a;font-size:11px;padding:24px}
+@media(max-width:760px){.wrap{padding:15px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:15px}header{align-items:flex-start}.top-actions{justify-content:flex-end}.tag{display:none}}
+@media(max-width:390px){.grid{gap:8px}.stat{padding:12px}.stat strong{font-size:23px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div class="brand"><div class="logo">C</div><div><h1>COCODROID</h1><div class="sub">SISTEMA DE GESTIÓN · TALLER</div></div></div>
+ <div class="tag">PANEL PRIVADO</div>
+</header>
+
+<section id="loginView" class="panel login">
+ <h2>Ingreso al taller</h2>
+ <p class="muted">Accedé con el usuario y contraseña que te asignó el administrador.</p>
+ <form id="loginForm">
+  <label for="email">Correo electrónico</label>
+  <input id="email" type="email" autocomplete="username" required placeholder="usuario@correo.com">
+  <label for="password">Contraseña</label>
+  <input id="password" type="password" autocomplete="current-password" required placeholder="Tu contraseña">
+  <button class="btn full" id="loginBtn" type="submit">INGRESAR</button>
+ </form>
+ <div id="loginMsg" aria-live="polite"></div>
+</section>
+
+<section id="appView" class="hidden">
+ <div class="panel">
+  <div class="section-head" style="margin:0">
+   <div><h2 id="welcome">Panel del taller</h2><div class="muted" id="roleInfo"></div></div>
+   <div class="top-actions"><button class="btn secondary small" id="reloadBtn">Actualizar</button><button class="btn secondary small" id="logoutBtn">Salir</button></div>
+  </div>
+  <div id="appMsg" aria-live="polite"></div>
+ </div>
+
+ <div class="grid">
+  <div class="stat"><span>Reparaciones visibles</span><strong id="totalOrders">—</strong></div>
+  <div class="stat"><span>Recibidas / pendientes</span><strong id="pendingOrders">—</strong></div>
+  <div class="stat"><span>En reparación</span><strong id="workingOrders">—</strong></div>
+  <div class="stat"><span>Listas para entregar</span><strong id="readyOrders">—</strong></div>
+ </div>
+
+ <div class="panel">
+  <div class="section-head" style="margin-top:0"><h2>Reparaciones</h2><span class="tag" id="branchTag">Sucursal</span></div>
+  <div class="filters">
+   <input id="search" type="search" placeholder="Buscar cliente, equipo o modelo">
+   <select id="statusFilter">
+    <option value="">Todos los estados</option>
+    <option>Recibido</option><option>En diagnóstico</option><option>Esperando repuesto</option><option>En reparación</option><option>Listo</option><option>Entregado</option>
+   </select>
+  </div>
+  <div class="table-wrap">
+   <table>
+    <thead><tr><th>Equipo</th><th>Cliente</th><th>Estado</th><th>Ingreso</th><th>Asignado a</th></tr></thead>
+    <tbody id="ordersBody"><tr><td colspan="5" class="empty">Cargando reparaciones…</td></tr></tbody>
+   </table>
+  </div>
+  <div class="muted" style="margin-top:12px">Esta primera pantalla permite consultar las reparaciones autorizadas por Supabase. Las acciones de edición, caja y alta de técnicos se incorporarán después de validar los permisos.</div>
+ </div>
+</section>
+<footer>Cocodroid · Sistema interno de taller</footer>
+</div>
+
+<script>
+const SUPABASE_URL = "https://eyqnkoyrfncigauuuqpu.supabase.co";
+const SUPABASE_KEY = "sb_publishable_0ibwE-QWaPsjmO7EqJu3Iw_dcgSUpnb";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const $ = id => document.getElementById(id);
+let perfil = null;
+let sucursales = [];
+
+function message(target, text, error=false){
+ const el=$(target);
+ el.className = text ? "notice" + (error ? " error" : "") : "";
+ el.textContent=text || "";
+}
+function safe(value){return value == null || value === "" ? "—" : String(value)}
+function dateText(value){
+ if(!value) return "—";
+ const d=new Date(value);
+ return Number.isNaN(d.getTime()) ? "—" : d.toLocaleDateString("es-AR");
+}
+function showLogin(){
+ $("loginView").classList.remove("hidden");
+ $("appView").classList.add("hidden");
+}
+function showApp(){
+ $("loginView").classList.add("hidden");
+ $("appView").classList.remove("hidden");
+}
+async function loadProfile(){
+ const {data:{user},error:userError}=await db.auth.getUser();
+ if(userError || !user) throw new Error("No se pudo validar la sesión.");
+ const {data,error}=await db.from("taller_perfiles")
+  .select("usuario_id,nombre,rol,sucursal_id,activo")
+  .eq("usuario_id",user.id).maybeSingle();
+ if(error) throw error;
+ if(!data || !data.activo) throw new Error("Tu usuario no tiene un perfil activo en el taller. Pedile al administrador que revise tu acceso.");
+ if(!["administrador","tecnico"].includes(data.rol)) throw new Error("El rol de tu cuenta no está habilitado.");
+ perfil=data;
+}
+async function loadBranches(){
+ const {data,error}=await db.from("taller_sucursales").select("id,nombre,activa");
+ if(error) throw error;
+ sucursales=data || [];
+}
+function branchName(id){
+ const b=sucursales.find(x=>x.id===id);
+ return b ? b.nombre : "Sucursal";
+}
+async function loadOrders(){
+ $("ordersBody").innerHTML='<tr><td colspan="5" class="empty">Cargando reparaciones…</td></tr>';
+ let query=db.from("taller_ordenes")
+  .select("id,sucursal_id,cliente_id,tecnico_id,equipo,marca,modelo,estado,created_at")
+  .order("created_at",{ascending:false});
+ if(perfil.rol==="tecnico"){
+  query=query.eq("tecnico_id",perfil.usuario_id);
+ }
+ const {data,error}=await query;
+ if(error) throw error;
+ const orders=data || [];
+ const clientIds=[...new Set(orders.map(o=>o.cliente_id).filter(Boolean))];
+ const techIds=[...new Set(orders.map(o=>o.tecnico_id).filter(Boolean))];
+ let clients=[],techs=[];
+ if(clientIds.length){
+  const r=await db.from("taller_clientes").select("id,nombre").in("id",clientIds);
+  if(!r.error) clients=r.data||[];
+ }
+ if(techIds.length){
+  const r=await db.from("taller_perfiles").select("usuario_id,nombre").in("usuario_id",techIds);
+  if(!r.error) techs=r.data||[];
+ }
+ const clientMap=Object.fromEntries(clients.map(c=>[c.id,c.nombre]));
+ const techMap=Object.fromEntries(techs.map(t=>[t.usuario_id,t.nombre]));
+ const term=$("search").value.trim().toLowerCase();
+ const status=$("statusFilter").value;
+ const filtered=orders.filter(o=>{
+  const searchable=[o.equipo,o.marca,o.modelo,clientMap[o.cliente_id]].join(" ").toLowerCase();
+  return (!term || searchable.includes(term)) && (!status || o.estado===status);
+ });
+ $("totalOrders").textContent=orders.length;
+ const pending=orders.filter(o=>["Recibido","En diagnóstico","Pendiente"].includes(o.estado)).length;
+ const working=orders.filter(o=>["En reparación","Esperando repuesto"].includes(o.estado)).length;
+ const ready=orders.filter(o=>["Listo"].includes(o.estado)).length;
+ $("pendingOrders").textContent=pending;
+ $("workingOrders").textContent=working;
+ $("readyOrders").textContent=ready;
+ if(!filtered.length){
+  $("ordersBody").innerHTML='<tr><td colspan="5" class="empty">No hay reparaciones para mostrar.</td></tr>';
+  return;
+ }
+ $("ordersBody").innerHTML=filtered.map(o=>`<tr>
+  <td><strong>${safe(o.equipo)}</strong><div class="muted">${safe([o.marca,o.modelo].filter(Boolean).join(" "))}</div></td>
+  <td>${safe(clientMap[o.cliente_id])}</td>
+  <td><span class="status">${safe(o.estado)}</span></td>
+  <td>${dateText(o.created_at)}</td>
+  <td>${safe(techMap[o.tecnico_id])}</td>
+ </tr>`).join("");
+}
+async function openPanel(){
+ await loadProfile();
+ await loadBranches();
+ showApp();
+ $("welcome").textContent="Hola, "+perfil.nombre;
+ $("roleInfo").textContent=perfil.rol==="administrador" ? "Administrador · Acceso general" : "Técnico · Reparaciones asignadas";
+ $("branchTag").textContent=perfil.rol==="administrador" ? "Todas las sucursales" : branchName(perfil.sucursal_id);
+ await loadOrders();
+}
+$("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const btn=$("loginBtn");btn.disabled=true;btn.textContent="INGRESANDO…";
+ message("loginMsg","");
+ try{
+  const {error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
+  if(error) throw error;
+  await openPanel();
+ }catch(err){
+  message("loginMsg",err.message || "No se pudo iniciar sesión.",true);
+  await db.auth.signOut();
+ }finally{btn.disabled=false;btn.textContent="INGRESAR";}
+});
+$("logoutBtn").addEventListener("click",async()=>{
+ await db.auth.signOut();perfil=null;showLogin();$("password").value="";
+});
+$("reloadBtn").addEventListener("click",async()=>{
+ try{message("appMsg","Actualizando…");await loadOrders();message("appMsg","Información actualizada.");}
+ catch(err){message("appMsg",err.message || "No se pudieron cargar las reparaciones.",true);}
+});
+$("search").addEventListener("input",()=>loadOrders().catch(e=>message("appMsg",e.message,true)));
+$("statusFilter").addEventListener("change",()=>loadOrders().catch(e=>message("appMsg",e.message,true)));
+
+(async()=>{
+ try{
+  const {data:{session}}=await db.auth.getSession();
+  if(session) await openPanel();
+ }catch(err){showLogin();message("loginMsg",err.message || "No se pudo abrir el panel.",true);}
+})();
+</script>
+</body>
+</html>
