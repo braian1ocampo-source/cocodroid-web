@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -115,7 +114,6 @@ footer{text-align:center;color:#58717a;font-size:11px;padding:24px}
   <div class="stat"><span>Listas para entregar</span><strong id="readyOrders">—</strong></div>
  </div>
 
- <!-- ADMINISTRADOR: ADMINISTRACIÓN DE TÉCNICOS -->
  <section id="adminPanel" class="panel hidden">
   <div class="section-head" style="margin-top:0">
    <div>
@@ -162,7 +160,6 @@ footer{text-align:center;color:#58717a;font-size:11px;padding:24px}
   </div>
  </section>
 
- <!-- TÉCNICO: NUEVA REPARACIÓN -->
  <section id="newOrderPanel" class="panel hidden">
   <div class="section-head" style="margin-top:0">
    <div>
@@ -212,7 +209,6 @@ footer{text-align:center;color:#58717a;font-size:11px;padding:24px}
   </form>
  </section>
 
- <!-- REPARACIONES: ADMIN Y TÉCNICOS -->
  <section class="panel">
   <div class="section-head" style="margin-top:0">
    <h2>Reparaciones</h2>
@@ -234,12 +230,8 @@ footer{text-align:center;color:#58717a;font-size:11px;padding:24px}
    <table>
     <thead>
      <tr>
-      <th>Equipo</th>
-      <th>Cliente</th>
-      <th>Sucursal</th>
-      <th>Estado</th>
-      <th>Ingreso</th>
-      <th>Técnico</th>
+      <th>Equipo</th><th>Cliente</th><th>Sucursal</th>
+      <th>Estado</th><th>Ingreso</th><th>Técnico</th>
      </tr>
     </thead>
     <tbody id="ordersBody">
@@ -314,6 +306,7 @@ async function loadBranches(){
  const {data,error}=await db.from("taller_sucursales")
   .select("id,nombre,activa");
  if(error)throw error;
+
  sucursales=(data||[]).filter(b=>b.activa);
 }
 
@@ -372,8 +365,6 @@ async function loadOrders(){
   .select("id,sucursal_id,cliente_id,tecnico_id,equipo,marca,modelo,estado,created_at")
   .order("created_at",{ascending:false});
 
- // Los técnicos consultan TODAS las órdenes de su sucursal.
- // El administrador consulta todas las sucursales.
  if(perfil.rol==="tecnico"){
   if(!perfil.sucursal_id)throw new Error("Tu usuario no tiene una sucursal asignada.");
   query=query.eq("sucursal_id",perfil.sucursal_id);
@@ -451,7 +442,7 @@ async function openPanel(){
  await loadOrders();
 }
 
-// CREAR TÉCNICO MEDIANTE EDGE FUNCTION
+// CREAR TÉCNICO
 $("techForm").addEventListener("submit",async e=>{
  e.preventDefault();
 
@@ -461,14 +452,16 @@ $("techForm").addEventListener("submit",async e=>{
  message("techMsg","");
 
  try{
+  const selectedBranch=$("techBranch").value.trim();
+
   const body={
    nombre:$("techName").value.trim(),
    email:$("techEmail").value.trim(),
    password:$("techPassword").value,
-   sucursal_id:Number($("techBranch").value)
+   sucursal_id:selectedBranch
   };
 
-  if(!body.sucursal_id)throw new Error("Elegí una sucursal.");
+  if(!selectedBranch)throw new Error("Elegí una sucursal.");
   if(body.password.length<8)throw new Error("La contraseña debe tener al menos 8 caracteres.");
 
   const {data,error}=await db.functions.invoke("taller-crear-tecnico",{body});
