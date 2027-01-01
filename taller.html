@@ -9,48 +9,32 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{
- --bg:#09050a;
- --panel:#180d17;
- --cyan:#ff48a0;
- --text:#fff4fa;
- --muted:#b99aaa;
- --line:#48243a;
- --red:#ff647c;
- --green:#31d69a;
- --pink:#ff48a0;
+ --bg:#09050a;--panel:#180d17;--cyan:#ff48a0;
+ --text:#fff4fa;--muted:#b99aaa;--line:#48243a;
+ --red:#ff647c;--green:#31d69a;--pink:#ff48a0;
 }
 *{box-sizing:border-box}
 body{
- margin:0;
- background:radial-gradient(ellipse at top,#351027 0%,var(--bg) 48%);
- color:var(--text);
- font-family:Arial,sans-serif;
- min-height:100vh;
+ margin:0;background:radial-gradient(ellipse at top,#351027 0%,var(--bg) 48%);
+ color:var(--text);font-family:Arial,sans-serif;min-height:100vh
 }
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 .wrap{max-width:1180px;margin:auto;padding:22px}
-header{
- display:flex;align-items:center;justify-content:space-between;
- gap:14px;margin-bottom:24px
-}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:24px}
 .brand{display:flex;align-items:center;gap:12px}
 .logo{
- width:46px;height:46px;border:1px solid var(--cyan);
- border-radius:14px;display:grid;place-items:center;
- color:var(--cyan);font-size:25px;font-weight:900;
+ width:46px;height:46px;border:1px solid var(--cyan);border-radius:14px;
+ display:grid;place-items:center;color:var(--cyan);font-size:25px;font-weight:900;
  box-shadow:0 0 18px #ff48a035
 }
 h1{font-size:22px;margin:0;letter-spacing:1px}
 .sub{font-size:12px;color:var(--muted);margin-top:4px}
-.tag{
- border:1px solid #a52b70;color:var(--cyan);
- padding:7px 11px;border-radius:30px;font-size:11px
-}
+.tag{border:1px solid #a52b70;color:var(--cyan);padding:7px 11px;border-radius:30px;font-size:11px}
 .panel{
  background:linear-gradient(145deg,#21101d,#110a12);
- border:1px solid var(--line);border-radius:18px;
- padding:20px;box-shadow:0 10px 30px #0005;margin-bottom:16px
+ border:1px solid var(--line);border-radius:18px;padding:20px;
+ box-shadow:0 10px 30px #0005;margin-bottom:16px
 }
 .login{max-width:430px;margin:8vh auto}
 h2{margin:0 0 8px;font-size:21px}
@@ -61,10 +45,7 @@ input,select,textarea{
  border-radius:10px;padding:12px;color:white;outline:none
 }
 input:focus,select:focus,textarea:focus{border-color:var(--cyan)}
-.btn{
- border:0;border-radius:10px;padding:12px 16px;
- background:var(--cyan);color:#260817;font-weight:800
-}
+.btn{border:0;border-radius:10px;padding:12px 16px;background:var(--cyan);color:#260817;font-weight:800}
 .btn.secondary{background:#2a1726;color:#ffe5f2;border:1px solid #65334f}
 .btn.danger{background:#35151e;color:#ffc0ca;border:1px solid #713044}
 .btn.small{padding:8px 11px;font-size:12px}
@@ -72,23 +53,13 @@ input:focus,select:focus,textarea:focus{border-color:var(--cyan)}
 .full{width:100%;margin-top:18px}
 .top-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .hidden{display:none!important}
-.notice{
- padding:11px 13px;border-radius:10px;margin-top:13px;
- font-size:13px;background:#30172a;border:1px solid #71385c;
- color:#ffe0f0;overflow-wrap:anywhere
-}
+.notice{padding:11px 13px;border-radius:10px;margin-top:13px;font-size:13px;background:#30172a;border:1px solid #71385c;color:#ffe0f0;overflow-wrap:anywhere}
 .notice.error{background:#2a1119;border-color:#6b2939;color:#ffc0ca}
-.grid{
- display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
- gap:13px;margin:18px 0
-}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:18px 0}
 .stat{background:#1b101b;border:1px solid var(--line);border-radius:14px;padding:16px}
 .stat strong{display:block;font-size:27px;color:var(--cyan);margin-top:7px}
 .stat span{font-size:12px;color:var(--muted)}
-.section-head{
- display:flex;align-items:center;justify-content:space-between;
- gap:12px;margin:25px 0 12px
-}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:25px 0 12px}
 .section-head h2{font-size:17px;margin:0}
 .filters{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}
 .filters input,.filters select{max-width:260px}
@@ -97,43 +68,19 @@ table{width:100%;border-collapse:collapse;min-width:680px}
 th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #392337;font-size:13px}
 th{color:var(--muted);font-weight:600}
 td{color:#fff0f7}
-.status{
- display:inline-block;padding:5px 8px;border-radius:20px;
- background:#3b1931;color:#ffacd3;font-size:11px
-}
+.status{display:inline-block;padding:5px 8px;border-radius:20px;background:#3b1931;color:#ffacd3;font-size:11px}
 .empty{text-align:center;padding:28px;color:var(--muted);font-size:13px}
 footer{text-align:center;color:#876477;font-size:11px;padding:24px}
 .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
 .form-grid .wide{grid-column:1/-1}
-.tabs{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:16px}
-.tab{
- background:#2a1726;border:1px solid #65334f;color:#ffe5f2;
- border-radius:10px;padding:12px 16px;font-weight:800
-}
-.tab.active{
- background:var(--cyan);color:#260817;border-color:var(--cyan);
- box-shadow:0 0 18px #ff48a035
-}
-.pos-heading{
- display:flex;align-items:center;justify-content:space-between;
- flex-wrap:wrap;gap:12px
-}
-.pos-label{
- color:var(--cyan);font-size:11px;font-weight:800;
- letter-spacing:1px
-}
+.pos-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.pos-label{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:1px}
 .search-box{position:relative}
 .search-box input{padding:14px 15px;font-size:14px}
-.product-grid{
- display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
- gap:12px
-}
+.product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .product{
- border:1px solid var(--line);
- background:linear-gradient(145deg,#241222,#110a12);
- border-radius:15px;padding:15px;
- display:flex;flex-direction:column;gap:7px;
- min-width:0
+ border:1px solid var(--line);background:linear-gradient(145deg,#241222,#110a12);
+ border-radius:15px;padding:15px;display:flex;flex-direction:column;gap:7px;min-width:0
 }
 .product h3{font-size:15px;margin:0;overflow-wrap:anywhere}
 .product .product-detail{font-size:12px;color:var(--muted);min-height:16px}
@@ -142,45 +89,50 @@ footer{text-align:center;color:#876477;font-size:11px;padding:24px}
 .product .stock.available{color:var(--green)}
 .product .stock.unavailable{color:var(--red)}
 .product button{margin-top:auto;width:100%}
-.cart-panel{
- border:1px solid #8f285e;
- box-shadow:0 0 24px #ff48a00c
-}
-.cart-line{
- display:grid;grid-template-columns:minmax(0,1fr) 85px 75px;
- gap:10px;align-items:center;padding:13px 0;
- border-bottom:1px solid var(--line)
-}
+.cart-panel{border:1px solid #8f285e;box-shadow:0 0 24px #ff48a00c;margin-bottom:0}
+.cart-line{display:grid;grid-template-columns:minmax(0,1fr) 85px 75px;gap:10px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}
 .cart-line input{width:85px;text-align:center;padding:10px}
 .cart-item-name{font-weight:800;font-size:13px;overflow-wrap:anywhere}
 .cart-item-price{font-size:12px;color:var(--muted);margin-top:5px}
 .cart-subtotal{font-size:12px;color:var(--cyan);margin-top:4px}
-.cart-summary{
- background:#160b15;border:1px solid #6c2850;
- border-radius:14px;padding:16px;margin-top:16px
-}
+.cart-summary{background:#160b15;border:1px solid #6c2850;border-radius:14px;padding:16px;margin-top:16px}
 .total{font-size:28px;color:var(--cyan);font-weight:900}
-.payment-box{
- background:#1b101b;border:1px solid var(--line);
- border-radius:14px;padding:14px;margin-top:14px
+.payment-box{background:#1b101b;border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:14px}
+.payment-note{color:var(--muted);font-size:12px;line-height:1.5;margin-top:9px}
+.checkout-btn{width:100%;padding:16px;font-size:14px;margin-top:16px;box-shadow:0 0 20px #ff48a024}
+.available-badge{display:inline-block;color:var(--green);background:#0b2a22;border:1px solid #175a43;border-radius:20px;padding:5px 8px;font-size:10px;font-weight:800}
+.unavailable-badge{display:inline-block;color:#ff9cab;background:#30151e;border:1px solid #713044;border-radius:20px;padding:5px 8px;font-size:10px;font-weight:800}
+
+/* NUEVA DISTRIBUCIÓN */
+.top-workspace{
+ display:grid;grid-template-columns:minmax(0,1.7fr) minmax(230px,.8fr);
+ gap:14px;align-items:stretch;margin-bottom:18px
 }
-.payment-note{
- color:var(--muted);font-size:12px;line-height:1.5;margin-top:9px
+.repair-entry{
+ background:linear-gradient(145deg,#21101d,#110a12);
+ border:1px solid #8f285e;border-radius:18px;padding:20px;
+ display:flex;flex-direction:column;justify-content:center;gap:12px;
+ box-shadow:0 0 24px #ff48a00c
 }
-.checkout-btn{
- width:100%;padding:16px;font-size:14px;
- margin-top:16px;box-shadow:0 0 20px #ff48a024
+.repair-entry .entry-icon{
+ width:46px;height:46px;border-radius:14px;border:1px solid var(--cyan);
+ color:var(--cyan);display:grid;place-items:center;font-size:24px;font-weight:900
 }
-.available-badge{
- display:inline-block;color:var(--green);background:#0b2a22;
- border:1px solid #175a43;border-radius:20px;
- padding:5px 8px;font-size:10px;font-weight:800
+.repair-entry h2{font-size:18px;margin:0}
+.repair-entry p{margin:0}
+.repair-entry .btn{width:100%;margin-top:5px}
+.accordion-toggle{
+ width:100%;display:flex;align-items:center;justify-content:space-between;
+ gap:12px;padding:17px 20px;border:1px solid #8f285e;border-radius:15px;
+ background:linear-gradient(145deg,#291326,#160b15);color:var(--text);
+ font-weight:900;letter-spacing:1px;text-align:left;margin:0 0 14px;
+ box-shadow:0 0 18px #ff48a015
 }
-.unavailable-badge{
- display:inline-block;color:#ff9cab;background:#30151e;
- border:1px solid #713044;border-radius:20px;
- padding:5px 8px;font-size:10px;font-weight:800
-}
+.accordion-toggle .toggle-symbol{color:var(--cyan);font-size:24px;line-height:1}
+.accordion-content{margin-bottom:16px}
+.accordion-content .grid{margin-top:0}
+.repair-form-panel{border-color:#8f285e}
+.close-repair-row{display:flex;justify-content:flex-end;margin-bottom:10px}
 @media(max-width:760px){
  .wrap{padding:15px}
  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -191,17 +143,18 @@ footer{text-align:center;color:#876477;font-size:11px;padding:24px}
  .form-grid{grid-template-columns:1fr}
  .form-grid .wide{grid-column:auto}
  .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .top-workspace{grid-template-columns:1fr}
+ .repair-entry{min-height:180px}
 }
 @media(max-width:430px){
  .product-grid{grid-template-columns:1fr}
  .cart-line{grid-template-columns:minmax(0,1fr) 70px 65px;gap:7px}
  .cart-line input{width:70px}
  .total{font-size:25px}
- .tab{flex:1;padding:12px 8px;font-size:11px}
+ .accordion-toggle{padding:15px;font-size:13px}
 }
 </style>
 </head>
-
 <body>
 <div class="wrap">
 
@@ -230,7 +183,6 @@ footer{text-align:center;color:#876477;font-size:11px;padding:24px}
 </section>
 
 <section id="appView" class="hidden">
-
  <div class="panel">
   <div class="section-head" style="margin:0">
    <div>
@@ -252,94 +204,43 @@ footer{text-align:center;color:#876477;font-size:11px;padding:24px}
     <div class="muted">Crear cuentas individuales y asignarlas a una sucursal.</div>
    </div>
   </div>
-
   <form id="techForm">
    <div class="form-grid">
-    <div>
-     <label for="techName">Nombre y apellido *</label>
-     <input id="techName" required maxlength="120">
-    </div>
-    <div>
-     <label for="techEmail">Correo electrónico *</label>
-     <input id="techEmail" type="email" required maxlength="180">
-    </div>
-    <div>
-     <label for="techPassword">Contraseña inicial *</label>
-     <input id="techPassword" type="password" required minlength="8">
-    </div>
+    <div><label for="techName">Nombre y apellido *</label><input id="techName" required maxlength="120"></div>
+    <div><label for="techEmail">Correo electrónico *</label><input id="techEmail" type="email" required maxlength="180"></div>
+    <div><label for="techPassword">Contraseña inicial *</label><input id="techPassword" type="password" required minlength="8"></div>
     <div>
      <label for="techBranch">Sucursal asignada *</label>
-     <select id="techBranch" required>
-      <option value="">Elegir sucursal</option>
-     </select>
+     <select id="techBranch" required><option value="">Elegir sucursal</option></select>
     </div>
    </div>
    <button class="btn" id="createTechBtn" type="submit">CREAR TÉCNICO</button>
    <div id="techMsg" aria-live="polite"></div>
   </form>
-
-  <div class="section-head">
-   <h2>Técnicos registrados</h2>
-  </div>
+  <div class="section-head"><h2>Técnicos registrados</h2></div>
   <div class="table-wrap">
    <table>
     <thead><tr><th>Nombre</th><th>Sucursal</th><th>Estado</th><th>Acción</th></tr></thead>
-    <tbody id="techBody">
-     <tr><td colspan="4" class="empty">Cargando técnicos…</td></tr>
-    </tbody>
+    <tbody id="techBody"><tr><td colspan="4" class="empty">Cargando técnicos…</td></tr></tbody>
    </table>
   </div>
  </section>
 
  <section id="techPanel" class="hidden">
 
-  <div class="grid">
-   <div class="stat"><span>Reparaciones visibles</span><strong id="totalOrders">—</strong></div>
-   <div class="stat"><span>Recibidas / pendientes</span><strong id="pendingOrders">—</strong></div>
-   <div class="stat"><span>En reparación</span><strong id="workingOrders">—</strong></div>
-   <div class="stat"><span>Listas para entregar</span><strong id="readyOrders">—</strong></div>
-  </div>
-
-  <div class="tabs">
-   <button class="tab active" id="posTab" type="button">PUNTO DE VENTA</button>
-   <button class="tab" id="repairsTab" type="button">REPARACIONES</button>
-  </div>
-
-  <section id="posSection">
-   <div class="panel">
-    <div class="pos-heading">
-     <div>
-      <div class="pos-label">COCODROID · VENTAS</div>
-      <h2 style="margin-top:6px">Punto de venta</h2>
-      <div class="muted">Sucursal: <strong id="posBranch"></strong></div>
-     </div>
-     <span class="available-badge">SISTEMA ACTIVO</span>
-    </div>
-
-    <label for="productSearch">Buscar producto</label>
-    <div class="search-box">
-     <input id="productSearch" type="search" placeholder="Nombre, marca, categoría o modelo…">
-    </div>
-
-    <div id="productList" class="product-grid" style="margin-top:16px">
-     <div class="empty">Cargando productos…</div>
-    </div>
-   </div>
-
+  <!-- CARRITO SIEMPRE VISIBLE + ACCESO A NUEVA REPARACIÓN -->
+  <div class="top-workspace">
    <div class="panel cart-panel">
     <div class="pos-label">OPERACIÓN ACTUAL</div>
     <h2 style="margin-top:7px">Carrito de venta</h2>
     <div class="muted">Revisá los productos y las cantidades antes de cobrar.</div>
-
     <div id="cartList" style="margin-top:12px">
      <div class="empty">Todavía no agregaste productos.</div>
     </div>
-
     <div class="cart-summary">
      <div class="muted">TOTAL A COBRAR</div>
      <div class="total" id="cartTotal">$0</div>
     </div>
-
     <div class="payment-box">
      <h2 style="font-size:16px">Forma de pago</h2>
      <div class="form-grid">
@@ -359,117 +260,120 @@ footer{text-align:center;color:#876477;font-size:11px;padding:24px}
        <input id="receivedAmount" type="number" min="0" step="0.01" placeholder="0">
       </div>
      </div>
-     <div id="paymentNote" class="payment-note">
-      Ingresá el importe recibido para registrar el cobro.
-     </div>
+     <div id="paymentNote" class="payment-note">Ingresá el importe recibido para registrar el cobro.</div>
     </div>
-
-    <button class="btn checkout-btn" id="finishSaleBtn" type="button">
-     CONFIRMAR VENTA Y COBRAR
-    </button>
+    <button class="btn checkout-btn" id="finishSaleBtn" type="button">CONFIRMAR VENTA Y COBRAR</button>
     <div id="saleMsg" aria-live="polite"></div>
    </div>
 
-   <div class="panel">
-    <div class="section-head" style="margin-top:0">
-     <div>
-      <div class="pos-label">REGISTROS</div>
-      <h2 style="margin-top:6px">Historial de ventas</h2>
-     </div>
-     <button class="btn secondary small" id="refreshSalesBtn" type="button">Actualizar</button>
-    </div>
-    <div class="table-wrap">
-     <table>
-      <thead>
-       <tr>
-        <th>Fecha</th><th>Total</th><th>Pago</th><th>Estado</th><th>Acción</th>
-       </tr>
-      </thead>
-      <tbody id="salesBody">
-       <tr><td colspan="5" class="empty">Cargando ventas…</td></tr>
-      </tbody>
-     </table>
+   <div class="repair-entry">
+    <div class="entry-icon">+</div>
+    <h2>Ingresar reparaciones</h2>
+    <p class="muted">Registrar el ingreso de un equipo nuevo al taller.</p>
+    <button class="btn" id="openNewRepairBtn" type="button">INGRESAR REPARACIÓN</button>
+   </div>
+  </div>
+
+  <!-- FORMULARIO DE INGRESO: SE ABRE AL TOCAR EL BOTÓN -->
+  <section id="newOrderPanel" class="panel repair-form-panel hidden">
+   <div class="close-repair-row">
+    <button class="btn secondary small" id="closeNewRepairBtn" type="button">Cerrar ✕</button>
+   </div>
+   <div class="section-head" style="margin-top:0">
+    <div>
+     <h2>Nueva reparación</h2>
+     <div class="muted">Registrar el ingreso de un equipo a tu sucursal.</div>
     </div>
    </div>
+   <form id="orderForm">
+    <div class="form-grid">
+     <div><label for="customerName">Nombre y apellido del cliente *</label><input id="customerName" required maxlength="120"></div>
+     <div><label for="customerPhone">Teléfono de contacto *</label><input id="customerPhone" required maxlength="40" type="tel"></div>
+     <div><label for="deviceType">Equipo *</label><input id="deviceType" required maxlength="80"></div>
+     <div><label for="deviceBrand">Marca</label><input id="deviceBrand" maxlength="80"></div>
+     <div><label for="deviceModel">Modelo</label><input id="deviceModel" maxlength="100"></div>
+     <div><label for="deviceImei">IMEI o número de serie (opcional)</label><input id="deviceImei" maxlength="60"></div>
+     <div class="wide"><label for="deviceFault">Falla informada por el cliente *</label><textarea id="deviceFault" required maxlength="1500" rows="3"></textarea></div>
+     <div class="wide"><label for="orderNotes">Observaciones y accesorios</label><textarea id="orderNotes" maxlength="1500" rows="3"></textarea></div>
+    </div>
+    <p class="muted">La fecha y hora se registran automáticamente. No ingreses patrones, PIN ni contraseñas del equipo.</p>
+    <button class="btn" id="saveOrderBtn" type="submit">REGISTRAR REPARACIÓN</button>
+    <div id="orderMsg" aria-live="polite"></div>
+   </form>
   </section>
 
-  <section id="repairsSection" class="hidden">
+  <!-- PUNTO DE VENTA CERRADO AL INGRESAR -->
+  <button class="accordion-toggle" id="posAccordionBtn" type="button" aria-expanded="false">
+   <span>PUNTO DE VENTA</span>
+   <span class="toggle-symbol" id="posAccordionSymbol">+</span>
+  </button>
 
-   <section id="newOrderPanel" class="panel">
-    <div class="section-head" style="margin-top:0">
-     <div>
-      <h2>Nueva reparación</h2>
-      <div class="muted">Registrar el ingreso de un equipo a tu sucursal.</div>
+  <section id="posAccordionContent" class="accordion-content hidden">
+   <div class="grid">
+    <div class="stat"><span>Reparaciones visibles</span><strong id="totalOrders">—</strong></div>
+    <div class="stat"><span>Recibidas / pendientes</span><strong id="pendingOrders">—</strong></div>
+    <div class="stat"><span>En reparación</span><strong id="workingOrders">—</strong></div>
+    <div class="stat"><span>Listas para entregar</span><strong id="readyOrders">—</strong></div>
+   </div>
+
+   <section id="posSection">
+    <div class="panel">
+     <div class="pos-heading">
+      <div>
+       <div class="pos-label">COCODROID · VENTAS</div>
+       <h2 style="margin-top:6px">Productos</h2>
+       <div class="muted">Sucursal: <strong id="posBranch"></strong></div>
+      </div>
+      <span class="available-badge">SISTEMA ACTIVO</span>
+     </div>
+     <label for="productSearch">Buscar producto</label>
+     <div class="search-box"><input id="productSearch" type="search" placeholder="Nombre, marca, categoría o modelo…"></div>
+     <div id="productList" class="product-grid" style="margin-top:16px">
+      <div class="empty">Cargando productos…</div>
      </div>
     </div>
 
-    <form id="orderForm">
-     <div class="form-grid">
+    <div class="panel">
+     <div class="section-head" style="margin-top:0">
       <div>
-       <label for="customerName">Nombre y apellido del cliente *</label>
-       <input id="customerName" required maxlength="120">
+       <div class="pos-label">REGISTROS</div>
+       <h2 style="margin-top:6px">Historial de ventas</h2>
       </div>
-      <div>
-       <label for="customerPhone">Teléfono de contacto *</label>
-       <input id="customerPhone" required maxlength="40" type="tel">
-      </div>
-      <div>
-       <label for="deviceType">Equipo *</label>
-       <input id="deviceType" required maxlength="80">
-      </div>
-      <div>
-       <label for="deviceBrand">Marca</label>
-       <input id="deviceBrand" maxlength="80">
-      </div>
-      <div>
-       <label for="deviceModel">Modelo</label>
-       <input id="deviceModel" maxlength="100">
-      </div>
-      <div>
-       <label for="deviceImei">IMEI o número de serie (opcional)</label>
-       <input id="deviceImei" maxlength="60">
-      </div>
-      <div class="wide">
-       <label for="deviceFault">Falla informada por el cliente *</label>
-       <textarea id="deviceFault" required maxlength="1500" rows="3"></textarea>
-      </div>
-      <div class="wide">
-       <label for="orderNotes">Observaciones y accesorios</label>
-       <textarea id="orderNotes" maxlength="1500" rows="3"></textarea>
-      </div>
+      <button class="btn secondary small" id="refreshSalesBtn" type="button">Actualizar</button>
      </div>
-     <p class="muted">La fecha y hora se registran automáticamente. No ingreses patrones, PIN ni contraseñas del equipo.</p>
-     <button class="btn" id="saveOrderBtn" type="submit">REGISTRAR REPARACIÓN</button>
-     <div id="orderMsg" aria-live="polite"></div>
-    </form>
+     <div class="table-wrap">
+      <table>
+       <thead><tr><th>Fecha</th><th>Total</th><th>Pago</th><th>Estado</th><th>Acción</th></tr></thead>
+       <tbody id="salesBody"><tr><td colspan="5" class="empty">Cargando ventas…</td></tr></tbody>
+      </table>
+     </div>
+    </div>
    </section>
 
-   <section class="panel">
-    <div class="section-head" style="margin-top:0">
-     <h2>Reparaciones</h2>
-     <span class="tag" id="branchTag">Sucursal</span>
-    </div>
-    <div class="filters">
-     <input id="search" type="search" placeholder="Buscar cliente, equipo o modelo">
-     <select id="statusFilter">
-      <option value="">Todos los estados</option>
-      <option>Recibido</option>
-      <option>En diagnóstico</option>
-      <option>Esperando repuesto</option>
-      <option>En reparación</option>
-      <option>Listo</option>
-      <option>Entregado</option>
-     </select>
-    </div>
-    <div class="table-wrap">
-     <table>
-      <thead>
-       <tr><th>Equipo</th><th>Cliente</th><th>Sucursal</th><th>Estado</th><th>Ingreso</th><th>Técnico</th></tr>
-      </thead>
-      <tbody id="ordersBody">
-       <tr><td colspan="6" class="empty">Cargando reparaciones…</td></tr>
-      </tbody>
-     </table>
+   <section id="repairsSection">
+    <div class="panel">
+     <div class="section-head" style="margin-top:0">
+      <h2>Reparaciones de la sucursal</h2>
+      <span class="tag" id="branchTag">Sucursal</span>
+     </div>
+     <div class="filters">
+      <input id="search" type="search" placeholder="Buscar cliente, equipo o modelo">
+      <select id="statusFilter">
+       <option value="">Todos los estados</option>
+       <option>Recibido</option>
+       <option>En diagnóstico</option>
+       <option>Esperando repuesto</option>
+       <option>En reparación</option>
+       <option>Listo</option>
+       <option>Entregado</option>
+      </select>
+     </div>
+     <div class="table-wrap">
+      <table>
+       <thead><tr><th>Equipo</th><th>Cliente</th><th>Sucursal</th><th>Estado</th><th>Ingreso</th><th>Técnico</th></tr></thead>
+       <tbody id="ordersBody"><tr><td colspan="6" class="empty">Cargando reparaciones…</td></tr></tbody>
+      </table>
+     </div>
     </div>
    </section>
   </section>
@@ -525,11 +429,9 @@ function branchName(id){
 async function loadProfile(){
  const {data:{user},error:userError}=await db.auth.getUser();
  if(userError||!user)throw new Error("No se pudo validar la sesión.");
-
  const {data,error}=await db.from("taller_perfiles")
   .select("usuario_id,nombre,rol,sucursal_id,activo")
   .eq("usuario_id",user.id).maybeSingle();
-
  if(error)throw error;
  if(!data||!data.activo)throw new Error("Tu usuario no tiene un perfil activo.");
  if(!["administrador","tecnico"].includes(data.rol))throw new Error("Rol no habilitado.");
@@ -547,7 +449,6 @@ async function loadTechnicians(){
   .select("usuario_id,nombre,sucursal_id,activo")
   .eq("rol","tecnico").order("nombre");
  if(error)throw error;
-
  const rows=data||[];
  if(!rows.length){
   $("techBody").innerHTML='<tr><td colspan="4" class="empty">Todavía no hay técnicos registrados.</td></tr>';
@@ -570,19 +471,16 @@ async function loadOrders(){
  let query=db.from("taller_ordenes")
   .select("id,sucursal_id,cliente_id,tecnico_id,equipo,marca,modelo,estado,created_at")
   .order("created_at",{ascending:false});
-
  if(perfil.rol==="tecnico"){
   if(!perfil.sucursal_id)throw new Error("Tu usuario no tiene sucursal asignada.");
   query=query.eq("sucursal_id",perfil.sucursal_id);
  }
  const {data,error}=await query;
  if(error)throw error;
-
  const orders=data||[];
  const clientIds=[...new Set(orders.map(o=>o.cliente_id).filter(Boolean))];
  const techIds=[...new Set(orders.map(o=>o.tecnico_id).filter(Boolean))];
  let clients=[],techs=[];
-
  if(clientIds.length){
   const r=await db.from("taller_clientes").select("id,nombre").in("id",clientIds);
   if(r.error)throw r.error;
@@ -593,22 +491,18 @@ async function loadOrders(){
   if(r.error)throw r.error;
   techs=r.data||[];
  }
-
  const cm=Object.fromEntries(clients.map(c=>[c.id,c.nombre]));
  const tm=Object.fromEntries(techs.map(t=>[t.usuario_id,t.nombre]));
  const term=$("search").value.trim().toLowerCase();
  const status=$("statusFilter").value;
-
  const filtered=orders.filter(o=>{
   const s=[o.equipo,o.marca,o.modelo,cm[o.cliente_id],branchName(o.sucursal_id),tm[o.tecnico_id]].join(" ").toLowerCase();
   return (!term||s.includes(term))&&(!status||o.estado===status);
  });
-
  $("totalOrders").textContent=orders.length;
  $("pendingOrders").textContent=orders.filter(o=>["Recibido","En diagnóstico","Pendiente"].includes(o.estado)).length;
  $("workingOrders").textContent=orders.filter(o=>["En reparación","Esperando repuesto"].includes(o.estado)).length;
  $("readyOrders").textContent=orders.filter(o=>o.estado==="Listo").length;
-
  if(!filtered.length){
   $("ordersBody").innerHTML='<tr><td colspan="6" class="empty">No hay reparaciones para mostrar.</td></tr>';
   return;
@@ -626,19 +520,13 @@ async function loadOrders(){
 
 async function loadProducts(){
  $("productList").innerHTML='<div class="empty">Cargando productos…</div>';
-
  const {data,error}=await db.from("Productos")
   .select('id,Nombre,Categoria,Marca,Modelo,Precio');
-
  if(error)throw error;
  const rows=data||[];
-
  const {data:stockRows,error:stockError}=await db.from("taller_stock_sucursal")
-  .select("producto_id,cantidad")
-  .eq("sucursal_id",perfil.sucursal_id);
-
+  .select("producto_id,cantidad").eq("sucursal_id",perfil.sucursal_id);
  if(stockError)throw stockError;
-
  const stockMap=Object.fromEntries((stockRows||[]).map(s=>[String(s.producto_id),Number(s.cantidad)]));
  productos=rows.map(p=>({...p,stock:stockMap[String(p.id)]??0}));
  renderProducts();
@@ -658,14 +546,9 @@ function renderProducts(){
    <h3>${esc(p.Nombre)}</h3>
    <div class="product-detail">${esc([p.Marca,p.Modelo].filter(Boolean).join(" "))}</div>
    <div class="price">${money(p.Precio)}</div>
-   <div class="stock ${p.stock>0?"available":"unavailable"}">
-    Stock en sucursal: ${Number(p.stock)}
-   </div>
-   ${p.stock>0
-    ?'<span class="available-badge">DISPONIBLE</span>'
-    :'<span class="unavailable-badge">SIN STOCK</span>'}
-   <button class="btn small" type="button" data-add="${esc(p.id)}"
-    ${p.stock<=0?"disabled":""}>AGREGAR AL CARRITO</button>
+   <div class="stock ${p.stock>0?"available":"unavailable"}">Stock en sucursal: ${Number(p.stock)}</div>
+   ${p.stock>0?'<span class="available-badge">DISPONIBLE</span>':'<span class="unavailable-badge">SIN STOCK</span>'}
+   <button class="btn small" type="button" data-add="${esc(p.id)}" ${p.stock<=0?"disabled":""}>AGREGAR AL CARRITO</button>
   </div>`).join("");
 }
 
@@ -682,8 +565,7 @@ function renderCart(){
     <div class="cart-item-price">${money(item.Precio)} por unidad</div>
     <div class="cart-subtotal">Subtotal: ${money(Number(item.Precio)*item.cantidad)}</div>
    </div>
-   <input type="number" min="1" max="${item.stock}" value="${item.cantidad}"
-    data-qty="${esc(item.id)}" aria-label="Cantidad">
+   <input type="number" min="1" max="${item.stock}" value="${item.cantidad}" data-qty="${esc(item.id)}" aria-label="Cantidad">
    <button class="btn danger small" type="button" data-remove="${esc(item.id)}">Quitar</button>
   </div>`).join("");
  $("cartTotal").textContent=money(cartTotal());
@@ -752,90 +634,52 @@ $("paymentMethod").addEventListener("change",()=>{
 async function finishSale(){
  if(perfil.rol!=="tecnico")throw new Error("Solo el técnico puede registrar ventas.");
  if(!carrito.length)throw new Error("Agregá al menos un producto al carrito.");
-
  const total=cartTotal();
  const recibido=Number($("receivedAmount").value);
- if(!Number.isFinite(recibido)||recibido<total){
-  throw new Error("El monto recibido no puede ser menor al total.");
- }
-
+ if(!Number.isFinite(recibido)||recibido<total)throw new Error("El monto recibido no puede ser menor al total.");
  const btn=$("finishSaleBtn");
- btn.disabled=true;
- btn.textContent="PROCESANDO…";
- message("saleMsg","");
-
+ btn.disabled=true;btn.textContent="PROCESANDO…";message("saleMsg","");
  let saleId=null;
  try{
-  // Revalidar existencias antes de crear la venta.
   await loadProducts();
-
   for(const item of carrito){
    const actual=productos.find(p=>String(p.id)===String(item.id));
-   if(!actual||actual.stock<item.cantidad){
-    throw new Error("Stock insuficiente para "+item.Nombre+". Actualizá el carrito.");
-   }
+   if(!actual||actual.stock<item.cantidad)throw new Error("Stock insuficiente para "+item.Nombre+". Actualizá el carrito.");
   }
-
   const {data:venta,error:ventaError}=await db.from("taller_ventas")
    .insert({
-    sucursal_id:perfil.sucursal_id,
-    vendedor_id:perfil.usuario_id,
-    total:0,
-    monto_recibido:recibido,
-    metodo_pago:$("paymentMethod").value,
-    estado:"abierta"
-   })
-   .select("id").single();
-
+    sucursal_id:perfil.sucursal_id,vendedor_id:perfil.usuario_id,total:0,
+    monto_recibido:recibido,metodo_pago:$("paymentMethod").value,estado:"abierta"
+   }).select("id").single();
   if(ventaError)throw ventaError;
   saleId=venta.id;
-
   for(const item of carrito){
    const {error}=await db.from("taller_ventas_detalle").insert({
-    venta_id:saleId,
-    producto_id:item.id,
-    cantidad:item.cantidad,
-    precio_unitario:Number(item.Precio)
+    venta_id:saleId,producto_id:item.id,cantidad:item.cantidad,precio_unitario:Number(item.Precio)
    });
-   if(error){
-    throw new Error("No se pudo agregar "+item.Nombre+". La venta quedó abierta para revisión. Número: "+saleId+". Detalle: "+error.message);
-   }
+   if(error)throw new Error("No se pudo agregar "+item.Nombre+". La venta quedó abierta para revisión. Número: "+saleId+". Detalle: "+error.message);
   }
-
-  // La función de Supabase valida el importe, revisa el stock
-  // y descuenta las unidades al confirmar la venta.
   const {data:finalizada,error:finalError}=await db.rpc("taller_finalizar_venta",{p_venta:saleId});
   if(finalError)throw finalError;
   if(finalizada!==true)throw new Error("La base de datos no confirmó el cierre de la venta.");
-
-  carrito=[];
-  $("receivedAmount").value="";
-  renderCart();
-  await loadProducts();
-  await loadSales();
+  carrito=[];$("receivedAmount").value="";renderCart();
+  await loadProducts();await loadSales();
   message("saleMsg","Venta registrada correctamente. Número: "+saleId+".");
  }catch(err){
   message("saleMsg",err.message||"No se pudo registrar la venta.",true);
-  if(saleId){
-   message("appMsg","Revisá la venta "+saleId+" antes de volver a intentar. No repitas la operación sin comprobar su estado.",true);
-  }
+  if(saleId)message("appMsg","Revisá la venta "+saleId+" antes de volver a intentar. No repitas la operación sin comprobar su estado.",true);
  }finally{
-  btn.disabled=false;
-  btn.textContent="CONFIRMAR VENTA Y COBRAR";
+  btn.disabled=false;btn.textContent="CONFIRMAR VENTA Y COBRAR";
  }
 }
 
-$("finishSaleBtn").addEventListener("click",()=>{
- finishSale().catch(e=>message("saleMsg",e.message,true));
-});
+$("finishSaleBtn").addEventListener("click",()=>finishSale().catch(e=>message("saleMsg",e.message,true)));
 
 async function loadSales(){
  $("salesBody").innerHTML='<tr><td colspan="5" class="empty">Cargando ventas…</td></tr>';
  const {data,error}=await db.from("taller_ventas")
   .select("id,total,monto_recibido,metodo_pago,estado,created_at")
-  .eq("sucursal_id",perfil.sucursal_id)
-  .order("created_at",{ascending:false});
-
+  .eq("sucursal_id",perfil.sucursal_id).order("created_at",{ascending:false});
  if(error)throw error;
  const rows=data||[];
  if(!rows.length){
@@ -844,13 +688,9 @@ async function loadSales(){
  }
  $("salesBody").innerHTML=rows.map(v=>`
   <tr>
-   <td>${dateText(v.created_at)}</td>
-   <td><strong>${money(v.total)}</strong></td>
-   <td>${esc(v.metodo_pago)}</td>
-   <td><span class="status">${esc(v.estado)}</span></td>
-   <td>${v.estado==="completada"
-    ?`<button class="btn danger small" type="button" data-cancel-sale="${esc(v.id)}">Cancelar</button>`
-    :"—"}</td>
+   <td>${dateText(v.created_at)}</td><td><strong>${money(v.total)}</strong></td>
+   <td>${esc(v.metodo_pago)}</td><td><span class="status">${esc(v.estado)}</span></td>
+   <td>${v.estado==="completada"?`<button class="btn danger small" type="button" data-cancel-sale="${esc(v.id)}">Cancelar</button>`:"—"}</td>
   </tr>`).join("");
 }
 
@@ -859,14 +699,12 @@ $("salesBody").addEventListener("click",async e=>{
  if(!btn)return;
  const id=btn.dataset.cancelSale;
  if(!confirm("¿Confirmás cancelar esta venta? Las unidades vendidas se devolverán al stock de esta sucursal."))return;
-
  btn.disabled=true;
  try{
   const {data,error}=await db.rpc("taller_cancelar_venta",{p_venta:id});
   if(error)throw error;
   if(data!==true)throw new Error("La base de datos no confirmó la cancelación.");
-  await loadSales();
-  await loadProducts();
+  await loadSales();await loadProducts();
   message("appMsg","Venta cancelada. El stock fue devuelto a la sucursal.");
  }catch(err){
   message("appMsg",err.message||"No se pudo cancelar la venta.",true);
@@ -874,25 +712,29 @@ $("salesBody").addEventListener("click",async e=>{
  }
 });
 
-$("refreshSalesBtn").addEventListener("click",()=>{
- loadSales().catch(e=>message("appMsg",e.message,true));
+$("refreshSalesBtn").addEventListener("click",()=>loadSales().catch(e=>message("appMsg",e.message,true)));
+
+/* ABRIR Y CERRAR LOS DOS APARTADOS */
+$("posAccordionBtn").addEventListener("click",()=>{
+ const content=$("posAccordionContent");
+ const opening=content.classList.contains("hidden");
+ content.classList.toggle("hidden",!opening);
+ $("posAccordionBtn").setAttribute("aria-expanded",String(opening));
+ $("posAccordionSymbol").textContent=opening?"−":"+";
 });
 
-function switchTab(tab){
- const pos=tab==="pos";
- $("posSection").classList.toggle("hidden",!pos);
- $("repairsSection").classList.toggle("hidden",pos);
- $("posTab").classList.toggle("active",pos);
- $("repairsTab").classList.toggle("active",!pos);
-}
+$("openNewRepairBtn").addEventListener("click",()=>{
+ $("newOrderPanel").classList.remove("hidden");
+ $("newOrderPanel").scrollIntoView({behavior:"smooth",block:"start"});
+});
 
-$("posTab").addEventListener("click",()=>switchTab("pos"));
-$("repairsTab").addEventListener("click",()=>switchTab("repairs"));
+$("closeNewRepairBtn").addEventListener("click",()=>{
+ $("newOrderPanel").classList.add("hidden");
+});
 
 async function prepareAdmin(){
  $("adminPanel").classList.toggle("hidden",perfil.rol!=="administrador");
  $("techPanel").classList.toggle("hidden",perfil.rol!=="tecnico");
-
  if(perfil.rol==="administrador"){
   $("techBranch").innerHTML='<option value="">Elegir sucursal</option>'+
    sucursales.map(b=>`<option value="${esc(b.id)}">${esc(b.nombre)}</option>`).join("");
@@ -902,7 +744,13 @@ async function prepareAdmin(){
   if(!perfil.sucursal_id)throw new Error("Tu usuario no tiene sucursal asignada.");
   $("posBranch").textContent=branchName(perfil.sucursal_id);
   $("branchTag").textContent=branchName(perfil.sucursal_id);
-  switchTab("pos");
+
+  // Al ingresar, el punto de venta queda cerrado y el formulario oculto.
+  $("posAccordionContent").classList.add("hidden");
+  $("posAccordionBtn").setAttribute("aria-expanded","false");
+  $("posAccordionSymbol").textContent="+";
+  $("newOrderPanel").classList.add("hidden");
+
   await loadProducts();
   await loadSales();
   await loadOrders();
@@ -924,9 +772,7 @@ async function openPanel(){
 $("techForm").addEventListener("submit",async e=>{
  e.preventDefault();
  const btn=$("createTechBtn");
- btn.disabled=true;
- btn.textContent="CREANDO…";
- message("techMsg","");
+ btn.disabled=true;btn.textContent="CREANDO…";message("techMsg","");
  try{
   const selectedBranch=$("techBranch").value.trim();
   const body={
@@ -937,20 +783,16 @@ $("techForm").addEventListener("submit",async e=>{
   };
   if(!selectedBranch)throw new Error("Elegí una sucursal.");
   if(body.password.length<8)throw new Error("La contraseña debe tener al menos 8 caracteres.");
-
   const {data,error}=await db.functions.invoke("taller-crear-tecnico",{body});
   if(error)throw error;
   if(data?.error)throw new Error(data.error);
   if(!data?.success)throw new Error("La función no confirmó la creación del técnico.");
-
-  e.target.reset();
-  await loadTechnicians();
+  e.target.reset();await loadTechnicians();
   message("techMsg","Técnico creado correctamente.");
  }catch(err){
   message("techMsg",err.message||"No se pudo crear el técnico.",true);
  }finally{
-  btn.disabled=false;
-  btn.textContent="CREAR TÉCNICO";
+  btn.disabled=false;btn.textContent="CREAR TÉCNICO";
  }
 });
 
@@ -963,10 +805,8 @@ $("techBody").addEventListener("click",async e=>{
  if(!confirm(nextActive?"¿Activar este técnico?":"¿Desactivar este técnico?"))return;
  btn.disabled=true;
  try{
-  const {error}=await db.from("taller_perfiles")
-   .update({activo:nextActive})
-   .eq("usuario_id",userId)
-   .eq("rol","tecnico");
+  const {error}=await db.from("taller_perfiles").update({activo:nextActive})
+   .eq("usuario_id",userId).eq("rol","tecnico");
   if(error)throw error;
   await loadTechnicians();
   message("appMsg",nextActive?"Técnico activado.":"Técnico desactivado.");
@@ -984,12 +824,9 @@ $("orderForm").addEventListener("submit",async e=>{
   return;
  }
  const btn=$("saveOrderBtn");
- btn.disabled=true;
- btn.textContent="GUARDANDO…";
- message("orderMsg","");
+ btn.disabled=true;btn.textContent="GUARDANDO…";message("orderMsg","");
  try{
   if(!perfil.sucursal_id)throw new Error("Tu usuario no tiene sucursal asignada.");
-
   const {data:client,error:clientError}=await db.from("taller_clientes")
    .insert({
     sucursal_id:perfil.sucursal_id,
@@ -997,11 +834,8 @@ $("orderForm").addEventListener("submit",async e=>{
     telefono:$("customerPhone").value.trim()
    }).select("id").single();
   if(clientError)throw clientError;
-
   const payload={
-   sucursal_id:perfil.sucursal_id,
-   cliente_id:client.id,
-   tecnico_id:perfil.usuario_id,
+   sucursal_id:perfil.sucursal_id,cliente_id:client.id,tecnico_id:perfil.usuario_id,
    equipo:$("deviceType").value.trim(),
    marca:$("deviceBrand").value.trim()||null,
    modelo:$("deviceModel").value.trim()||null,
@@ -1010,28 +844,21 @@ $("orderForm").addEventListener("submit",async e=>{
    observaciones:$("orderNotes").value.trim()||null,
    estado:"Recibido"
   };
-
   const {data:order,error:orderError}=await db.from("taller_ordenes")
    .insert(payload).select("id").single();
   if(orderError)throw orderError;
-
   const {error:historyError}=await db.from("taller_historial").insert({
-   orden_id:order.id,
-   usuario_id:perfil.usuario_id,
+   orden_id:order.id,usuario_id:perfil.usuario_id,
    descripcion:"Reparación ingresada al taller."
   });
-
   e.target.reset();
   await loadOrders();
   message("orderMsg","Reparación registrada correctamente. Número interno: "+order.id+".");
-  if(historyError){
-   message("appMsg","La reparación se guardó, pero no se pudo registrar el historial.",true);
-  }
+  if(historyError)message("appMsg","La reparación se guardó, pero no se pudo registrar el historial.",true);
  }catch(err){
   message("orderMsg",err.message||"No se pudo registrar la reparación.",true);
  }finally{
-  btn.disabled=false;
-  btn.textContent="REGISTRAR REPARACIÓN";
+  btn.disabled=false;btn.textContent="REGISTRAR REPARACIÓN";
  }
 });
 
@@ -1039,32 +866,24 @@ $("orderForm").addEventListener("submit",async e=>{
 $("loginForm").addEventListener("submit",async e=>{
  e.preventDefault();
  const btn=$("loginBtn");
- btn.disabled=true;
- btn.textContent="INGRESANDO…";
- message("loginMsg","");
+ btn.disabled=true;btn.textContent="INGRESANDO…";message("loginMsg","");
  try{
   const {error}=await db.auth.signInWithPassword({
-   email:$("email").value.trim(),
-   password:$("password").value
+   email:$("email").value.trim(),password:$("password").value
   });
   if(error)throw error;
   await openPanel();
  }catch(err){
   message("loginMsg",err.message||"No se pudo iniciar sesión.",true);
-  await db.auth.signOut();
-  showLogin();
+  await db.auth.signOut();showLogin();
  }finally{
-  btn.disabled=false;
-  btn.textContent="INGRESAR";
+  btn.disabled=false;btn.textContent="INGRESAR";
  }
 });
 
 $("logoutBtn").addEventListener("click",async()=>{
  await db.auth.signOut();
- perfil=null;
- carrito=[];
- showLogin();
- $("password").value="";
+ perfil=null;carrito=[];showLogin();$("password").value="";
 });
 
 $("reloadBtn").addEventListener("click",async()=>{
@@ -1073,9 +892,7 @@ $("reloadBtn").addEventListener("click",async()=>{
   await loadBranches();
   if(perfil.rol==="administrador")await loadTechnicians();
   else{
-   await loadProducts();
-   await loadSales();
-   await loadOrders();
+   await loadProducts();await loadSales();await loadOrders();
   }
   message("appMsg","Información actualizada.");
  }catch(err){
@@ -1083,12 +900,8 @@ $("reloadBtn").addEventListener("click",async()=>{
  }
 });
 
-$("search").addEventListener("input",()=>{
- loadOrders().catch(e=>message("appMsg",e.message,true));
-});
-$("statusFilter").addEventListener("change",()=>{
- loadOrders().catch(e=>message("appMsg",e.message,true));
-});
+$("search").addEventListener("input",()=>loadOrders().catch(e=>message("appMsg",e.message,true)));
+$("statusFilter").addEventListener("change",()=>loadOrders().catch(e=>message("appMsg",e.message,true)));
 
 // RECUPERAR SESIÓN
 (async()=>{
@@ -1096,10 +909,10 @@ $("statusFilter").addEventListener("change",()=>{
   const {data:{session}}=await db.auth.getSession();
   if(session)await openPanel();
  }catch(err){
-  showLogin();
-  message("loginMsg",err.message||"No se pudo abrir el panel.",true);
+  showLogin();message("loginMsg",err.message||"No se pudo abrir el panel.",true);
  }
 })();
 </script>
 </body>
 </html>
+
