@@ -1,12 +1,10 @@
-
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Taller Cocodroid | Panel</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <style>
 :root{
  --bg:#05090c;--panel:#0b151b;--cyan:#00e5ff;
@@ -429,11 +427,28 @@ footer{text-align:center;color:#58717a;font-size:11px;padding:24px}
 </div>
 
 <script>
+(function(){
+"use strict";
+
+const $=id=>document.getElementById(id);
+
+function showFatalError(text){
+ const el=$("loginMsg");
+ if(el){
+  el.className="notice error";
+  el.textContent=text;
+ }
+}
+
+if(!window.supabase || typeof window.supabase.createClient!=="function"){
+ showFatalError("No se pudo cargar el servicio de conexión. Revisá tu conexión a internet y recargá la página.");
+ return;
+}
+
 const SUPABASE_URL="https://eyqnkoyrfncigauuuqpu.supabase.co";
 const SUPABASE_KEY="sb_publishable_0ibwE-QWaPsjmO7EqJu3Iw_dcgSUpnb";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-const $=id=>document.getElementById(id);
 let perfil=null;
 let sucursales=[];
 let productos=[];
@@ -1060,6 +1075,8 @@ $("statusFilter").addEventListener("change",()=>{
   showLogin();
   message("loginMsg",err.message||"No se pudo abrir el panel.",true);
  }
+})();
+
 })();
 </script>
 </body>
