@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -89,8 +88,6 @@ footer{text-align:center;color:#58717a;font-size:11px;padding:24px}
  display:inline-block;color:#ff9cab;background:#30151e;
  border:1px solid #713044;border-radius:20px;padding:5px 8px;font-size:10px;font-weight:800
 }
-
-/* PUNTO DE VENTA UNIFICADO */
 .pos-panel{border-color:#18505a;box-shadow:0 0 28px #00e5ff0c}
 .search-box{position:relative;margin-top:8px}
 .search-box input{padding:15px;font-size:14px}
@@ -214,7 +211,6 @@ footer{text-align:center;color:#58717a;font-size:11px;padding:24px}
   </div>
 
   <section id="posSection">
-   <!-- PUNTO DE VENTA Y CARRITO EN UNA SOLA SECCIÓN -->
    <div class="panel pos-panel">
     <div class="pos-heading">
      <div>
@@ -782,6 +778,9 @@ $("orderForm").addEventListener("submit",async e=>{
   btn.disabled=false;btn.textContent="REGISTRAR REPARACIÓN";
  }
 });
+
+// PRUEBA: COMPROBAR SI EL JAVASCRIPT LLEGA AL LOGIN
+alert("EL JAVASCRIPT LLEGÓ AL LOGIN");
 
 // INGRESO: CONSERVADO DEL CÓDIGO QUE YA FUNCIONABA
 $("loginForm").addEventListener("submit",async e=>{
