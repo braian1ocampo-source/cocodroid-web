@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -7,32 +8,48 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{
- --bg:#05090c;--panel:#0b151b;--cyan:#00e5ff;
- --text:#f4fbff;--muted:#91a8b2;--line:#17343d;
- --red:#ff647c;--green:#31d69a
+ --bg:#05090c;
+ --panel:#0b151b;
+ --cyan:#00e5ff;
+ --text:#f4fbff;
+ --muted:#91a8b2;
+ --line:#17343d;
+ --red:#ff647c;
+ --green:#31d69a;
+ --pink:#ff48a0;
 }
 *{box-sizing:border-box}
 body{
- margin:0;background:radial-gradient(ellipse at top,#09202a 0%,var(--bg) 48%);
- color:var(--text);font-family:Arial,sans-serif;min-height:100vh
+ margin:0;
+ background:radial-gradient(ellipse at top,#09202a 0%,var(--bg) 48%);
+ color:var(--text);
+ font-family:Arial,sans-serif;
+ min-height:100vh;
 }
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 .wrap{max-width:1180px;margin:auto;padding:22px}
-header{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:24px}
+header{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:14px;margin-bottom:24px
+}
 .brand{display:flex;align-items:center;gap:12px}
 .logo{
- width:46px;height:46px;border:1px solid var(--cyan);border-radius:14px;
- display:grid;place-items:center;color:var(--cyan);font-size:25px;
- font-weight:900;box-shadow:0 0 18px #00e5ff35
+ width:46px;height:46px;border:1px solid var(--cyan);
+ border-radius:14px;display:grid;place-items:center;
+ color:var(--cyan);font-size:25px;font-weight:900;
+ box-shadow:0 0 18px #00e5ff35
 }
 h1{font-size:22px;margin:0;letter-spacing:1px}
 .sub{font-size:12px;color:var(--muted);margin-top:4px}
-.tag{border:1px solid #087d8c;color:var(--cyan);padding:7px 11px;border-radius:30px;font-size:11px}
+.tag{
+ border:1px solid #087d8c;color:var(--cyan);
+ padding:7px 11px;border-radius:30px;font-size:11px
+}
 .panel{
  background:linear-gradient(145deg,#0d1a20,#081116);
- border:1px solid var(--line);border-radius:18px;padding:20px;
- box-shadow:0 10px 30px #0005;margin-bottom:16px
+ border:1px solid var(--line);border-radius:18px;
+ padding:20px;box-shadow:0 10px 30px #0005;margin-bottom:16px
 }
 .login{max-width:430px;margin:8vh auto}
 h2{margin:0 0 8px;font-size:21px}
@@ -54,13 +71,23 @@ input:focus,select:focus,textarea:focus{border-color:var(--cyan)}
 .full{width:100%;margin-top:18px}
 .top-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .hidden{display:none!important}
-.notice{padding:11px 13px;border-radius:10px;margin-top:13px;font-size:13px;background:#10252b;border:1px solid #20505a;color:#c8f8ff}
+.notice{
+ padding:11px 13px;border-radius:10px;margin-top:13px;
+ font-size:13px;background:#10252b;border:1px solid #20505a;
+ color:#c8f8ff;overflow-wrap:anywhere
+}
 .notice.error{background:#2a1119;border-color:#6b2939;color:#ffc0ca}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:18px 0}
+.grid{
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:13px;margin:18px 0
+}
 .stat{background:#0a171d;border:1px solid var(--line);border-radius:14px;padding:16px}
 .stat strong{display:block;font-size:27px;color:var(--cyan);margin-top:7px}
 .stat span{font-size:12px;color:var(--muted)}
-.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:25px 0 12px}
+.section-head{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:12px;margin:25px 0 12px
+}
 .section-head h2{font-size:17px;margin:0}
 .filters{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}
 .filters input,.filters select{max-width:260px}
@@ -69,7 +96,10 @@ table{width:100%;border-collapse:collapse;min-width:680px}
 th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #183039;font-size:13px}
 th{color:var(--muted);font-weight:600}
 td{color:#eaf8fb}
-.status{display:inline-block;padding:5px 8px;border-radius:20px;background:#15343b;color:#8cf3ff;font-size:11px}
+.status{
+ display:inline-block;padding:5px 8px;border-radius:20px;
+ background:#15343b;color:#8cf3ff;font-size:11px
+}
 .empty{text-align:center;padding:28px;color:var(--muted);font-size:13px}
 footer{text-align:center;color:#58717a;font-size:11px;padding:24px}
 .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
@@ -79,27 +109,94 @@ footer{text-align:center;color:#58717a;font-size:11px;padding:24px}
  background:#13262e;border:1px solid #24505a;color:#dffaff;
  border-radius:10px;padding:12px 16px;font-weight:800
 }
-.tab.active{background:var(--cyan);color:#001216;border-color:var(--cyan)}
-.product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.product{
- border:1px solid var(--line);background:#09151b;border-radius:13px;padding:14px
+.tab.active{
+ background:var(--cyan);color:#001216;border-color:var(--cyan);
+ box-shadow:0 0 18px #00e5ff35
 }
-.product h3{font-size:15px;margin:0 0 7px}
-.product .price{font-size:20px;color:var(--cyan);font-weight:800;margin:10px 0}
-.product .stock{font-size:12px;color:var(--muted)}
-.cart-line{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
-.cart-line input{width:75px}
-.total{font-size:24px;color:var(--cyan);font-weight:900}
+.pos-heading{
+ display:flex;align-items:center;justify-content:space-between;
+ flex-wrap:wrap;gap:12px
+}
+.pos-label{
+ color:var(--cyan);font-size:11px;font-weight:800;
+ letter-spacing:1px
+}
+.search-box{position:relative}
+.search-box input{padding:14px 15px;font-size:14px}
+.product-grid{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:12px
+}
+.product{
+ border:1px solid var(--line);
+ background:linear-gradient(145deg,#0b1b22,#081116);
+ border-radius:15px;padding:15px;
+ display:flex;flex-direction:column;gap:7px;
+ min-width:0
+}
+.product h3{font-size:15px;margin:0;overflow-wrap:anywhere}
+.product .product-detail{font-size:12px;color:var(--muted);min-height:16px}
+.product .price{font-size:21px;color:var(--cyan);font-weight:900;margin:5px 0}
+.product .stock{font-size:12px;color:var(--muted);margin-bottom:5px}
+.product .stock.available{color:var(--green)}
+.product .stock.unavailable{color:var(--red)}
+.product button{margin-top:auto;width:100%}
+.cart-panel{
+ border:1px solid #18505a;
+ box-shadow:0 0 24px #00e5ff0c
+}
+.cart-line{
+ display:grid;grid-template-columns:minmax(0,1fr) 85px 75px;
+ gap:10px;align-items:center;padding:13px 0;
+ border-bottom:1px solid var(--line)
+}
+.cart-line input{width:85px;text-align:center;padding:10px}
+.cart-item-name{font-weight:800;font-size:13px;overflow-wrap:anywhere}
+.cart-item-price{font-size:12px;color:var(--muted);margin-top:5px}
+.cart-subtotal{font-size:12px;color:var(--cyan);margin-top:4px}
+.cart-summary{
+ background:#061015;border:1px solid #17414a;
+ border-radius:14px;padding:16px;margin-top:16px
+}
+.total{font-size:28px;color:var(--cyan);font-weight:900}
+.payment-box{
+ background:#091820;border:1px solid var(--line);
+ border-radius:14px;padding:14px;margin-top:14px
+}
+.payment-note{
+ color:var(--muted);font-size:12px;line-height:1.5;margin-top:9px
+}
+.checkout-btn{
+ width:100%;padding:16px;font-size:14px;
+ margin-top:16px;box-shadow:0 0 20px #00e5ff24
+}
+.available-badge{
+ display:inline-block;color:var(--green);background:#0b2a22;
+ border:1px solid #175a43;border-radius:20px;
+ padding:5px 8px;font-size:10px;font-weight:800
+}
+.unavailable-badge{
+ display:inline-block;color:#ff9cab;background:#30151e;
+ border:1px solid #713044;border-radius:20px;
+ padding:5px 8px;font-size:10px;font-weight:800
+}
 @media(max-width:760px){
- .wrap{padding:15px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .panel{padding:15px}header{align-items:flex-start}
- .top-actions{justify-content:flex-end}.tag{display:none}
- .form-grid{grid-template-columns:1fr}.form-grid .wide{grid-column:auto}
+ .wrap{padding:15px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .panel{padding:15px}
+ header{align-items:flex-start}
+ .top-actions{justify-content:flex-end}
+ .tag{display:none}
+ .form-grid{grid-template-columns:1fr}
+ .form-grid .wide{grid-column:auto}
  .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:430px){
  .product-grid{grid-template-columns:1fr}
- .cart-line{grid-template-columns:1fr 1fr}
+ .cart-line{grid-template-columns:minmax(0,1fr) 70px 65px;gap:7px}
+ .cart-line input{width:70px}
+ .total{font-size:25px}
+ .tab{flex:1;padding:12px 8px;font-size:11px}
 }
 </style>
 </head>
@@ -209,58 +306,76 @@ footer{text-align:center;color:#58717a;font-size:11px;padding:24px}
 
   <section id="posSection">
    <div class="panel">
-    <div class="section-head" style="margin-top:0">
+    <div class="pos-heading">
      <div>
-      <h2>Punto de venta</h2>
+      <div class="pos-label">COCODROID · VENTAS</div>
+      <h2 style="margin-top:6px">Punto de venta</h2>
       <div class="muted">Sucursal: <strong id="posBranch"></strong></div>
      </div>
-     <span class="tag">VENTAS</span>
+     <span class="available-badge">SISTEMA ACTIVO</span>
     </div>
 
-    <label for="productSearch">Buscar producto por nombre, marca o modelo</label>
-    <input id="productSearch" type="search" placeholder="Escribí el nombre del producto…">
+    <label for="productSearch">Buscar producto</label>
+    <div class="search-box">
+     <input id="productSearch" type="search" placeholder="Nombre, marca, categoría o modelo…">
+    </div>
 
-    <div id="productList" class="product-grid" style="margin-top:14px">
+    <div id="productList" class="product-grid" style="margin-top:16px">
      <div class="empty">Cargando productos…</div>
     </div>
    </div>
 
-   <div class="panel">
-    <h2>Carrito de venta</h2>
-    <div id="cartList" class="muted">Todavía no agregaste productos.</div>
+   <div class="panel cart-panel">
+    <div class="pos-label">OPERACIÓN ACTUAL</div>
+    <h2 style="margin-top:7px">Carrito de venta</h2>
+    <div class="muted">Revisá los productos y las cantidades antes de cobrar.</div>
 
-    <div class="section-head">
-     <div>
-      <div class="muted">Total de la venta</div>
-      <div class="total" id="cartTotal">$0</div>
+    <div id="cartList" style="margin-top:12px">
+     <div class="empty">Todavía no agregaste productos.</div>
+    </div>
+
+    <div class="cart-summary">
+     <div class="muted">TOTAL A COBRAR</div>
+     <div class="total" id="cartTotal">$0</div>
+    </div>
+
+    <div class="payment-box">
+     <h2 style="font-size:16px">Forma de pago</h2>
+     <div class="form-grid">
+      <div>
+       <label for="paymentMethod">Método de pago *</label>
+       <select id="paymentMethod">
+        <option value="Efectivo">Efectivo</option>
+        <option value="Transferencia">Transferencia</option>
+        <option value="Débito">Tarjeta de débito</option>
+        <option value="Crédito">Tarjeta de crédito</option>
+        <option value="QR">QR</option>
+        <option value="Otro">Otro</option>
+       </select>
+      </div>
+      <div>
+       <label for="receivedAmount">Monto recibido *</label>
+       <input id="receivedAmount" type="number" min="0" step="0.01" placeholder="0">
+      </div>
+     </div>
+     <div id="paymentNote" class="payment-note">
+      Ingresá el importe recibido para registrar el cobro.
      </div>
     </div>
 
-    <div class="form-grid">
-     <div>
-      <label for="paymentMethod">Método de pago *</label>
-      <select id="paymentMethod">
-       <option value="Efectivo">Efectivo</option>
-       <option value="Transferencia">Transferencia</option>
-       <option value="Débito">Débito</option>
-       <option value="Crédito">Crédito</option>
-       <option value="Otro">Otro</option>
-      </select>
-     </div>
-     <div>
-      <label for="receivedAmount">Monto recibido *</label>
-      <input id="receivedAmount" type="number" min="0" step="0.01" placeholder="0">
-     </div>
-    </div>
-
-    <button class="btn full" id="finishSaleBtn" type="button">REGISTRAR Y COBRAR VENTA</button>
+    <button class="btn checkout-btn" id="finishSaleBtn" type="button">
+     CONFIRMAR VENTA Y COBRAR
+    </button>
     <div id="saleMsg" aria-live="polite"></div>
    </div>
 
    <div class="panel">
     <div class="section-head" style="margin-top:0">
-     <h2>Historial de ventas</h2>
-     <button class="btn secondary small" id="refreshSalesBtn" type="button">Actualizar ventas</button>
+     <div>
+      <div class="pos-label">REGISTROS</div>
+      <h2 style="margin-top:6px">Historial de ventas</h2>
+     </div>
+     <button class="btn secondary small" id="refreshSalesBtn" type="button">Actualizar</button>
     </div>
     <div class="table-wrap">
      <table>
@@ -540,29 +655,37 @@ function renderProducts(){
  $("productList").innerHTML=rows.map(p=>`
   <div class="product">
    <h3>${esc(p.Nombre)}</h3>
-   <div class="muted">${esc([p.Marca,p.Modelo].filter(Boolean).join(" "))}</div>
+   <div class="product-detail">${esc([p.Marca,p.Modelo].filter(Boolean).join(" "))}</div>
    <div class="price">${money(p.Precio)}</div>
-   <div class="stock">Stock en sucursal: ${Number(p.stock)}</div>
+   <div class="stock ${p.stock>0?"available":"unavailable"}">
+    Stock en sucursal: ${Number(p.stock)}
+   </div>
+   ${p.stock>0
+    ?'<span class="available-badge">DISPONIBLE</span>'
+    :'<span class="unavailable-badge">SIN STOCK</span>'}
    <button class="btn small" type="button" data-add="${esc(p.id)}"
-    ${p.stock<=0?"disabled":""}>AGREGAR</button>
+    ${p.stock<=0?"disabled":""}>AGREGAR AL CARRITO</button>
   </div>`).join("");
 }
 
 function renderCart(){
  if(!carrito.length){
-  $("cartList").innerHTML='<div class="muted">Todavía no agregaste productos.</div>';
+  $("cartList").innerHTML='<div class="empty">Todavía no agregaste productos.</div>';
   $("cartTotal").textContent=money(0);
   return;
  }
  $("cartList").innerHTML=carrito.map(item=>`
   <div class="cart-line">
-   <div><strong>${esc(item.Nombre)}</strong><div class="muted">${money(item.Precio)} c/u</div></div>
+   <div>
+    <div class="cart-item-name">${esc(item.Nombre)}</div>
+    <div class="cart-item-price">${money(item.Precio)} por unidad</div>
+    <div class="cart-subtotal">Subtotal: ${money(Number(item.Precio)*item.cantidad)}</div>
+   </div>
    <input type="number" min="1" max="${item.stock}" value="${item.cantidad}"
     data-qty="${esc(item.id)}" aria-label="Cantidad">
    <button class="btn danger small" type="button" data-remove="${esc(item.id)}">Quitar</button>
   </div>`).join("");
- const total=carrito.reduce((s,p)=>s+Number(p.Precio)*p.cantidad,0);
- $("cartTotal").textContent=money(total);
+ $("cartTotal").textContent=money(cartTotal());
 }
 
 function cartTotal(){
@@ -613,9 +736,22 @@ $("cartList").addEventListener("change",e=>{
 
 $("productSearch").addEventListener("input",renderProducts);
 
+$("paymentMethod").addEventListener("change",()=>{
+ const method=$("paymentMethod").value;
+ const note=$("paymentNote");
+ if(method==="QR"){
+  note.textContent="Pago por QR seleccionado. Esta opción registra el medio de pago, pero todavía no genera un QR ni verifica automáticamente el cobro.";
+ }else if(method==="Efectivo"){
+  note.textContent="Ingresá el importe recibido en efectivo. El sistema controla que alcance para cubrir el total.";
+ }else{
+  note.textContent="Ingresá el importe recibido para registrar el cobro. La verificación automática del pago todavía no está conectada.";
+ }
+});
+
 async function finishSale(){
  if(perfil.rol!=="tecnico")throw new Error("Solo el técnico puede registrar ventas.");
  if(!carrito.length)throw new Error("Agregá al menos un producto al carrito.");
+
  const total=cartTotal();
  const recibido=Number($("receivedAmount").value);
  if(!Number.isFinite(recibido)||recibido<total){
@@ -629,6 +765,16 @@ async function finishSale(){
 
  let saleId=null;
  try{
+  // Revalidar existencias antes de crear la venta.
+  await loadProducts();
+
+  for(const item of carrito){
+   const actual=productos.find(p=>String(p.id)===String(item.id));
+   if(!actual||actual.stock<item.cantidad){
+    throw new Error("Stock insuficiente para "+item.Nombre+". Actualizá el carrito.");
+   }
+  }
+
   const {data:venta,error:ventaError}=await db.from("taller_ventas")
    .insert({
     sucursal_id:perfil.sucursal_id,
@@ -651,18 +797,12 @@ async function finishSale(){
     precio_unitario:Number(item.Precio)
    });
    if(error){
-    throw new Error("No se pudo agregar "+item.Nombre+". La venta quedó pendiente de revisión. Número: "+saleId+". Detalle: "+error.message);
+    throw new Error("No se pudo agregar "+item.Nombre+". La venta quedó abierta para revisión. Número: "+saleId+". Detalle: "+error.message);
    }
   }
 
-  const {error:updateError}=await db.from("taller_ventas")
-   .update({
-    monto_recibido:recibido,
-    metodo_pago:$("paymentMethod").value
-   }).eq("id",saleId);
-
-  if(updateError)throw updateError;
-
+  // La función de Supabase valida el importe, revisa el stock
+  // y descuenta las unidades al confirmar la venta.
   const {data:finalizada,error:finalError}=await db.rpc("taller_finalizar_venta",{p_venta:saleId});
   if(finalError)throw finalError;
   if(finalizada!==true)throw new Error("La base de datos no confirmó el cierre de la venta.");
@@ -676,11 +816,11 @@ async function finishSale(){
  }catch(err){
   message("saleMsg",err.message||"No se pudo registrar la venta.",true);
   if(saleId){
-   message("appMsg","Revisá la venta "+saleId+" antes de volver a intentar. Si quedó abierta, no repitas la operación.",true);
+   message("appMsg","Revisá la venta "+saleId+" antes de volver a intentar. No repitas la operación sin comprobar su estado.",true);
   }
  }finally{
   btn.disabled=false;
-  btn.textContent="REGISTRAR Y COBRAR VENTA";
+  btn.textContent="CONFIRMAR VENTA Y COBRAR";
  }
 }
 
