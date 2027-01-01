@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -180,7 +179,7 @@ footer{text-align:center;color:#876477;font-size:11px;padding:24px}
    <div class="panel cart-panel">
     <div class="pos-label">OPERACIÓN ACTUAL</div>
     <h2 style="margin-top:7px">Carrito de venta</h2>
-    <div class="muted">Revisá los productos y las cantidades antes de cobrar.</div>
+    <div class="muted">Agregá productos para vender o reparaciones listas para retirar. Todo se cobra desde acá.</div>
     <div class="cart-products">
      <div class="cart-products-title">PRODUCTOS</div>
      <div id="cartList" style="margin-top:10px"><div class="empty">No hay productos agregados.</div></div>
@@ -254,24 +253,15 @@ footer{text-align:center;color:#876477;font-size:11px;padding:24px}
      <div id="productList" class="product-grid" style="margin-top:16px"><div class="empty">Cargando productos…</div></div>
     </div>
 
-    <!-- CATÁLOGO INDEPENDIENTE DE REPARACIONES LISTAS -->
     <div class="panel">
      <div class="section-head" style="margin-top:0">
       <div><div class="pos-label">TALLER · ENTREGA Y COBRO</div><h2 style="margin-top:6px">Reparaciones listas para entregar</h2>
-       <div class="muted">Buscá por nombre del cliente. Estas reparaciones no descuentan stock.</div>
+       <div class="muted">Buscá por nombre o teléfono del cliente y agregá la reparación al carrito para cobrarla.</div>
       </div>
       <button class="btn secondary small" id="refreshReadyBtn" type="button">Actualizar</button>
      </div>
-     <label for="readySearch">Buscar reparación por nombre del cliente</label>
-     <input id="readySearch" type="search" placeholder="Nombre del cliente, equipo o modelo…">
-     <div class="form-grid">
-      <div><label for="readyPaymentMethod">Medio de pago al retirar</label>
-       <select id="readyPaymentMethod">
-        <option>Efectivo</option><option>Transferencia</option><option>Débito</option>
-        <option>Crédito</option><option>QR</option><option>Otro</option>
-       </select>
-      </div>
-     </div>
+     <label for="readySearch">Buscar reparación por nombre del cliente o teléfono</label>
+     <input id="readySearch" type="search" placeholder="Nombre, teléfono, equipo o modelo…">
      <div id="readyRepairsList" class="catalog-grid">
       <div class="empty">Cargando reparaciones listas…</div>
      </div>
@@ -326,7 +316,7 @@ footer{text-align:center;color:#876477;font-size:11px;padding:24px}
       <div><label for="repairBudget">Presupuesto total de reparación ($)</label><input id="repairBudget" type="number" min="0" step="0.01"></div>
       <div class="wide"><label for="repairDiagnosis">Diagnóstico y trabajo realizado</label><textarea id="repairDiagnosis" rows="4" maxlength="3000" placeholder="Anotá qué se revisó, qué reparación se hizo y si el equipo quedó funcionando…"></textarea></div>
      </div>
-     <p class="muted">Cuando el equipo esté reparado, elegí el estado LISTO y guardá. Recién entonces aparecerá en el catálogo para cobrar cuando el cliente venga a retirarlo.</p>
+     <p class="muted">Cuando el equipo esté reparado, elegí el estado LISTO y guardá. Recién entonces aparecerá en el catálogo para agregar al carrito.</p>
      <button class="btn full" id="saveRepairStatus" type="button">GUARDAR ESTADO Y PRESUPUESTO</button>
      <div id="repairSaveMsg" aria-live="polite"></div>
     </section>
@@ -382,7 +372,6 @@ async function loadTechnicians(){
  </tr>`).join("");
 }
 
-// CARGAR REPARACIONES DE LA SUCURSAL
 async function loadOrders(){
  $("ordersBody").innerHTML='<tr><td colspan="7" class="empty">Cargando reparaciones…</td></tr>';
  let query=db.from("taller_ordenes")
@@ -426,7 +415,6 @@ async function loadOrders(){
  </tr>`).join("");
 }
 
-// PRODUCTOS FÍSICOS
 async function loadProducts(){
  $("productList").innerHTML='<div class="empty">Cargando productos…</div>';
  const {data,error}=await db.from("Productos").select('id,Nombre,Categoria,Marca,Modelo,Precio');
@@ -450,39 +438,73 @@ function renderProducts(){
   <button class="btn small" type="button" data-add="${esc(p.id)}" ${p.stock<=0?"disabled":""}>AGREGAR AL CARRITO</button>
  </div>`).join("");
 }
+
+function cartTotal(){
+ return carrito.reduce((s,p)=>s+Number(p.Precio||0)*(p.tipo==="reparacion"?1:p.cantidad),0);
+}
 function renderCart(){
  const cartList=$("cartList");
- if(!carrito.length){cartList.innerHTML='<div class="empty">No hay productos agregados.</div>';$("cartTotal").textContent=money(0);return;}
- cartList.innerHTML=carrito.map((item,index)=>`<div class="cart-line">
-  <div><div class="cart-item-name">${index+1}. ${esc(item.Nombre)}</div>
-  <div class="cart-item-price">Código de producto: ${esc(item.id)}</div>
-  <div class="cart-subtotal">${item.cantidad} unidad(es) · ${money(Number(item.Precio)*item.cantidad)}</div></div>
-  <input type="number" min="1" max="${item.stock}" value="${item.cantidad}" data-qty="${esc(item.id)}" aria-label="Cantidad">
-  <button class="btn danger small" type="button" data-remove="${esc(item.id)}">Quitar</button>
- </div>`).join("");
+ if(!carrito.length){
+  cartList.innerHTML='<div class="empty">No hay productos agregados.</div>';
+  $("cartTotal").textContent=money(0);return;
+ }
+ cartList.innerHTML=carrito.map((item,index)=>{
+  if(item.tipo==="reparacion"){
+   return `<div class="cart-line">
+    <div>
+     <div class="cart-item-name">${index+1}. RETIRO: ${esc(item.clienteNombre)}</div>
+     <div class="cart-item-price">${esc(item.equipoNombre)}</div>
+     <div class="cart-subtotal">Reparación · ${money(item.Precio)}</div>
+    </div>
+    <div style="font-size:12px;color:var(--muted);text-align:center">1 unidad</div>
+    <button class="btn danger small" type="button" data-remove="${esc(item.cartKey)}">Quitar</button>
+   </div>`;
+  }
+  return `<div class="cart-line">
+   <div>
+    <div class="cart-item-name">${index+1}. ${esc(item.Nombre)}</div>
+    <div class="cart-item-price">Código de producto: ${esc(item.id)}</div>
+    <div class="cart-subtotal">${item.cantidad} unidad(es) · ${money(Number(item.Precio)*item.cantidad)}</div>
+   </div>
+   <input type="number" min="1" max="${item.stock}" value="${item.cantidad}" data-qty="${esc(item.id)}" aria-label="Cantidad">
+   <button class="btn danger small" type="button" data-remove="${esc(item.cartKey)}">Quitar</button>
+  </div>`;
+ }).join("");
  $("cartTotal").textContent=money(cartTotal());
 }
-function cartTotal(){return carrito.reduce((s,p)=>s+Number(p.Precio)*p.cantidad,0);}
 
 $("productList").addEventListener("click",e=>{
  const btn=e.target.closest("[data-add]");if(!btn)return;
  const p=productos.find(x=>String(x.id)===btn.dataset.add);if(!p)return;
- const existing=carrito.find(x=>String(x.id)===String(p.id));
- if(existing){if(existing.cantidad>=p.stock){message("saleMsg","No hay más unidades disponibles en el stock de esta sucursal.",true);return;}existing.cantidad++;}
- else{if(p.stock<=0)return;carrito.push({...p,cantidad:1});}
+ const existing=carrito.find(x=>x.tipo==="producto"&&String(x.id)===String(p.id));
+ if(existing){
+  if(existing.cantidad>=p.stock){message("saleMsg","No hay más unidades disponibles en el stock de esta sucursal.",true);return;}
+  existing.cantidad++;
+ }else{
+  if(p.stock<=0)return;
+  carrito.push({...p,tipo:"producto",cartKey:"producto:"+p.id,cantidad:1});
+ }
  message("saleMsg","");renderCart();
 });
+
 $("cartList").addEventListener("click",e=>{
  const btn=e.target.closest("[data-remove]");if(!btn)return;
- carrito=carrito.filter(p=>String(p.id)!==btn.dataset.remove);renderCart();
+ carrito=carrito.filter(p=>String(p.cartKey)!==btn.dataset.remove);
+ renderCart();
 });
+
 $("cartList").addEventListener("change",e=>{
  const input=e.target.closest("[data-qty]");if(!input)return;
- const item=carrito.find(p=>String(p.id)===input.dataset.qty);if(!item)return;
+ const item=carrito.find(p=>p.tipo==="producto"&&String(p.id)===input.dataset.qty);
+ if(!item)return;
  const n=Math.floor(Number(input.value));
- if(!Number.isFinite(n)||n<1||n>item.stock){message("saleMsg","La cantidad debe estar entre 1 y el stock disponible.",true);input.value=item.cantidad;return;}
+ if(!Number.isFinite(n)||n<1||n>item.stock){
+  message("saleMsg","La cantidad debe estar entre 1 y el stock disponible.",true);
+  input.value=item.cantidad;return;
+ }
  item.cantidad=n;renderCart();
 });
+
 $("productSearch").addEventListener("input",renderProducts);
 
 $("paymentMethod").addEventListener("change",()=>{
@@ -492,40 +514,195 @@ $("paymentMethod").addEventListener("change",()=>{
  else note.textContent="Ingresá el importe recibido para registrar el cobro.";
 });
 
-// VENTA NORMAL DE PRODUCTOS
+// AGREGAR REPARACIÓN LISTA AL MISMO CARRITO
+function addRepairToCart(id){
+ const order=readyRepairsCache.find(o=>String(o.id)===String(id));
+ if(!order)throw new Error("No se encontró la reparación. Actualizá el catálogo.");
+ if(order.estado!=="Listo")throw new Error("Esta reparación ya no está disponible para retirar.");
+
+ const already=carrito.some(x=>x.tipo==="reparacion"&&String(x.ordenId)===String(id));
+ if(already){
+  message("readyRepairsMsg","Esta reparación ya está agregada al carrito.");return;
+ }
+
+ const total=Number(order.presupuesto||0);
+ const saldo=Math.max(0,total-Number(order.pagado||0));
+ const item={
+  tipo:"reparacion",
+  cartKey:"reparacion:"+order.id,
+  ordenId:order.id,
+  clienteNombre:order.cliente?.nombre||"Cliente sin nombre",
+  clienteTelefono:order.cliente?.telefono||"",
+  equipoNombre:[order.equipo,order.marca,order.modelo].filter(Boolean).join(" "),
+  Precio:saldo,
+  cantidad:1
+ };
+ carrito.push(item);
+ renderCart();
+ message("readyRepairsMsg","Reparación agregada al carrito. El cobro se realizará desde el carrito.");
+}
+
+$("paymentMethod").addEventListener("change",()=>{
+ const method=$("paymentMethod").value;
+ $("paymentNote").textContent=method==="QR"
+  ?"Pago por QR seleccionado. Esta opción registra el medio de pago, pero no genera ni verifica automáticamente un QR."
+  :method==="Efectivo"
+   ?"Ingresá el importe recibido. El sistema controla que alcance para cubrir el total."
+   :"Ingresá el importe recibido para registrar el cobro.";
+});
+
+// COBRO DESDE EL CARRITO
 async function finishSale(){
  if(perfil.rol!=="tecnico")throw new Error("Solo el técnico puede registrar ventas.");
- if(!carrito.length)throw new Error("Agregá al menos un producto al carrito.");
- const total=cartTotal(),recibido=Number($("receivedAmount").value);
- if(!Number.isFinite(recibido)||recibido<total)throw new Error("El monto recibido no puede ser menor al total.");
- const btn=$("finishSaleBtn");btn.disabled=true;btn.textContent="PROCESANDO…";message("saleMsg","");
- let saleId=null;
+ if(!carrito.length)throw new Error("Agregá un producto o una reparación al carrito.");
+
+ const total=cartTotal();
+ const recibido=Number($("receivedAmount").value);
+ if(!Number.isFinite(recibido)||recibido<total){
+  throw new Error("El monto recibido no puede ser menor al total.");
+ }
+
+ const btn=$("finishSaleBtn");
+ btn.disabled=true;btn.textContent="PROCESANDO…";
+ message("saleMsg","");
+
  try{
-  await loadProducts();
-  for(const item of carrito){
-   const actual=productos.find(p=>String(p.id)===String(item.id));
-   if(!actual||actual.stock<item.cantidad)throw new Error("Stock insuficiente para "+item.Nombre+". Actualizá el carrito.");
+  const productItems=carrito.filter(x=>x.tipo==="producto");
+  const repairItems=carrito.filter(x=>x.tipo==="reparacion");
+
+  // PRIMERO: PROCESAR LOS PRODUCTOS FÍSICOS
+  if(productItems.length){
+   await loadProducts();
+
+   for(const item of productItems){
+    const actual=productos.find(p=>String(p.id)===String(item.id));
+    if(!actual||actual.stock<item.cantidad){
+     throw new Error("Stock insuficiente para "+item.Nombre+". Actualizá el carrito.");
+    }
+   }
+
+   const productTotal=productItems.reduce((s,p)=>s+Number(p.Precio)*p.cantidad,0);
+
+   const {data:venta,error:ventaError}=await db.from("taller_ventas").insert({
+    sucursal_id:perfil.sucursal_id,
+    vendedor_id:perfil.usuario_id,
+    total:0,
+    monto_recibido:productTotal,
+    metodo_pago:$("paymentMethod").value,
+    estado:"abierta"
+   }).select("id").single();
+
+   if(ventaError)throw ventaError;
+   const saleId=venta.id;
+
+   for(const item of productItems){
+    const {error}=await db.from("taller_ventas_detalle").insert({
+     venta_id:saleId,
+     producto_id:item.id,
+     cantidad:item.cantidad,
+     precio_unitario:Number(item.Precio)
+    });
+    if(error){
+     throw new Error("No se pudo agregar "+item.Nombre+". La venta quedó abierta para revisión. Número: "+saleId+". Detalle: "+error.message);
+    }
+   }
+
+   const {data:finalizada,error:finalError}=await db.rpc("taller_finalizar_venta",{p_venta:saleId});
+   if(finalError)throw finalError;
+   if(finalizada!==true)throw new Error("La base de datos no confirmó el cierre de la venta.");
+
+   // Los productos ya se vendieron: se retiran del carrito aunque luego falle una reparación.
+   const soldIds=productItems.map(x=>String(x.id));
+   carrito=carrito.filter(x=>x.tipo!=="producto"||!soldIds.includes(String(x.id)));
+   renderCart();
+   await loadProducts();
+   await loadSales();
   }
-  const {data:venta,error:ventaError}=await db.from("taller_ventas").insert({
-   sucursal_id:perfil.sucursal_id,vendedor_id:perfil.usuario_id,total:0,
-   monto_recibido:recibido,metodo_pago:$("paymentMethod").value,estado:"abierta"
-  }).select("id").single();
-  if(ventaError)throw ventaError;saleId=venta.id;
-  for(const item of carrito){
-   const {error}=await db.from("taller_ventas_detalle").insert({
-    venta_id:saleId,producto_id:item.id,cantidad:item.cantidad,precio_unitario:Number(item.Precio)
+
+  // SEGUNDO: COBRAR Y ENTREGAR LAS REPARACIONES
+  for(const item of repairItems){
+   const id=item.ordenId;
+
+   const {data:order,error:orderError}=await db.from("taller_ordenes")
+    .select("id,sucursal_id,cliente_id,equipo,marca,modelo,presupuesto,estado")
+    .eq("id",id).maybeSingle();
+
+   if(orderError)throw orderError;
+   if(!order)throw new Error("No se encontró una de las reparaciones del carrito.");
+   if(String(order.sucursal_id)!==String(perfil.sucursal_id)){
+    throw new Error("La reparación pertenece a otra sucursal.");
+   }
+   if(order.estado!=="Listo"){
+    throw new Error("La reparación de "+item.clienteNombre+" ya no está en estado Listo. Actualizá el catálogo.");
+   }
+
+   const {data:payments,error:payError}=await db.from("taller_pagos")
+    .select("monto").eq("orden_id",id);
+
+   if(payError)throw payError;
+
+   const paid=(payments||[]).reduce((sum,p)=>sum+Number(p.monto||0),0);
+   const repairTotal=Number(order.presupuesto||0);
+   const balance=Math.max(0,repairTotal-paid);
+   const method=$("paymentMethod").value;
+
+   // Se registra solamente el saldo pendiente actual.
+   if(balance>0){
+    const {error:insertError}=await db.from("taller_pagos").insert({
+     orden_id:id,
+     monto:balance,
+     metodo:method,
+     registrado_por:perfil.usuario_id
+    });
+    if(insertError)throw insertError;
+   }
+
+   // Si el pago ya se había registrado antes, este paso permite completar la entrega sin cobrar de nuevo.
+   const {data:updated,error:updateError}=await db.from("taller_ordenes")
+    .update({estado:"Entregado",updated_at:new Date().toISOString()})
+    .eq("id",id).eq("estado","Listo")
+    .select("id").maybeSingle();
+
+   if(updateError)throw new Error("El pago de la reparación pudo quedar registrado, pero no se pudo confirmar la entrega. No vuelvas a cobrarla. Actualizá y revisá el estado. Detalle: "+updateError.message);
+   if(!updated)throw new Error("No se confirmó la entrega de la reparación. Revisá su estado antes de volver a intentar.");
+
+   const {error:historyError}=await db.from("taller_historial").insert({
+    orden_id:id,
+    usuario_id:perfil.usuario_id,
+    descripcion:balance>0
+     ?"Cobro de reparación registrado por "+money(balance)+" mediante "+method+". Equipo entregado al cliente."
+     :"Equipo entregado al cliente. La reparación ya estaba pagada."
    });
-   if(error)throw new Error("No se pudo agregar "+item.Nombre+". La venta quedó abierta para revisión. Número: "+saleId+". Detalle: "+error.message);
+
+   // La reparación ya pasó a Entregado: se saca del carrito para no repetir el cobro.
+   carrito=carrito.filter(x=>!(x.tipo==="reparacion"&&String(x.ordenId)===String(id)));
+   renderCart();
+
+   if(historyError){
+    message("saleMsg","La reparación se entregó, pero no se pudo guardar su historial: "+historyError.message,true);
+   }
   }
-  const {data:finalizada,error:finalError}=await db.rpc("taller_finalizar_venta",{p_venta:saleId});
-  if(finalError)throw finalError;if(finalizada!==true)throw new Error("La base de datos no confirmó el cierre de la venta.");
-  carrito=[];$("receivedAmount").value="";renderCart();await loadProducts();await loadSales();
-  message("saleMsg","Venta registrada correctamente. Número: "+saleId+".");
+
+  $("receivedAmount").value="";
+  renderCart();
+  await loadOrders();
+  await loadReadyRepairs();
+  await loadProducts();
+  await loadSales();
+
+  message("saleMsg","Operación registrada correctamente. Los productos se vendieron y las reparaciones agregadas se cobraron y entregaron.");
+
  }catch(err){
-  message("saleMsg",err.message||"No se pudo registrar la venta.",true);
-  if(saleId)message("appMsg","Revisá la venta "+saleId+" antes de volver a intentar. No repitas la operación sin comprobar su estado.",true);
- }finally{btn.disabled=false;btn.textContent="CONFIRMAR VENTA Y COBRAR";}
+  message("saleMsg",err.message||"No se pudo completar el cobro.",true);
+  await loadReadyRepairs().catch(()=>{});
+  await loadProducts().catch(()=>{});
+  await loadSales().catch(()=>{});
+ }finally{
+  btn.disabled=false;
+  btn.textContent="CONFIRMAR VENTA Y COBRAR";
+ }
 }
+
 $("finishSaleBtn").addEventListener("click",()=>finishSale().catch(e=>message("saleMsg",e.message,true)));
 
 async function loadSales(){
@@ -556,9 +733,10 @@ $("refreshSalesBtn").addEventListener("click",()=>loadSales().catch(e=>message("
 async function loadReadyRepairs(){
  $("readyRepairsList").innerHTML='<div class="empty">Buscando reparaciones listas…</div>';
  const {data,error}=await db.from("taller_ordenes")
-  .select("id,sucursal_id,cliente_id,equipo,marca,modelo,diagnostico,presupuesto,estado,created_at")
+  .select("id,sucursal_id,cliente_id,equipo,marca,modelo,imei,diagnostico,presupuesto,estado,created_at")
   .eq("sucursal_id",perfil.sucursal_id).eq("estado","Listo").order("created_at",{ascending:true});
  if(error)throw error;
+
  const rows=data||[];
  const ids=rows.map(o=>o.cliente_id).filter(Boolean);
  let clients=[];
@@ -575,99 +753,59 @@ async function loadReadyRepairs(){
  }
  const paidMap={};
  payments.forEach(p=>paidMap[p.orden_id]=(paidMap[p.orden_id]||0)+Number(p.monto||0));
+
  readyRepairsCache=rows.map(o=>({...o,cliente:cm[o.cliente_id]||null,pagado:paidMap[o.id]||0}));
  renderReadyRepairs();
 }
+
 function renderReadyRepairs(){
  const term=$("readySearch").value.trim().toLowerCase();
  const rows=readyRepairsCache.filter(o=>{
   const c=o.cliente||{};
-  return [c.nombre,c.telefono,o.equipo,o.marca,o.modelo].join(" ").toLowerCase().includes(term);
+  return [c.nombre,c.telefono,o.equipo,o.marca,o.modelo,o.imei].join(" ").toLowerCase().includes(term);
  });
+
  if(!rows.length){
   $("readyRepairsList").innerHTML='<div class="empty">No hay reparaciones listas que coincidan con la búsqueda.</div>';return;
  }
+
  $("readyRepairsList").innerHTML=rows.map(o=>{
-  const total=Number(o.presupuesto||0),saldo=Math.max(0,total-o.pagado);
+  const total=Number(o.presupuesto||0);
+  const saldo=Math.max(0,total-o.pagado);
+  const inCart=carrito.some(x=>x.tipo==="reparacion"&&String(x.ordenId)===String(o.id));
+
   return `<div class="repair-card">
    <span class="available-badge">LISTO PARA ENTREGAR</span>
    <h3>${esc(o.cliente?.nombre||"Cliente sin nombre")}</h3>
-   <div class="repair-meta">Teléfono: ${esc(o.cliente?.telefono||"—")}<br>
+   <div class="repair-meta">
+    Teléfono: ${esc(o.cliente?.telefono||"—")}<br>
     Equipo: ${esc([o.equipo,o.marca,o.modelo].filter(Boolean).join(" "))}<br>
     Ingreso: ${dateText(o.created_at)}
    </div>
-   <div class="repair-price">${money(total)}</div>
-   <div class="repair-meta">Pagado anteriormente: ${money(o.pagado)}<br><strong>Saldo a cobrar: ${money(saldo)}</strong></div>
-   <button class="btn" type="button" data-charge-repair="${esc(o.id)}">${saldo>0?"COBRAR Y ENTREGAR":"REGISTRAR ENTREGA"}</button>
+   <div class="repair-price">${money(saldo)}</div>
+   <div class="repair-meta">Presupuesto: ${money(total)}<br>
+    Pagado anteriormente: ${money(o.pagado)}<br>
+    <strong>Saldo a cobrar: ${money(saldo)}</strong>
+   </div>
+   <button class="btn" type="button" data-add-repair="${esc(o.id)}" ${inCart?"disabled":""}>
+    ${inCart?"AGREGADO AL CARRITO":"AGREGAR AL CARRITO"}
+   </button>
   </div>`;
  }).join("");
 }
+
 $("readySearch").addEventListener("input",renderReadyRepairs);
 $("refreshReadyBtn").addEventListener("click",()=>loadReadyRepairs().catch(e=>message("readyRepairsMsg",e.message,true)));
 
-// COBRAR REPARACIÓN AL MOMENTO DEL RETIRO
-async function chargeAndDeliverRepair(id,button){
- button.disabled=true;button.textContent="PROCESANDO…";message("readyRepairsMsg","");
+$("readyRepairsList").addEventListener("click",e=>{
+ const btn=e.target.closest("[data-add-repair]");
+ if(!btn)return;
  try{
-  const order=readyRepairsCache.find(o=>String(o.id)===String(id));
-  if(!order)throw new Error("No se encontró la reparación. Actualizá el catálogo.");
-  if(order.estado!=="Listo")throw new Error("La reparación ya no está disponible para entregar.");
-  const total=Number(order.presupuesto||0);
-  if(!Number.isFinite(total)||total<=0)throw new Error("Esta reparación no tiene un presupuesto válido. Abrila en reparaciones y guardá el presupuesto.");
-  const method=$("readyPaymentMethod").value;
-
-  // Consultar nuevamente los pagos para no usar un saldo desactualizado.
-  const {data:payments,error:payError}=await db.from("taller_pagos")
-   .select("monto").eq("orden_id",id);
-  if(payError)throw payError;
-  const paid=(payments||[]).reduce((sum,p)=>sum+Number(p.monto||0),0);
-  const balance=Math.max(0,total-paid);
-
-  if(balance>0){
-   if(!confirm("Cliente: "+(order.cliente?.nombre||"Sin nombre")+
-    "\nEquipo: "+[order.equipo,order.marca,order.modelo].filter(Boolean).join(" ")+
-    "\nSaldo a cobrar: "+money(balance)+
-    "\nMedio de pago: "+method+
-    "\n\n¿Confirmás registrar el cobro y la entrega?"))return;
-
-   const {error:insertError}=await db.from("taller_pagos").insert({
-    orden_id:id,monto:balance,metodo:method,registrado_por:perfil.usuario_id
-   });
-   if(insertError)throw insertError;
-  }else{
-   if(!confirm("Esta reparación ya está completamente pagada.\n¿Confirmás que el cliente retiró el equipo?"))return;
-  }
-
-  // Cambiar a Entregado después de registrar el pago.
-  const {error:updateError}=await db.from("taller_ordenes")
-   .update({estado:"Entregado",updated_at:new Date().toISOString()})
-   .eq("id",id).eq("estado","Listo");
-  if(updateError){
-   throw new Error("El cobro quedó registrado, pero no se pudo actualizar la reparación a Entregado. No vuelvas a cobrarla. Actualizá y revisá el estado. Detalle: "+updateError.message);
-  }
-
-  const {error:historyError}=await db.from("taller_historial").insert({
-   orden_id:id,usuario_id:perfil.usuario_id,
-   descripcion:balance>0
-    ?"Cobro de reparación registrado por "+money(balance)+" mediante "+method+". Equipo entregado al cliente."
-    :"Equipo entregado al cliente. La reparación ya estaba pagada."
-  });
-
-  await loadOrders();await loadReadyRepairs();
-  if(historyError){
-   message("readyRepairsMsg","La entrega se registró. Atención: no se pudo guardar el historial: "+historyError.message,true);
-  }else{
-   message("readyRepairsMsg","Cobro y entrega registrados correctamente. La reparación pasó a ENTREGADO.");
-  }
+  addRepairToCart(btn.dataset.addRepair);
+  renderReadyRepairs();
  }catch(err){
-  message("readyRepairsMsg",err.message||"No se pudo completar el cobro y la entrega.",true);
- }finally{
-  if(button)button.disabled=false;
+  message("readyRepairsMsg",err.message||"No se pudo agregar la reparación.",true);
  }
-}
-$("readyRepairsList").addEventListener("click",async e=>{
- const btn=e.target.closest("[data-charge-repair]");if(!btn)return;
- await chargeAndDeliverRepair(btn.dataset.chargeRepair,btn);
 });
 
 // ACORDEÓN
@@ -688,10 +826,12 @@ $("closeNewRepairBtn").addEventListener("click",()=>$("newOrderPanel").classList
 async function prepareAdmin(){
  $("adminPanel").classList.toggle("hidden",perfil.rol!=="administrador");
  $("techPanel").classList.toggle("hidden",perfil.rol!=="tecnico");
+
  if(perfil.rol==="administrador"){
   $("techBranch").innerHTML='<option value="">Elegir sucursal</option>'+sucursales.map(b=>`<option value="${esc(b.id)}">${esc(b.nombre)}</option>`).join("");
   await loadTechnicians();
  }
+
  if(perfil.rol==="tecnico"){
   if(!perfil.sucursal_id)throw new Error("Tu usuario no tiene sucursal asignada.");
   $("posBranch").textContent=branchName(perfil.sucursal_id);
@@ -701,9 +841,13 @@ async function prepareAdmin(){
   $("posAccordionSymbol").textContent="+";
   $("newOrderPanel").classList.add("hidden");
   $("repairDetail").classList.add("hidden");
-  await loadProducts();await loadSales();await loadOrders();await loadReadyRepairs();
+  await loadProducts();
+  await loadSales();
+  await loadOrders();
+  await loadReadyRepairs();
  }
 }
+
 async function openPanel(){
  await loadProfile();await loadBranches();showApp();
  $("welcome").textContent="Hola, "+perfil.nombre;
@@ -727,6 +871,7 @@ $("techForm").addEventListener("submit",async e=>{
  }catch(err){message("techMsg",err.message||"No se pudo crear el técnico.",true);}
  finally{btn.disabled=false;btn.textContent="CREAR TÉCNICO";}
 });
+
 $("techBody").addEventListener("click",async e=>{
  const btn=e.target.closest("button[data-user]");if(!btn)return;
  const userId=btn.dataset.user,nextActive=btn.dataset.active!=="true";
@@ -749,6 +894,7 @@ $("orderForm").addEventListener("submit",async e=>{
    sucursal_id:perfil.sucursal_id,nombre:$("customerName").value.trim(),telefono:$("customerPhone").value.trim()
   }).select("id").single();
   if(clientError)throw clientError;
+
   const payload={
    sucursal_id:perfil.sucursal_id,cliente_id:client.id,tecnico_id:perfil.usuario_id,
    equipo:$("deviceType").value.trim(),marca:$("deviceBrand").value.trim()||null,
@@ -756,11 +902,14 @@ $("orderForm").addEventListener("submit",async e=>{
    falla:$("deviceFault").value.trim(),observaciones:$("orderNotes").value.trim()||null,
    estado:"Recibido",presupuesto:0
   };
+
   const {data:order,error:orderError}=await db.from("taller_ordenes").insert(payload).select("id").single();
   if(orderError)throw orderError;
+
   const {error:historyError}=await db.from("taller_historial").insert({
    orden_id:order.id,usuario_id:perfil.usuario_id,descripcion:"Reparación ingresada al taller."
   });
+
   e.target.reset();await loadOrders();
   message("orderMsg","Reparación registrada correctamente. Número interno: "+order.id+".");
   if(historyError)message("appMsg","La reparación se guardó, pero no se pudo registrar el historial.",true);
@@ -776,16 +925,17 @@ async function openRepair(id){
   .eq("id",id).single();
  if(error)throw error;
 
- // El técnico gestiona las reparaciones de su sucursal, no solo las asignadas a su usuario.
  if(perfil.rol==="tecnico"&&String(order.sucursal_id)!==String(perfil.sucursal_id)){
   throw new Error("No tenés permiso para gestionar reparaciones de otra sucursal.");
  }
+
  selectedRepair=order;
  let client=null;
  if(order.cliente_id){
   const r=await db.from("taller_clientes").select("nombre,telefono").eq("id",order.cliente_id).maybeSingle();
   if(r.error)throw r.error;client=r.data;
  }
+
  $("repairTitle").textContent=[order.equipo,order.marca,order.modelo].filter(Boolean).join(" ");
  $("repairCustomer").textContent="Cliente: "+(client?.nombre||"Sin datos")+" · Teléfono: "+(client?.telefono||"Sin teléfono");
  $("repairInfo").textContent="Falla informada: "+(order.falla||"Sin información")+(order.observaciones?" · Observaciones: "+order.observaciones:"");
@@ -795,6 +945,7 @@ async function openRepair(id){
  $("repairDetail").classList.remove("hidden");
  $("repairDetail").scrollIntoView({behavior:"smooth",block:"start"});
 }
+
 $("ordersBody").addEventListener("click",async e=>{
  const btn=e.target.closest("[data-repair-open]");if(!btn)return;
  btn.disabled=true;
@@ -802,6 +953,7 @@ $("ordersBody").addEventListener("click",async e=>{
  catch(err){message("appMsg",err.message||"No se pudo abrir la reparación.",true);}
  finally{btn.disabled=false;}
 });
+
 $("closeRepairDetail").addEventListener("click",()=>{
  $("repairDetail").classList.add("hidden");selectedRepair=null;
 });
@@ -814,22 +966,28 @@ $("saveRepairStatus").addEventListener("click",async()=>{
   const presupuesto=Number($("repairBudget").value);
   const estado=$("repairStatus").value;
   const diagnostico=$("repairDiagnosis").value.trim();
+
   if(!Number.isFinite(presupuesto)||presupuesto<0)throw new Error("Ingresá un presupuesto válido.");
-  if(estado==="Entregado")throw new Error("La entrega se registra desde el catálogo de reparaciones listas para entregar.");
-  const previousState=selectedRepair.estado;
+  if(estado==="Entregado")throw new Error("La entrega se registra desde el carrito de reparaciones listas para entregar.");
+
   const {data,error}=await db.from("taller_ordenes").update({
    presupuesto,estado,diagnostico:diagnostico||null,updated_at:new Date().toISOString()
   }).eq("id",selectedRepair.id).select("id").maybeSingle();
+
   if(error)throw error;
   if(!data)throw new Error("Supabase no confirmó la modificación. Revisá los permisos RLS de UPDATE para taller_ordenes.");
+
   selectedRepair.estado=estado;selectedRepair.presupuesto=presupuesto;selectedRepair.diagnostico=diagnostico;
+
   const {error:historyError}=await db.from("taller_historial").insert({
    orden_id:selectedRepair.id,usuario_id:perfil.usuario_id,
    descripcion:"Revisión guardada. Estado: "+estado+". Presupuesto: "+money(presupuesto)+"."
   });
+
   await loadOrders();await loadReadyRepairs();
+
   if(historyError)message("repairSaveMsg","Estado, diagnóstico y presupuesto guardados. No se pudo guardar el historial: "+historyError.message,true);
-  else message("repairSaveMsg",estado==="Listo"?"Reparación guardada. Ya aparece en el catálogo para entregar y cobrar.":"Diagnóstico, estado y presupuesto guardados correctamente.");
+  else message("repairSaveMsg",estado==="Listo"?"Reparación guardada. Ya aparece en el catálogo para agregar al carrito.":"Diagnóstico, estado y presupuesto guardados correctamente.");
  }catch(err){message("repairSaveMsg",err.message||"No se pudo guardar.",true);}
  finally{btn.disabled=false;btn.textContent="GUARDAR ESTADO Y PRESUPUESTO";}
 });
@@ -843,10 +1001,13 @@ $("loginForm").addEventListener("submit",async e=>{
  }catch(err){message("loginMsg",err.message||"No se pudo iniciar sesión.",true);await db.auth.signOut();showLogin();}
  finally{btn.disabled=false;btn.textContent="INGRESAR";}
 });
+
 $("logoutBtn").addEventListener("click",async()=>{
  await db.auth.signOut();perfil=null;carrito=[];selectedRepair=null;ordersCache=[];readyRepairsCache=[];
+ renderCart();
  showLogin();$("password").value="";
 });
+
 $("reloadBtn").addEventListener("click",async()=>{
  try{
   message("appMsg","Actualizando…");await loadBranches();
@@ -857,6 +1018,7 @@ $("reloadBtn").addEventListener("click",async()=>{
   message("appMsg","Información actualizada.");
  }catch(err){message("appMsg",err.message||"No se pudo actualizar.",true);}
 });
+
 $("search").addEventListener("input",()=>loadOrders().catch(e=>message("appMsg",e.message,true)));
 $("statusFilter").addEventListener("change",()=>loadOrders().catch(e=>message("appMsg",e.message,true)));
 
