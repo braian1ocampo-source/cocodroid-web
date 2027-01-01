@@ -85,8 +85,42 @@ footer{text-align:center;color:#876477;font-size:11px;padding:24px}
 .checkout-btn{width:100%;padding:16px;font-size:14px;margin-top:16px;box-shadow:0 0 20px #ff48a024}
 .available-badge{display:inline-block;color:var(--green);background:#0b2a22;border:1px solid #175a43;border-radius:20px;padding:5px 8px;font-size:10px;font-weight:800}
 .unavailable-badge{display:inline-block;color:#ff9cab;background:#30151e;border:1px solid #713044;border-radius:20px;padding:5px 8px;font-size:10px;font-weight:800}
-.top-workspace{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(230px,.8fr);gap:14px;align-items:stretch;margin-bottom:18px}
-.repair-entry{background:linear-gradient(145deg,#21101d,#110a12);border:1px solid #8f285e;border-radius:18px;padding:20px;display:flex;flex-direction:column;justify-content:center;gap:12px;box-shadow:0 0 24px #ff48a00c}
+
+/* DOS PANELES PRINCIPALES */
+.top-workspace{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:14px;
+ align-items:stretch;
+ margin-bottom:18px;
+}
+.cart-panel,.ready-sale-panel{
+ min-width:0;
+ height:100%;
+}
+.ready-sale-panel{
+ border:1px solid #8f285e;
+ box-shadow:0 0 24px #ff48a00c;
+ margin-bottom:0;
+}
+.ready-sale-panel .catalog-grid{
+ grid-template-columns:1fr;
+}
+.ready-sale-panel .repair-card{
+ min-width:0;
+}
+.repair-entry{
+ background:linear-gradient(145deg,#21101d,#110a12);
+ border:1px solid #8f285e;
+ border-radius:18px;
+ padding:20px;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ gap:12px;
+ box-shadow:0 0 24px #ff48a00c;
+ margin-bottom:18px;
+}
 .repair-entry .entry-icon{width:46px;height:46px;border-radius:14px;border:1px solid var(--cyan);color:var(--cyan);display:grid;place-items:center;font-size:24px;font-weight:900}
 .repair-entry h2{font-size:18px;margin:0}
 .repair-entry p{margin:0}
@@ -101,17 +135,25 @@ footer{text-align:center;color:#876477;font-size:11px;padding:24px}
 .repair-card .repair-meta{font-size:12px;color:var(--muted);line-height:1.5}
 .repair-card button{width:100%;margin-top:5px}
 .catalog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:15px}
+
 @media(max-width:760px){
- .wrap{padding:15px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .panel{padding:15px}header{align-items:flex-start}.top-actions{justify-content:flex-end}
- .tag{display:none}.form-grid{grid-template-columns:1fr}.form-grid .wide{grid-column:auto}
+ .wrap{padding:15px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .panel{padding:15px}
+ header{align-items:flex-start}
+ .top-actions{justify-content:flex-end}
+ .tag{display:none}
+ .form-grid{grid-template-columns:1fr}
+ .form-grid .wide{grid-column:auto}
  .product-grid,.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .top-workspace{grid-template-columns:1fr}.repair-entry{min-height:180px}
+ .top-workspace{grid-template-columns:1fr}
+ .repair-entry{min-height:150px}
 }
 @media(max-width:430px){
  .product-grid,.catalog-grid{grid-template-columns:1fr}
  .cart-line{grid-template-columns:minmax(0,1fr) 70px 65px;gap:7px}
- .cart-line input{width:70px}.total{font-size:25px}
+ .cart-line input{width:70px}
+ .total{font-size:25px}
  .accordion-toggle{padding:15px;font-size:13px}
 }
 </style>
@@ -176,39 +218,89 @@ footer{text-align:center;color:#876477;font-size:11px;padding:24px}
  </section>
 
  <section id="techPanel" class="hidden">
+
+  <!-- PRODUCTOS Y REPARACIONES LISTAS: PANELES PRINCIPALES -->
   <div class="top-workspace">
+
+   <!-- PANEL IZQUIERDO: PRODUCTOS -->
    <div class="panel cart-panel">
     <div class="pos-label">OPERACIÓN ACTUAL</div>
-    <h2 style="margin-top:7px">Carrito de venta</h2>
-    <div class="muted">Revisá los productos y las cantidades antes de cobrar.</div>
+    <h2 style="margin-top:7px">Productos</h2>
+    <div class="muted">Listado de productos agregados a la venta.</div>
+
     <div class="cart-products">
      <div class="cart-products-title">PRODUCTOS</div>
-     <div id="cartList" style="margin-top:10px"><div class="empty">No hay productos agregados.</div></div>
+     <div id="cartList" style="margin-top:10px">
+      <div class="empty">No hay productos agregados.</div>
+     </div>
     </div>
-    <div class="cart-summary"><div class="muted">TOTAL A COBRAR</div><div class="total" id="cartTotal">$0</div></div>
+
+    <div class="cart-summary">
+     <div class="muted">TOTAL A COBRAR</div>
+     <div class="total" id="cartTotal">$0</div>
+    </div>
+
     <div class="payment-box">
      <h2 style="font-size:16px">Forma de pago</h2>
      <div class="form-grid">
-      <div><label for="paymentMethod">Método de pago *</label>
+      <div>
+       <label for="paymentMethod">Método de pago *</label>
        <select id="paymentMethod">
-        <option value="Efectivo">Efectivo</option><option value="Transferencia">Transferencia</option>
-        <option value="Débito">Tarjeta de débito</option><option value="Crédito">Tarjeta de crédito</option>
-        <option value="QR">QR</option><option value="Otro">Otro</option>
+        <option value="Efectivo">Efectivo</option>
+        <option value="Transferencia">Transferencia</option>
+        <option value="Débito">Tarjeta de débito</option>
+        <option value="Crédito">Tarjeta de crédito</option>
+        <option value="QR">QR</option>
+        <option value="Otro">Otro</option>
        </select>
       </div>
-      <div><label for="receivedAmount">Monto recibido *</label><input id="receivedAmount" type="number" min="0" step="0.01" placeholder="0"></div>
+      <div>
+       <label for="receivedAmount">Monto recibido *</label>
+       <input id="receivedAmount" type="number" min="0" step="0.01" placeholder="0">
+      </div>
      </div>
      <div id="paymentNote" class="payment-note">Ingresá el importe recibido para registrar el cobro.</div>
     </div>
+
     <button class="btn checkout-btn" id="finishSaleBtn" type="button">CONFIRMAR VENTA Y COBRAR</button>
     <div id="saleMsg" aria-live="polite"></div>
    </div>
 
-   <div class="repair-entry">
-    <div class="entry-icon">+</div><h2>Ingresar reparaciones</h2>
-    <p class="muted">Registrar el ingreso de un equipo nuevo al taller.</p>
-    <button class="btn" id="openNewRepairBtn" type="button">INGRESAR REPARACIÓN</button>
+   <!-- PANEL DERECHO: REPARACIONES LISTAS -->
+   <div class="panel ready-sale-panel">
+    <div class="pos-label">TALLER · ENTREGA Y COBRO</div>
+    <h2 style="margin-top:7px">Reparación lista para entregar</h2>
+    <div class="muted">Buscá al cliente para encontrar su reparación y registrar el cobro.</div>
+
+    <label for="readySearch">Buscar por nombre del cliente</label>
+    <input id="readySearch" type="search" placeholder="Nombre, teléfono o equipo…">
+
+    <label for="readyPaymentMethod">Medio de pago al retirar</label>
+    <select id="readyPaymentMethod">
+     <option>Efectivo</option>
+     <option>Transferencia</option>
+     <option>Débito</option>
+     <option>Crédito</option>
+     <option>QR</option>
+     <option>Otro</option>
+    </select>
+
+    <div id="readyRepairsList" class="catalog-grid">
+     <div class="empty">Cargando reparaciones listas…</div>
+    </div>
+
+    <button class="btn secondary small" id="refreshReadyBtn" type="button" style="width:100%;margin-top:12px">ACTUALIZAR REPARACIONES</button>
+    <div id="readyRepairsMsg" aria-live="polite"></div>
    </div>
+
+  </div>
+
+  <!-- INGRESO DE NUEVAS REPARACIONES -->
+  <div class="repair-entry">
+   <div class="entry-icon">+</div>
+   <h2>Ingresar reparaciones</h2>
+   <p class="muted">Registrar el ingreso de un equipo nuevo al taller.</p>
+   <button class="btn" id="openNewRepairBtn" type="button">INGRESAR REPARACIÓN</button>
   </div>
 
   <section id="newOrderPanel" class="panel repair-form-panel hidden">
@@ -252,30 +344,6 @@ footer{text-align:center;color:#876477;font-size:11px;padding:24px}
      <label for="productSearch">Buscar producto</label>
      <div class="search-box"><input id="productSearch" type="search" placeholder="Nombre, marca, categoría o modelo…"></div>
      <div id="productList" class="product-grid" style="margin-top:16px"><div class="empty">Cargando productos…</div></div>
-    </div>
-
-    <!-- CATÁLOGO INDEPENDIENTE DE REPARACIONES LISTAS -->
-    <div class="panel">
-     <div class="section-head" style="margin-top:0">
-      <div><div class="pos-label">TALLER · ENTREGA Y COBRO</div><h2 style="margin-top:6px">Reparaciones listas para entregar</h2>
-       <div class="muted">Buscá por nombre del cliente. Estas reparaciones no descuentan stock.</div>
-      </div>
-      <button class="btn secondary small" id="refreshReadyBtn" type="button">Actualizar</button>
-     </div>
-     <label for="readySearch">Buscar reparación por nombre del cliente</label>
-     <input id="readySearch" type="search" placeholder="Nombre del cliente, equipo o modelo…">
-     <div class="form-grid">
-      <div><label for="readyPaymentMethod">Medio de pago al retirar</label>
-       <select id="readyPaymentMethod">
-        <option>Efectivo</option><option>Transferencia</option><option>Débito</option>
-        <option>Crédito</option><option>QR</option><option>Otro</option>
-       </select>
-      </div>
-     </div>
-     <div id="readyRepairsList" class="catalog-grid">
-      <div class="empty">Cargando reparaciones listas…</div>
-     </div>
-     <div id="readyRepairsMsg" aria-live="polite"></div>
     </div>
 
     <div class="panel">
@@ -348,7 +416,7 @@ let perfil=null,sucursales=[],productos=[],carrito=[];
 let selectedRepair=null,ordersCache=[],readyRepairsCache=[];
 
 function message(target,text,error=false){
- const el=$(target);el.className=text?"notice"+(error?" error":""):"";el.textContent=text||"";
+ const el=$(target);el.className=text?"notice"+(error?" error"):"";el.textContent=text||"";
 }
 function safe(v){return v==null||v===""?"—":String(v)}
 function esc(v){return safe(v).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
@@ -816,7 +884,6 @@ $("saveRepairStatus").addEventListener("click",async()=>{
   const diagnostico=$("repairDiagnosis").value.trim();
   if(!Number.isFinite(presupuesto)||presupuesto<0)throw new Error("Ingresá un presupuesto válido.");
   if(estado==="Entregado")throw new Error("La entrega se registra desde el catálogo de reparaciones listas para entregar.");
-  const previousState=selectedRepair.estado;
   const {data,error}=await db.from("taller_ordenes").update({
    presupuesto,estado,diagnostico:diagnostico||null,updated_at:new Date().toISOString()
   }).eq("id",selectedRepair.id).select("id").maybeSingle();
