@@ -1,5 +1,6 @@
 
 
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -90,11 +91,23 @@ footer{text-align:center;color:#876477;font-size:11px;padding:24px}
 .product .stock.unavailable{color:var(--red)}
 .product button{margin-top:auto;width:100%}
 .cart-panel{border:1px solid #8f285e;box-shadow:0 0 24px #ff48a00c;margin-bottom:0}
-.cart-line{display:grid;grid-template-columns:minmax(0,1fr) 85px 75px;gap:10px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}
+.cart-line{
+ display:grid;grid-template-columns:minmax(0,1fr) 85px 75px;
+ gap:10px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)
+}
 .cart-line input{width:85px;text-align:center;padding:10px}
 .cart-item-name{font-weight:800;font-size:13px;overflow-wrap:anywhere}
 .cart-item-price{font-size:12px;color:var(--muted);margin-top:5px}
 .cart-subtotal{font-size:12px;color:var(--cyan);margin-top:4px}
+.cart-products{
+ background:#130a13;border:1px solid #65334f;border-radius:13px;
+ padding:12px;margin-top:15px
+}
+.cart-products-title{
+ color:var(--cyan);font-size:12px;font-weight:900;
+ letter-spacing:1.5px;text-align:center;padding-bottom:10px;
+ border-bottom:1px solid var(--line)
+}
 .cart-summary{background:#160b15;border:1px solid #6c2850;border-radius:14px;padding:16px;margin-top:16px}
 .total{font-size:28px;color:var(--cyan);font-weight:900}
 .payment-box{background:#1b101b;border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:14px}
@@ -234,9 +247,14 @@ footer{text-align:center;color:#876477;font-size:11px;padding:24px}
     <div class="pos-label">OPERACIÓN ACTUAL</div>
     <h2 style="margin-top:7px">Carrito de venta</h2>
     <div class="muted">Revisá los productos y las cantidades antes de cobrar.</div>
-    <div id="cartList" style="margin-top:12px">
-     <div class="empty">Todavía no agregaste productos.</div>
+
+    <div class="cart-products">
+     <div class="cart-products-title">PRODUCTOS</div>
+     <div id="cartList" style="margin-top:10px">
+      <div class="empty">No hay productos agregados.</div>
+     </div>
     </div>
+
     <div class="cart-summary">
      <div class="muted">TOTAL A COBRAR</div>
      <div class="total" id="cartTotal">$0</div>
@@ -552,22 +570,47 @@ function renderProducts(){
   </div>`).join("");
 }
 
+/* CARRITO: LISTADO SIMPLE DE PRODUCTOS */
 function renderCart(){
+ const cartList=$("cartList");
+
  if(!carrito.length){
-  $("cartList").innerHTML='<div class="empty">Todavía no agregaste productos.</div>';
+  cartList.innerHTML='<div class="empty">No hay productos agregados.</div>';
   $("cartTotal").textContent=money(0);
   return;
  }
- $("cartList").innerHTML=carrito.map(item=>`
+
+ cartList.innerHTML=carrito.map((item,index)=>`
   <div class="cart-line">
    <div>
-    <div class="cart-item-name">${esc(item.Nombre)}</div>
-    <div class="cart-item-price">${money(item.Precio)} por unidad</div>
-    <div class="cart-subtotal">Subtotal: ${money(Number(item.Precio)*item.cantidad)}</div>
+    <div class="cart-item-name">
+     ${index+1}. ${esc(item.Nombre)}
+    </div>
+    <div class="cart-item-price">
+     Código de producto: ${esc(item.id)}
+    </div>
+    <div class="cart-subtotal">
+     ${item.cantidad} unidad(es) · ${money(Number(item.Precio)*item.cantidad)}
+    </div>
    </div>
-   <input type="number" min="1" max="${item.stock}" value="${item.cantidad}" data-qty="${esc(item.id)}" aria-label="Cantidad">
-   <button class="btn danger small" type="button" data-remove="${esc(item.id)}">Quitar</button>
-  </div>`).join("");
+
+   <input
+    type="number"
+    min="1"
+    max="${item.stock}"
+    value="${item.cantidad}"
+    data-qty="${esc(item.id)}"
+    aria-label="Cantidad"
+   >
+
+   <button
+    class="btn danger small"
+    type="button"
+    data-remove="${esc(item.id)}"
+   >Quitar</button>
+  </div>
+ `).join("");
+
  $("cartTotal").textContent=money(cartTotal());
 }
 
@@ -915,4 +958,3 @@ $("statusFilter").addEventListener("change",()=>loadOrders().catch(e=>message("a
 </script>
 </body>
 </html>
-
