@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -339,6 +338,9 @@ footer{text-align:center;color:#58717a;font-size:11px;padding:24px}
 </div>
 
 <script>
+/* PRUEBA: ESTE AVISO DEBE APARECER AL ABRIR LA PÁGINA */
+alert("PRUEBA 1: EL ARCHIVO JAVASCRIPT SE ESTÁ EJECUTANDO");
+
 const SUPABASE_URL="https://eyqnkoyrfncigauuuqpu.supabase.co";
 const SUPABASE_KEY="sb_publishable_0ibwE-QWaPsjmO7EqJu3Iw_dcgSUpnb";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
@@ -779,10 +781,7 @@ $("orderForm").addEventListener("submit",async e=>{
  }
 });
 
-// PRUEBA: COMPROBAR SI EL JAVASCRIPT LLEGA AL LOGIN
-alert("EL JAVASCRIPT LLEGÓ AL LOGIN");
-
-// INGRESO: CONSERVADO DEL CÓDIGO QUE YA FUNCIONABA
+// INGRESO
 $("loginForm").addEventListener("submit",async e=>{
  e.preventDefault();
  const btn=$("loginBtn");btn.disabled=true;btn.textContent="INGRESANDO…";message("loginMsg","");
