@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -104,6 +103,8 @@ footer{text-align:center;color:#876477;font-size:11px;padding:24px}
 .cart-search input{padding:16px;font-size:15px;border:1px solid #a52b70;box-shadow:0 0 15px #ff48a015}
 .cart-search-help{font-size:11px;color:var(--muted);margin-top:8px}
 .edit-tech-panel{border-color:#a52b70;box-shadow:0 0 22px #ff48a015}
+.inventory-panel{border-color:#a52b70;box-shadow:0 0 22px #ff48a015}.inventory-row{display:grid;grid-template-columns:minmax(0,1fr) 110px 100px;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.inventory-row input{max-width:110px}.inventory-name{font-weight:800;font-size:13px}.inventory-meta{font-size:11px;color:var(--muted);margin-top:4px}
+@media(max-width:520px){.inventory-row{grid-template-columns:minmax(0,1fr) 85px}.inventory-row button{grid-column:1/-1;width:100%}}
 @media(max-width:760px){
  .wrap{padding:15px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .panel{padding:15px}header{align-items:flex-start}.top-actions{justify-content:flex-end}
@@ -207,6 +208,18 @@ footer{text-align:center;color:#876477;font-size:11px;padding:24px}
     <div id="editTechMsg" aria-live="polite"></div>
    </form>
   </div>
+
+  <section class="panel inventory-panel" style="margin-top:20px">
+   <div class="section-head" style="margin-top:0">
+    <div><h2>Administrar stock por sucursal</h2><div class="muted">Asigná la cantidad disponible de cada producto en cada sucursal. El catálogo general se comparte, pero el stock es independiente.</div></div>
+   </div>
+   <div class="form-grid">
+    <div><label for="inventoryBranch">Sucursal</label><select id="inventoryBranch"><option value="">Elegir sucursal</option></select></div>
+    <div><label for="inventorySearch">Buscar producto</label><input id="inventorySearch" type="search" placeholder="Nombre, marca, modelo o código"></div>
+   </div>
+   <div id="inventoryList" style="margin-top:12px"><div class="empty">Elegí una sucursal para administrar su stock.</div></div>
+   <div id="inventoryMsg" aria-live="polite"></div>
+  </section>
  </section>
 
  <section id="techPanel" class="hidden">
@@ -374,6 +387,7 @@ const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
 let perfil=null,sucursales=[],productos=[],carrito=[];
 let selectedRepair=null,ordersCache=[],readyRepairsCache=[];
+let inventoryProducts=[],inventoryStock={};
 
 function message(target,text,error=false){
  const el=$(target);el.className=text?"notice"+(error?" error":""):"";el.textContent=text||"";
@@ -832,12 +846,66 @@ $("openNewRepairBtn").addEventListener("click",()=>{
 });
 $("closeNewRepairBtn").addEventListener("click",()=>$("newOrderPanel").classList.add("hidden"));
 
+// ADMINISTRACIÓN DE STOCK POR SUCURSAL
+async function loadInventory(){
+ if(perfil?.rol!=="administrador")return;
+ const branchId=$("inventoryBranch").value;
+ if(!branchId){$("inventoryList").innerHTML='<div class="empty">Elegí una sucursal para administrar su stock.</div>';return;}
+ $("inventoryList").innerHTML='<div class="empty">Cargando productos y stock…</div>';
+ const [productsResult,stockResult]=await Promise.all([
+  db.from("Productos").select("id,Nombre,Categoria,Marca,Modelo,Precio").order("Nombre"),
+  db.from("taller_stock_sucursal").select("producto_id,cantidad").eq("sucursal_id",branchId)
+ ]);
+ if(productsResult.error)throw productsResult.error;
+ if(stockResult.error)throw stockResult.error;
+ inventoryProducts=productsResult.data||[];
+ inventoryStock=Object.fromEntries((stockResult.data||[]).map(x=>[String(x.producto_id),Number(x.cantidad)]));
+ renderInventory();
+}
+function renderInventory(){
+ const branchId=$("inventoryBranch").value;
+ const term=$("inventorySearch").value.trim().toLowerCase();
+ const rows=inventoryProducts.filter(p=>[p.Nombre,p.Categoria,p.Marca,p.Modelo,p.id].join(" ").toLowerCase().includes(term));
+ if(!rows.length){$("inventoryList").innerHTML='<div class="empty">No hay productos que coincidan con la búsqueda.</div>';return;}
+ $("inventoryList").innerHTML=rows.map(p=>{
+  const qty=inventoryStock[String(p.id)]??0;
+  return `<div class="inventory-row">
+   <div><div class="inventory-name">${esc(p.Nombre)}</div><div class="inventory-meta">${esc([p.Marca,p.Modelo,p.Categoria].filter(Boolean).join(" · "))} · Código: ${esc(p.id)}</div></div>
+   <div><label for="stock-${esc(p.id)}">Cantidad</label><input id="stock-${esc(p.id)}" type="number" min="0" step="1" value="${qty}" data-stock-product="${esc(p.id)}"></div>
+   <button class="btn small" type="button" data-save-stock="${esc(p.id)}">GUARDAR</button>
+  </div>`;
+ }).join("");
+}
+$("inventoryBranch").addEventListener("change",()=>loadInventory().catch(e=>message("inventoryMsg",e.message||"No se pudo cargar el stock.",true)));
+$("inventorySearch").addEventListener("input",renderInventory);
+$("inventoryList").addEventListener("click",async e=>{
+ const btn=e.target.closest("[data-save-stock]");if(!btn)return;
+ if(perfil?.rol!=="administrador"){message("inventoryMsg","Solo el administrador puede modificar el stock.",true);return;}
+ const productId=btn.dataset.saveStock,branchId=$("inventoryBranch").value;
+ const input=$("stock-"+productId);
+ const qty=Number(input?.value);
+ if(!branchId){message("inventoryMsg","Elegí una sucursal.",true);return;}
+ if(!Number.isInteger(qty)||qty<0){message("inventoryMsg","La cantidad debe ser un número entero igual o mayor a cero.",true);return;}
+ btn.disabled=true;btn.textContent="GUARDANDO…";message("inventoryMsg","");
+ try{
+  const {data,error}=await db.from("taller_stock_sucursal").upsert({
+   sucursal_id:branchId,producto_id:productId,cantidad:qty,updated_at:new Date().toISOString()
+  },{onConflict:"sucursal_id,producto_id"}).select("producto_id,cantidad").single();
+  if(error)throw error;
+  inventoryStock[String(productId)]=Number(data.cantidad);
+  message("inventoryMsg","Stock actualizado correctamente en "+branchName(branchId)+".");
+ }catch(err){message("inventoryMsg",err.message||"No se pudo guardar el stock.",true);}
+ finally{btn.disabled=false;btn.textContent="GUARDAR";}
+});
+
 async function prepareAdmin(){
  $("adminPanel").classList.toggle("hidden",perfil.rol!=="administrador");
  $("techPanel").classList.toggle("hidden",perfil.rol!=="tecnico");
  if(perfil.rol==="administrador"){
   $("techBranch").innerHTML='<option value="">Elegir sucursal</option>'+sucursales.map(b=>`<option value="${esc(b.id)}">${esc(b.nombre)}</option>`).join("");
+  $("inventoryBranch").innerHTML='<option value="">Elegir sucursal</option>'+sucursales.map(b=>`<option value="${esc(b.id)}">${esc(b.nombre)}</option>`).join("");
   await loadTechnicians();
+  await loadInventory();
  }
  if(perfil.rol==="tecnico"){
   if(!perfil.sucursal_id)throw new Error("Tu usuario no tiene sucursal asignada.");
@@ -1077,7 +1145,7 @@ $("logoutBtn").addEventListener("click",async()=>{
 $("reloadBtn").addEventListener("click",async()=>{
  try{
   message("appMsg","Actualizando…");await loadBranches();
-  if(perfil.rol==="administrador")await loadTechnicians();
+  if(perfil.rol==="administrador"){await loadTechnicians();await loadInventory();}
   else{await loadProducts();await loadSales();await loadOrders();await loadReadyRepairs();}
   message("appMsg","Información actualizada.");
  }catch(err){message("appMsg",err.message||"No se pudo actualizar.",true);}
