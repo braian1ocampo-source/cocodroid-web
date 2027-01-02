@@ -75,8 +75,6 @@ footer{text-align:center;color:#876477;font-size:11px;padding:24px}
 .cart-item-name{font-weight:800;font-size:13px;overflow-wrap:anywhere}
 .cart-item-price{font-size:12px;color:var(--muted);margin-top:5px}
 .cart-subtotal{font-size:12px;color:var(--cyan);margin-top:4px}
-.cart-products{background:#130a13;border:1px solid #65334f;border-radius:13px;padding:12px;margin-top:15px}
-.cart-products-title{color:var(--cyan);font-size:12px;font-weight:900;letter-spacing:1.5px;text-align:center;padding-bottom:10px;border-bottom:1px solid var(--line)}
 .cart-summary{background:#160b15;border:1px solid #6c2850;border-radius:14px;padding:16px;margin-top:16px}
 .total{font-size:28px;color:var(--cyan);font-weight:900}
 .payment-box{background:#1b101b;border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:14px}
@@ -100,6 +98,9 @@ footer{text-align:center;color:#876477;font-size:11px;padding:24px}
 .repair-card .repair-meta{font-size:12px;color:var(--muted);line-height:1.5}
 .repair-card button{width:100%;margin-top:5px}
 .catalog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:15px}
+.cart-search{margin-top:17px}
+.cart-search input{padding:16px;font-size:15px;border:1px solid #a52b70;box-shadow:0 0 15px #ff48a015}
+.cart-search-help{font-size:11px;color:var(--muted);margin-top:8px}
 @media(max-width:760px){
  .wrap{padding:15px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .panel{padding:15px}header{align-items:flex-start}.top-actions{justify-content:flex-end}
@@ -179,11 +180,17 @@ footer{text-align:center;color:#876477;font-size:11px;padding:24px}
    <div class="panel cart-panel">
     <div class="pos-label">OPERACIÓN ACTUAL</div>
     <h2 style="margin-top:7px">Carrito de venta</h2>
-    <div class="muted">Agregá productos para vender o reparaciones listas para retirar. Todo se cobra desde acá.</div>
-    <div class="cart-products">
-     <div class="cart-products-title">PRODUCTOS</div>
-     <div id="cartList" style="margin-top:10px"><div class="empty">No hay productos agregados.</div></div>
+    <div class="muted">Buscá un producto o una reparación lista para retirar. Presioná Enter para agregarlo al carrito.</div>
+
+    <div class="cart-search">
+     <input id="cartSearch" type="search" placeholder="Buscar producto, reparación, cliente, teléfono o código…" autocomplete="off">
+     <div class="cart-search-help">Escribí lo que buscás y presioná Enter para agregarlo.</div>
     </div>
+
+    <div id="cartList" style="margin-top:12px">
+     <div class="empty">El carrito está vacío.</div>
+    </div>
+
     <div class="cart-summary"><div class="muted">TOTAL A COBRAR</div><div class="total" id="cartTotal">$0</div></div>
     <div class="payment-box">
      <h2 style="font-size:16px">Forma de pago</h2>
@@ -428,7 +435,7 @@ async function loadProducts(){
 }
 function renderProducts(){
  const term=$("productSearch").value.trim().toLowerCase();
- const rows=productos.filter(p=>[p.Nombre,p.Categoria,p.Marca,p.Modelo].join(" ").toLowerCase().includes(term));
+ const rows=productos.filter(p=>[p.Nombre,p.Categoria,p.Marca,p.Modelo,p.id].join(" ").toLowerCase().includes(term));
  if(!rows.length){$("productList").innerHTML='<div class="empty">No hay productos disponibles con esa búsqueda.</div>';return;}
  $("productList").innerHTML=rows.map(p=>`<div class="product">
   <h3>${esc(p.Nombre)}</h3><div class="product-detail">${esc([p.Marca,p.Modelo].filter(Boolean).join(" "))}</div>
@@ -445,7 +452,7 @@ function cartTotal(){
 function renderCart(){
  const cartList=$("cartList");
  if(!carrito.length){
-  cartList.innerHTML='<div class="empty">No hay productos agregados.</div>';
+  cartList.innerHTML='<div class="empty">El carrito está vacío.</div>';
   $("cartTotal").textContent=money(0);return;
  }
  cartList.innerHTML=carrito.map((item,index)=>{
@@ -473,18 +480,24 @@ function renderCart(){
  $("cartTotal").textContent=money(cartTotal());
 }
 
+function addProductToCart(p){
+ if(!p)throw new Error("No se encontró el producto.");
+ const existing=carrito.find(x=>x.tipo==="producto"&&String(x.id)===String(p.id));
+ if(existing){
+  if(existing.cantidad>=p.stock)throw new Error("No hay más unidades disponibles en el stock de esta sucursal.");
+  existing.cantidad++;
+ }else{
+  if(p.stock<=0)throw new Error("Este producto no tiene stock disponible en esta sucursal.");
+  carrito.push({...p,tipo:"producto",cartKey:"producto:"+p.id,cantidad:1});
+ }
+ renderCart();
+}
+
 $("productList").addEventListener("click",e=>{
  const btn=e.target.closest("[data-add]");if(!btn)return;
  const p=productos.find(x=>String(x.id)===btn.dataset.add);if(!p)return;
- const existing=carrito.find(x=>x.tipo==="producto"&&String(x.id)===String(p.id));
- if(existing){
-  if(existing.cantidad>=p.stock){message("saleMsg","No hay más unidades disponibles en el stock de esta sucursal.",true);return;}
-  existing.cantidad++;
- }else{
-  if(p.stock<=0)return;
-  carrito.push({...p,tipo:"producto",cartKey:"producto:"+p.id,cantidad:1});
- }
- message("saleMsg","");renderCart();
+ try{addProductToCart(p);message("saleMsg","Producto agregado al carrito.");}
+ catch(err){message("saleMsg",err.message,true);}
 });
 
 $("cartList").addEventListener("click",e=>{
@@ -521,9 +534,7 @@ function addRepairToCart(id){
  if(order.estado!=="Listo")throw new Error("Esta reparación ya no está disponible para retirar.");
 
  const already=carrito.some(x=>x.tipo==="reparacion"&&String(x.ordenId)===String(id));
- if(already){
-  message("readyRepairsMsg","Esta reparación ya está agregada al carrito.");return;
- }
+ if(already)throw new Error("Esta reparación ya está agregada al carrito.");
 
  const total=Number(order.presupuesto||0);
  const saldo=Math.max(0,total-Number(order.pagado||0));
@@ -539,8 +550,85 @@ function addRepairToCart(id){
  };
  carrito.push(item);
  renderCart();
- message("readyRepairsMsg","Reparación agregada al carrito. El cobro se realizará desde el carrito.");
 }
+
+// BUSCADOR ÚNICO DEL CARRITO
+function normalizeSearch(value){
+ return String(value||"").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+}
+
+function searchAndAddToCart(){
+ const input=$("cartSearch");
+ const term=input.value.trim();
+ if(!term){
+  message("saleMsg","Escribí el nombre del producto o los datos de la reparación.",true);
+  return;
+ }
+
+ const q=normalizeSearch(term);
+
+ const productMatches=productos.filter(p=>
+  [p.Nombre,p.Categoria,p.Marca,p.Modelo,p.id]
+   .some(v=>normalizeSearch(v).includes(q))
+ );
+
+ const repairMatches=readyRepairsCache.filter(o=>{
+  const c=o.cliente||{};
+  return [c.nombre,c.telefono,o.equipo,o.marca,o.modelo,o.imei,o.id]
+   .some(v=>normalizeSearch(v).includes(q));
+ });
+
+ const candidates=[
+  ...productMatches.map(p=>({tipo:"producto",data:p})),
+  ...repairMatches.map(o=>({tipo:"reparacion",data:o}))
+ ];
+
+ if(!candidates.length){
+  message("saleMsg","No se encontró ningún producto ni reparación lista con esa búsqueda.",true);
+  return;
+ }
+
+ // Prioriza coincidencias exactas y luego coincidencias que comienzan con el texto.
+ candidates.sort((a,b)=>{
+  const getText=x=>a.tipo==="producto"
+   ?[x.Nombre,x.Marca,x.Modelo,x.id]
+   :[x.cliente?.nombre,x.cliente?.telefono,x.equipo,x.marca,x.modelo,x.imei,x.id];
+
+  const score=x=>{
+   const values=getText(x.data).map(normalizeSearch);
+   if(values.some(v=>v===q))return 0;
+   if(values.some(v=>v.startsWith(q)))return 1;
+   return 2;
+  };
+  return score(a)-score(b);
+ });
+
+ const selected=candidates[0];
+
+ try{
+  if(selected.tipo==="producto"){
+   addProductToCart(selected.data);
+   message("saleMsg","Producto agregado al carrito: "+selected.data.Nombre);
+  }else{
+   addRepairToCart(selected.data.id);
+   message("saleMsg","Reparación agregada al carrito: "+(selected.data.cliente?.nombre||"Cliente"));
+  }
+
+  input.value="";
+  input.focus();
+  renderProducts();
+  renderReadyRepairs();
+ }catch(err){
+  message("saleMsg",err.message||"No se pudo agregar al carrito.",true);
+ }
+}
+
+$("cartSearch").addEventListener("keydown",e=>{
+ if(e.key==="Enter"){
+  e.preventDefault();
+  searchAndAddToCart();
+ }
+});
 
 $("paymentMethod").addEventListener("change",()=>{
  const method=$("paymentMethod").value;
@@ -570,7 +658,6 @@ async function finishSale(){
   const productItems=carrito.filter(x=>x.tipo==="producto");
   const repairItems=carrito.filter(x=>x.tipo==="reparacion");
 
-  // PRIMERO: PROCESAR LOS PRODUCTOS FÍSICOS
   if(productItems.length){
    await loadProducts();
 
@@ -611,7 +698,6 @@ async function finishSale(){
    if(finalError)throw finalError;
    if(finalizada!==true)throw new Error("La base de datos no confirmó el cierre de la venta.");
 
-   // Los productos ya se vendieron: se retiran del carrito aunque luego falle una reparación.
    const soldIds=productItems.map(x=>String(x.id));
    carrito=carrito.filter(x=>x.tipo!=="producto"||!soldIds.includes(String(x.id)));
    renderCart();
@@ -619,7 +705,6 @@ async function finishSale(){
    await loadSales();
   }
 
-  // SEGUNDO: COBRAR Y ENTREGAR LAS REPARACIONES
   for(const item of repairItems){
    const id=item.ordenId;
 
@@ -646,7 +731,6 @@ async function finishSale(){
    const balance=Math.max(0,repairTotal-paid);
    const method=$("paymentMethod").value;
 
-   // Se registra solamente el saldo pendiente actual.
    if(balance>0){
     const {error:insertError}=await db.from("taller_pagos").insert({
      orden_id:id,
@@ -657,7 +741,6 @@ async function finishSale(){
     if(insertError)throw insertError;
    }
 
-   // Si el pago ya se había registrado antes, este paso permite completar la entrega sin cobrar de nuevo.
    const {data:updated,error:updateError}=await db.from("taller_ordenes")
     .update({estado:"Entregado",updated_at:new Date().toISOString()})
     .eq("id",id).eq("estado","Listo")
@@ -674,7 +757,6 @@ async function finishSale(){
      :"Equipo entregado al cliente. La reparación ya estaba pagada."
    });
 
-   // La reparación ya pasó a Entregado: se saca del carrito para no repetir el cobro.
    carrito=carrito.filter(x=>!(x.tipo==="reparacion"&&String(x.ordenId)===String(id)));
    renderCart();
 
@@ -803,6 +885,7 @@ $("readyRepairsList").addEventListener("click",e=>{
  try{
   addRepairToCart(btn.dataset.addRepair);
   renderReadyRepairs();
+  message("readyRepairsMsg","Reparación agregada al carrito.");
  }catch(err){
   message("readyRepairsMsg",err.message||"No se pudo agregar la reparación.",true);
  }
@@ -845,6 +928,7 @@ async function prepareAdmin(){
   await loadSales();
   await loadOrders();
   await loadReadyRepairs();
+  renderCart();
  }
 }
 
