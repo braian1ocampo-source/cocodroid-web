@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -345,7 +346,7 @@ let perfil=null,sucursales=[],productos=[],carrito=[];
 let selectedRepair=null,ordersCache=[],readyRepairsCache=[];
 
 function message(target,text,error=false){
- const el=$(target);el.className=text?"notice"+(error?" error":""):"";el.textContent=text||"";
+ const el=$(target);el.className=text?"notice"+(error?" error"):"";el.textContent=text||"";
 }
 function safe(v){return v==null||v===""?"—":String(v)}
 function esc(v){return safe(v).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
@@ -368,14 +369,38 @@ async function loadBranches(){
  const {data,error}=await db.from("taller_sucursales").select("id,nombre,activa");
  if(error)throw error;sucursales=(data||[]).filter(b=>b.activa);
 }
+
+// ADMINISTRACIÓN DE TÉCNICOS: LISTAR, EDITAR, ACTIVAR Y DESACTIVAR
 async function loadTechnicians(){
- const {data,error}=await db.from("taller_perfiles").select("usuario_id,nombre,sucursal_id,activo").eq("rol","tecnico").order("nombre");
- if(error)throw error;const rows=data||[];
- if(!rows.length){$("techBody").innerHTML='<tr><td colspan="4" class="empty">Todavía no hay técnicos registrados.</td></tr>';return;}
+ const {data,error}=await db.from("taller_perfiles")
+  .select("usuario_id,nombre,sucursal_id,activo")
+  .eq("rol","tecnico")
+  .order("nombre");
+
+ if(error)throw error;
+ const rows=data||[];
+
+ if(!rows.length){
+  $("techBody").innerHTML='<tr><td colspan="4" class="empty">Todavía no hay técnicos registrados.</td></tr>';
+  return;
+ }
+
  $("techBody").innerHTML=rows.map(t=>`<tr>
-  <td>${esc(t.nombre)}</td><td>${esc(branchName(t.sucursal_id))}</td>
+  <td>${esc(t.nombre)}</td>
+  <td>${esc(branchName(t.sucursal_id))}</td>
   <td><span class="status">${t.activo?"Activo":"Inactivo"}</span></td>
-  <td><button class="btn small ${t.activo?"danger":"secondary"}" data-user="${esc(t.usuario_id)}" data-active="${t.activo?"true":"false"}">${t.activo?"Desactivar":"Activar"}</button></td>
+  <td>
+   <div class="top-actions">
+    <button class="btn secondary small" type="button"
+     data-edit-user="${esc(t.usuario_id)}">Editar</button>
+    <button class="btn small ${t.activo?"danger":"secondary"}"
+     type="button"
+     data-user="${esc(t.usuario_id)}"
+     data-active="${t.activo?"true":"false"}">
+     ${t.activo?"Desactivar":"Activar"}
+    </button>
+   </div>
+  </td>
  </tr>`).join("");
 }
 
@@ -588,7 +613,6 @@ function searchAndAddToCart(){
   return;
  }
 
- // Prioriza coincidencias exactas y luego coincidencias que comienzan con el texto.
  candidates.sort((a,b)=>{
   const getText=x=>a.tipo==="producto"
    ?[x.Nombre,x.Marca,x.Modelo,x.id]
@@ -939,7 +963,7 @@ async function openPanel(){
  await prepareAdmin();
 }
 
-// ADMINISTRAR TÉCNICOS
+// CREAR TÉCNICO
 $("techForm").addEventListener("submit",async e=>{
  e.preventDefault();const btn=$("createTechBtn");
  btn.disabled=true;btn.textContent="CREANDO…";message("techMsg","");
@@ -956,15 +980,136 @@ $("techForm").addEventListener("submit",async e=>{
  finally{btn.disabled=false;btn.textContent="CREAR TÉCNICO";}
 });
 
+// EDITAR, ACTIVAR Y DESACTIVAR TÉCNICOS
 $("techBody").addEventListener("click",async e=>{
- const btn=e.target.closest("button[data-user]");if(!btn)return;
- const userId=btn.dataset.user,nextActive=btn.dataset.active!=="true";
- if(!confirm(nextActive?"¿Activar este técnico?":"¿Desactivar este técnico?"))return;
- btn.disabled=true;
+ const editBtn=e.target.closest("button[data-edit-user]");
+ const activeBtn=e.target.closest("button[data-user]");
+
+ // EDITAR NOMBRE Y SUCURSAL
+ if(editBtn){
+  const userId=editBtn.dataset.editUser;
+
+  const {data:tech,error}=await db.from("taller_perfiles")
+   .select("usuario_id,nombre,sucursal_id")
+   .eq("usuario_id",userId)
+   .eq("rol","tecnico")
+   .maybeSingle();
+
+  if(error){
+   message("techMsg",error.message,true);
+   return;
+  }
+
+  if(!tech){
+   message("techMsg","No se encontró el técnico.",true);
+   return;
+  }
+
+  const newName=prompt("Nombre y apellido del técnico:",tech.nombre);
+  if(newName===null)return;
+
+  const cleanName=newName.trim();
+
+  if(!cleanName){
+   message("techMsg","El nombre no puede quedar vacío.",true);
+   return;
+  }
+
+  const branchOptions=sucursales.map(b=>b.nombre).join("\n");
+
+  const currentBranch=sucursales.find(
+   b=>String(b.id)===String(tech.sucursal_id)
+  );
+
+  const branchAnswer=prompt(
+   "Escribí el nombre exacto de la nueva sucursal:\n\n"+branchOptions,
+   currentBranch?.nombre||""
+  );
+
+  if(branchAnswer===null)return;
+
+  const selected=sucursales.find(
+   b=>b.nombre.toLowerCase()===branchAnswer.trim().toLowerCase()
+  );
+
+  if(!selected){
+   message("techMsg","No se encontró esa sucursal. Escribí el nombre exactamente como aparece.",true);
+   return;
+  }
+
+  if(!confirm("¿Guardar los cambios del técnico y asignarlo a "+selected.nombre+"?"))return;
+
+  editBtn.disabled=true;
+
+  try{
+   const {data,error:updateError}=await db.from("taller_perfiles")
+    .update({
+     nombre:cleanName,
+     sucursal_id:selected.id
+    })
+    .eq("usuario_id",userId)
+    .eq("rol","tecnico")
+    .select("usuario_id")
+    .maybeSingle();
+
+   if(updateError)throw updateError;
+
+   if(!data){
+    throw new Error("Supabase no confirmó la modificación. Revisá los permisos RLS de UPDATE en taller_perfiles.");
+   }
+
+   await loadTechnicians();
+   message("techMsg","Técnico actualizado correctamente.");
+
+  }catch(err){
+   message("techMsg",err.message||"No se pudo editar el técnico.",true);
+   editBtn.disabled=false;
+  }
+
+  return;
+ }
+
+ // ACTIVAR O DESACTIVAR
+ if(!activeBtn)return;
+
+ const userId=activeBtn.dataset.user;
+ const nextActive=activeBtn.dataset.active!=="true";
+
+ if(!confirm(
+  nextActive
+   ?"¿Querés volver a activar este técnico?"
+   :"¿Querés desactivar este técnico? Ya no podrá ingresar al panel."
+ ))return;
+
+ activeBtn.disabled=true;
+
  try{
-  const {error}=await db.from("taller_perfiles").update({activo:nextActive}).eq("usuario_id",userId).eq("rol","tecnico");
-  if(error)throw error;await loadTechnicians();message("appMsg",nextActive?"Técnico activado.":"Técnico desactivado.");
- }catch(err){message("appMsg",err.message||"No se pudo modificar el técnico.",true);btn.disabled=false;}
+  const {data,error}=await db.from("taller_perfiles")
+   .update({activo:nextActive})
+   .eq("usuario_id",userId)
+   .eq("rol","tecnico")
+   .select("usuario_id")
+   .maybeSingle();
+
+  if(error)throw error;
+
+  if(!data){
+   throw new Error("Supabase no confirmó el cambio. Revisá los permisos RLS.");
+  }
+
+  await loadTechnicians();
+
+  message(
+   "techMsg",
+   nextActive
+    ?"Técnico activado correctamente."
+    :"Técnico desactivado correctamente."
+  );
+
+ }catch(err){
+  message("techMsg",err.message||"No se pudo modificar el técnico.",true);
+  activeBtn.disabled=false;
+ }
 });
 
 // REGISTRAR NUEVA REPARACIÓN
